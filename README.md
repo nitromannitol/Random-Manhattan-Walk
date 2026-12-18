@@ -10,7 +10,7 @@ This repository contains an AI-generated proposed proof that the quenched return
 |---|---|---|---|
 | [Quenched return probabilities and displacement for the random Manhattan walk](random-manhattan-walk.pdf) | 222 | [LaTeX](random-manhattan-walk.tex) | No |
 
-The PDF lists no authors. Its first page carries the notice above and says how to cite the text. Every page carries the line "AI-generated text, not verified by any person". The section *Provenance of this text* says how and when the text was produced and what has been checked. The *Prompt transcript* after it reproduces the prompts exactly. Phrases such as "we prove" in the text are the models' wording and are claims, not verified results. The LaTeX source compiles on its own with three runs of `pdflatex`.
+The PDF lists no authors. Its first page carries the notice above and says how to cite the text. Every page carries the line "AI-generated text, not verified by any person". The section *Provenance of this text* says how and when the text was produced and what has been checked. The *Prompt transcript* after it reproduces the prompts. Phrases such as "we prove" in the text are the models' wording and are claims, not verified results. The LaTeX source compiles on its own with three runs of `pdflatex`.
 
 ## Claimed results (AI-generated, unverified)
 
@@ -35,18 +35,7 @@ All times are Eastern Time.
 - **17 December, 7:12 to 10:50 PM.** Three GPT-6.3 Astra agents ran three rounds of simplification. In each round each agent proposed simplifications on its own, the three exchanged critiques, one of them assembled a new version and the other two checked it. The version accepted at 10:50 PM is the text here.
 - **18 December.** An AI agent (Anthropic Claude Opus 5.5) added the notice, the label on every page, the provenance section and the prompt transcript, and rewrote the abstract as a list of claims. It changed nothing else.
 
-The prompts are in the folder [prompts](prompts):
-
-| File | Contents |
-|---|---|
-| [1-annealed-agent.md](prompts/1-annealed-agent.md) | Opening message of the agent of 11 December |
-| [2-codex-session.md](prompts/2-codex-session.md) | Bou-Rabee's messages to the Codex session of 17 December |
-| [3-brief.md](prompts/3-brief.md) | The research brief that the persistent agent worked from |
-| [4-persistent-agent.md](prompts/4-persistent-agent.md) | The messages sent to the persistent agent |
-| [5-simplification-plan.md](prompts/5-simplification-plan.md) | The plan of the three rounds of simplification |
-| [simplification](prompts/simplification) | The 27 prompts of the three rounds |
-
-The prompts that Peres gave ChatGPT are not reproduced here.
+The prompts are in the section *Prompt transcript* at the end of the PDF. The prompts that Peres gave ChatGPT are not reproduced there.
 
 ## How to cite this text
 
@@ -63,8 +52,6 @@ Do not cite this text as a paper by Bou-Rabee or Peres. They are not its authors
   year         = {2026}
 }
 ```
-
-The double braces around the author make BibTeX print it as a single label.
 
 This text will not be posted to arXiv. If we come to understand the arguments, we will write a human exposition, with its own authors, that cites this text and the people who produced it.
 
