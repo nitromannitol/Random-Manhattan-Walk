@@ -1,7 +1,11 @@
 # Return probabilities and the scaling limit of the random Manhattan walk
 
 [![LaTeX CI](https://github.com/nitromannitol/Random-Manhattan-Walk/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Random-Manhattan-Walk/actions/workflows/build.yml)
-[![Lean comparator unavailable](https://img.shields.io/badge/Lean%20comparator-not%20available-lightgrey)](#development-and-verification)
+
+**[Lean formalization of the December 22 version](https://github.com/nitromannitol/Manhattan-Transience)**
+
+[![Lean CI](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/build.yml)
+[![Comparator audit](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/comparator.yml)
 
 > [*Quenched return probabilities and displacement for the random Manhattan walk*](random-manhattan-walk.pdf) · [LaTeX source](random-manhattan-walk.tex)
 >
@@ -140,7 +144,8 @@ The starting material included an AI-generated manuscript from December 11 and a
 On December 17, AI agents extended and revised the argument in three rounds of simplification.
 Only AI models have checked the proofs.
 LaTeX CI compiles the manuscript and checks for unresolved references and citations.
-There is no Lean formalization here, so there is no comparator check.
+The Lean CI and comparator badges refer to the separate `ManhattanScaling` library.
+It follows an unpublished December 22 revision. The checks do not verify the December 17 manuscript linked above.
 
 To build the PDF from the repository root, run the following command three times so that the contents and references settle.
 
