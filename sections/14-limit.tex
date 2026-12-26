@@ -1,0 +1,66 @@
+\section{The scaling limit}\label{s:limit}
+
+In this section we prove the convergence of the rescaled transition densities (Theorem~\ref{t:limit}), the convergence of the rescaled paths (Theorem~\ref{t:path}), and the asymptotics of the expected values (Corollary~\ref{c:asymptotics}). By Section~\ref{s:regularity} the rescaled transition densities have limits along subsequences. We show that the limit is a function of the two Brownian motions and does not depend on the subsequence. We then treat the discrete-time walk, the convergence of the paths, and the expectations.
+
+\begin{proof}[Proof of Theorem~\ref{t:limit} in continuous time]
+\emph{Step 1.} We construct two limits with the same Brownian motions. By Donsker's theorem and Proposition~\ref{p:tight}, the laws of $(A_R,B_R,\sfp_R)$ are tight. Let $(A,B,\sfp)$ and $(\hat A,\hat B,\hat\sfp)$ be limits in law along two sequences $R_n\to\infty$ and $\hat R_n\to\infty$. In both limits the first two components are independent Brownian motions. By Skorokhod's representation theorem we can realize each of the two sequences, together with its environments and with the variables listed after~\eqref{e:coupling}, such that it converges almost surely along a subsequence. We then realize both on one probability space such that $(\hat A,\hat B)=(A,B)$ and such that the two sequences are conditionally independent given $(A,B)$. This gives~\eqref{e:coupling}.
+
+\smallskip
+\emph{Step 2.} We show that $\sfp=\hat\sfp$ almost surely. Let $\kappa>0$ and $f,g\in C_c(\R^2)$, and let the functions $U$ and $V$ and the measures $\mu$ and $\nu$ and $\sigma$ be as in Section~\ref{s:products}. By Theorem~\ref{t:singular} there is a Borel set $E$ with $\mu(\R^2\setminus E)=0$ and $\nu(E)=0$. By~\eqref{e:mixed}, $|\sigma|$ vanishes on the bounded subsets of $E$ and of $\R^2\setminus E$, so $\sigma=0$. Proposition~\ref{p:mixed}(iii) then gives
+\begin{equation*}
+\int g(x)U(x)\,dx=\int f(y)V(y)\,dy\, .
+\end{equation*}
+By~\eqref{e:UV}, this says that the functions $\iint g(x)\sfp(s,x,y)f(y)\,dx\,dy$ and $\iint g(x)\hat\sfp(s,x,y)f(y)\,dx\,dy$ of $s>0$ have the same Laplace transform at~$\kappa$. Almost surely this holds for all rational $\kappa>0$ and for all $f$ and $g$ in a countable dense set. Both functions are continuous in~$s$, so they are equal, and the continuity of the densities gives $\sfp=\hat\sfp$.
+
+\smallskip
+\emph{Step 3.} We prove the convergence in law. Given $(A,B)$, the random functions $\sfp$ and $\hat\sfp$ are independent and almost surely equal. Therefore $\sfp$ is almost surely equal to a measurable function of~$(A,B)$, and this function is the same for every sequence $R_n\to\infty$. Hence $(A_R,B_R,\sfp_R)$ converges in law. The other statements are Proposition~\ref{p:tight}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:limit} in discrete time]
+Let $p_n$ be the transition probability after $n$ steps and let $n$ be comparable to~$R^{\nf32}$. We show that, for every $m$, the maximum of
+\begin{equation}\label{e:clocks}
+\left|\frac{R^2}2p_n(x,y)-R^2p^{\mathrm c}_{\nf n2}(x,y)\right|
+\end{equation}
+over $|x|,|y|\leq mR$ and $m^{-1}R^{\nf32}\leq n\leq mR^{\nf32}$ with $n+|x-y|_1$ even tends to zero in probability, where $p^{\mathrm c}$ is the transition probability in continuous time. Two walks in discrete time that start at points $x$ and $x_1$ with $|x-x_1|_1$ even are on the same sublattice at every time. Lemma~\ref{l:uniform}(iii) and the proof of Lemma~\ref{l:modulus} therefore apply to $R^2p_n(x,y)$ as a function of~$x$ on each of the two sublattices, and they give the bound~\eqref{e:modulus} for $x$ and $x_1$ on the same sublattice. As in Step~3 of that proof, $R^2|p_{n+2i}(x,y)-p_n(x,y)|$ tends to zero in probability, uniformly for $2i\leq n^{\nf35}$, since the walk moves a distance of smaller order than $R$ in $2i$ steps. The number $J$ of steps of the continuous-time walk up to time $\nf n2$ has a Poisson law of mean~$n$, and
+\begin{equation*}
+p^{\mathrm c}_{\nf n2}(x,y)=\sum_{k\geq0}\bP(J=k)\,p_k(x,y)\, ,
+\end{equation*}
+where only $k$ with the parity of $n$ contribute. The probability that $|J-n|>n^{\nf35}$ is at most $C\exp(-cn^{\nf15})$, and the probability that $J$ has the parity of $n$ differs from $\nf12$ by at most~$e^{-2n}$. Hence~\eqref{e:clocks} tends to zero, and the convergence in discrete time follows from the convergence in continuous time.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:path}]
+\emph{Step 1.} We show that the laws of $\sfP_R$ for $R\geq1$ are tight. The environment seen from the walk is stationary under~$\bP$, so $X$ has stationary increments, and Proposition~\ref{p:displacement} gives $\bE[|X_t-X_{t_1}|^q]\leq C(q)|t-t_1|^{\nf{2q}3}$ for $|t-t_1|\geq1$ and $q\geq1$. Since $Y$ is linear between the times in $R^{-\nf32}\Z$ under~$\sfP_R$, it follows that
+\begin{equation}\label{e:path-moments}
+\E\left[\int|Y_s-Y_{s_1}|^q\,d\sfP_R\right]\leq C(q)|s-s_1|^{\frac{2q}3}\qquad\text{for all}\ s,s_1\geq0\, .
+\end{equation}
+For $q=3$ the exponent is two, so the averaged laws $\E[\sfP_R]$ are tight~\citep[Corollary~16.9]{Kal02}. Let $\eps>0$. There are compact sets $\mathcal C_k$ of paths such that $\E[\sfP_R(Y\notin\mathcal C_k)]\leq\eps4^{-k}$ for all $k\geq1$ and $R\geq1$. By Markov's inequality, with probability at least $1-\eps$ we have $\sfP_R(Y\notin\mathcal C_k)\leq2^{-k}$ for every~$k$. The set of laws with this property is compact by Prohorov's theorem.
+
+\smallskip
+\emph{Step 2.} We identify the limits. By Step~1 and Theorem~\ref{t:limit}, the laws of $(A_R,B_R,\sfp_R,\sfP_R)$ are tight. Let $(A,B,\sfp,\sfP)$ be a limit in law along a sequence. By Skorokhod's representation theorem we may assume that the convergence is almost sure. Let $0=s_0<s_1<\cdots<s_k$, let $f_1,\ldots,f_k\in C_c(\R^2)$, and let $y_0=0$. By~\eqref{e:path-moments} and Proposition~\ref{p:displacement}, the difference between $Y_{s_i}$ and $R^{-1}X_{R^{\nf32}s_i}$ tends to zero in probability. By the Markov property of the walk, the difference between $\int\prod_{i=1}^kf_i(Y_{s_i})\,d\sfP_R$ and
+\begin{equation*}
+R^{-2k}\sum_{y_1,\ldots,y_k\in R^{-1}\Z^2}\ \prod_{i=1}^kf_i(y_i)\,\sfp_R(s_i-s_{i-1},y_{i-1},y_i)
+\end{equation*}
+therefore tends to zero in probability. Since $\sfp_R$ converges locally uniformly to $\sfp$ and the functions $f_i$ have compact support,
+\begin{equation}\label{e:path-law}
+\int\prod_{i=1}^kf_i(Y_{s_i})\,d\sfP=\int\prod_{i=1}^kf_i(y_i)\,\sfp(s_i-s_{i-1},y_{i-1},y_i)\,dy_1\cdots dy_k\, .
+\end{equation}
+Almost surely this holds for all rational times and for all $f_i$ in a countable dense set, and by continuity it holds for all times and all~$f_i$. This says that $Y$ is a Markov process with transition density~$\sfp$ under~$\sfP$. Since~\eqref{e:path-law} determines $\sfP$ from~$\sfp$, the law $\sfP$ is unique and is a measurable function of $(A,B)$ by Theorem~\ref{t:limit}. In particular, it does not depend on the sequence, and this proves the convergence in law.
+
+\smallskip
+\emph{Step 3.} We prove~(ii) and treat the discrete-time walk. By Fatou's lemma, \eqref{e:path-moments} holds for~$\sfP$ for every $q\geq1$, and Kolmogorov's criterion with $q\to\infty$ gives~(ii). For the discrete-time walk, let $J_t$ be the number of steps of the continuous-time walk up to time~$t$. Let $m\geq1$. By Doob's inequality, $|J_t-2t|\leq R^{\nf78}$ for all $t\leq mR^{\nf32}$ with probability tending to one as $R\to\infty$. The position of the continuous-time walk at time $t$ is the position of the discrete-time walk after $J_t$ steps, so the two rescaled paths differ by at most $CR^{-\nf18}$ on $[0,m]$ on this event. Hence the laws of the two paths have the same limit.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:asymptotics}]
+Let $R=t^{\nf23}$. In continuous time we multiply the first two expectations by $R^2$ and the third by $R^{-2}$. The results are the expectations of
+\begin{equation}\label{e:three-sums}
+\sfp_R(1,0,0)\, ,\qquad R^{-2}\sum_y\sfp_R(1,0,y)^2\, ,\qquad\text{and}\qquad R^{-2}\sum_y|y|^2\,\sfp_R(1,0,y)\, ,
+\end{equation}
+where the sums are over $y\in R^{-1}\Z^2$. By Theorem~\ref{t:limit}(i), the first variable and the two sums restricted to $|y|\leq m$ converge in law to the corresponding expressions for~$\sfp$, for every $m\geq1$. It remains to bound the second moments of the variables in~\eqref{e:three-sums} and to show that the terms with $|y|>m$ have small expectation if $m$ is large, uniformly in~$t$.
+
+The second moments of the first two variables are bounded by~\eqref{e:split}, the Cauchy--Schwarz inequality, and Proposition~\ref{p:collisions}. The third variable is $R^{-2}E_0^\omega[|X_t|^2]$, and its second moment is at most $R^{-4}\,\bE[|X_t|^4]\leq C$ by Proposition~\ref{p:displacement}. In the third sum, the terms with $|y|>m$ have expectation at most $Ce^{-cm}$, by the same proposition. For the second sum, \eqref{e:split} with $s_1=s_2=\nf t2$ and H\"older's inequality give
+\begin{align*}
+\E\left[R^2\sum_{|x|>mR}p_t(0,x)^2\right]&\leq R^2\,\bE\left[h_{\nf t2}(0)^{\frac12}h_{\nf t2}^*(X_t)^{\frac12}\1_{\{|X_t|>mR\}}\right]\\
+&\leq R^2\,\E\left[h_{\nf t2}(0)^2\right]^{\frac14}\bE\left[h_{\nf t2}^*(X_t)^2\right]^{\frac14}\bP\left[|X_t|>mR\right]^{\frac12}\, .
+\end{align*}
+Since the law of the environment is invariant under translations and $P$ is doubly stochastic, $h_{\nf t2}^*(X_t)$ has the same law under $\bP$ as~$h_{\nf t2}^*(0)$. By Propositions~\ref{p:collisions} and~\ref{p:displacement}, the right side is at most~$Ce^{-cm}$. This proves the asymptotics. The constants are finite by Fatou's lemma and positive because $\sfp>0$. In discrete time we argue in the same way with $R=(\nf n2)^{\nf23}$ and Theorem~\ref{t:limit}(iii). The transition probability is close to $2R^{-2}\sfp_R$ on the half of the sites that have the parity of~$n$, which gives the additional factors.
+\end{proof}

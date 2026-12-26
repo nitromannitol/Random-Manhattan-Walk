@@ -1,0 +1,210 @@
+\section{Level sets of additive Brownian motion}\label{s:levels}
+
+In this section we prove Theorem~\ref{t:levels}, which asserts that no connected subset of a level set of $A(x)-B(y)$ has lower box dimension below $\nf{1+\sqrt{17}}4$, where $A$ and $B$ are independent Brownian motions. The bound holds simultaneously for all levels, so it applies to a level and a connected set chosen after seeing the two paths. Section~\ref{s:local} uses it in this form.
+
+A \defn{continuum} is a nonempty compact connected set. For a bounded set $F\subset\R^2$ and $\delta>0$, let $N_\delta(F)$ denote the least number of axis-parallel squares of side~$\delta$ that cover $F$.
+
+\begin{theorem}\label{t:levels}
+Let $A$ and $B$ be independent standard Brownian motions on $[0,\infty)$ started at zero. Almost surely, for every $\lambda\in\R$ and every continuum $F\subset(0,\infty)^2$ that contains at least two points and satisfies $A(x)=B(y)+\lambda$ for every $(x,y)\in F$, we have
+\begin{equation*}
+\liminf_{\delta\to0}\frac{\log N_\delta(F)}{|\log\delta|}\geq\frac{1+\sqrt{17}}4>1.28\, .
+\end{equation*}
+\end{theorem}
+
+The number $\nf{1+\sqrt{17}}4$ also appears in the theorem of~\citet{Pete08} on the expected length of the cycles of corner percolation. \citet{DM17} computed the Hausdorff dimension of the boundaries of the bubbles of additive Brownian motion. We use neither result. The proof has three parts.
+\begin{enumerate}[label=(\roman*)]
+\item In Section~\ref{ss:extrema} we describe how the local extrema of a Brownian path are refined as the height threshold decreases. The description uses the heights of the extrema and not their times.
+\item In Section~\ref{ss:pairs} we show that a connected set in the level set must cross a collection of rectangles that grows under this refinement, and in Section~\ref{ss:growth} we show that the growth rate is at least $\nf{1+\sqrt{17}}2$ for all levels at once.
+\item In Section~\ref{ss:start} we show that every continuum in the theorem crosses a first rectangle, and we count squares.
+\end{enumerate}
+
+\subsection{Extrema above a height threshold}\label{ss:extrema}
+
+Let $h>0$. Starting from time zero, wait until $A$ has risen by $h$ above its running minimum and mark the time $t_0$ at which this minimum is attained. From the time of this detection, wait until $A$ has fallen by $h$ below its running maximum and mark the time $t_1$ at which this maximum is attained. Continue in this way with the two directions alternating. The \defn{$h$-extrema} of $A$ are the marked times $t_0<t_1<\cdots$. A \defn{slope} is an interval $I=[t_i,t_{i+1}]$, its \defn{range} is the interval with endpoints $A(t_i)$ and $A(t_{i+1})$, and its \defn{height} is the length of its range. On an upward slope the path stays between its endpoint values and never falls by $h$ or more, and the reflected statement holds on a downward slope. We use the same definitions for $B$.
+
+The numbers $|A(t_{i+1})-A(t_i)|-h$ for $i\geq0$ are independent exponential random variables of mean~$h$. This is the renewal property of~\citet{NP89}, and it follows from the strong Markov property at the times of detection, since the maximum of a Brownian path before it first falls by $h$ below its running maximum is exponential with mean~$h$~\citep[Chapter~VI, Exercise~2.10]{RY99}. The height of a slope at threshold~$h$ therefore has density
+\begin{equation*}
+f_h(w)\coloneqq h^{-1}e^{-\nf{w-h}h}\1_{\{w\geq h\}}\, .
+\end{equation*}
+In particular, for two independent paths and countably many thresholds, almost surely all differences of two marked heights are distinct, except for repetitions of the same pair of extrema. We work on this event.
+
+Let $0<r<h$. The $h$-extrema are $r$-extrema, and they are found by applying the definition above to the list of heights of the $r$-extrema instead of the path. Consequently, the $r$-extrema inside an upward slope at threshold~$h$ from height~$a$ to height~$b$ form a chain of alternating slopes with the following property: all interior heights lie strictly between $a$ and~$b$, every slope has height at least~$r$, and no later height lies $h$ or more below an earlier one. We call such a chain \defn{admissible}. Conversely, inserting an admissible chain into each slope does not change the $h$-extrema.
+
+The next lemma describes the chain as a function of the threshold. It is stated in the variable $t=-\log h$, which increases as $h$ decreases. We condition only on heights, since the durations of the slopes would bias the law of the refinement.
+
+\begin{lemma}\label{l:refine}
+Let $0<r<h_0$. Conditionally on the heights of the $h_0$-extrema of $A$ and $B$, the refinements of distinct slopes as $h$ decreases from $h_0$ to~$r$ are independent. The refinement of each slope is the Markov jump process in which a slope at threshold~$h$ whose range is $[a,b]$ is replaced, at rate
+\begin{equation}\label{e:rate}
+\frac{dt\,d\ell}{h}\qquad\text{for}\quad a<\ell<b-h\, ,
+\end{equation}
+by three slopes with ranges $[a,\ell+h]$ and $[\ell,\ell+h]$ and $[\ell,b]$, in this order from the lower endpoint to the upper endpoint.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We compute the conditional law of the chains at threshold~$r$. Consider $m+1$ consecutive $h_0$-extrema and the indices $i_0<\cdots<i_m$ of these times in the list of $r$-extrema. These are consecutive $h_0$-extrema exactly when three conditions hold: a condition on the heights up to index~$i_0$, admissibility of the $m$ chains between consecutive indices, and a condition on the increments after index~$i_m$. Since the $r$-increments are independent with density~$f_r$, it follows that, conditionally on the $h_0$-heights, the $m$ chains are independent and the chain inside a slope has a density proportional to
+\begin{equation*}
+\prod_i f_r(w_i)
+\end{equation*}
+on admissible chains, where the $w_i$ are the heights of its slopes. The reference measure is Lebesgue measure in the interior heights and counting measure in the number of slopes.
+
+\smallskip
+\emph{Step 2.} We show that the jump process ends at threshold~$r$ with the same law. By~\eqref{e:rate}, a slope of height~$w$ is replaced at rate $\nf wh-1$ in the variable~$t$. The probability that it is not replaced between the thresholds $h_1$ and $h_2<h_1$ is therefore
+\begin{equation*}
+\exp\left(-\int_{h_2}^{h_1}\left(\frac ws-1\right)\frac{ds}s\right)=\frac{f_{h_2}(w)}{f_{h_1}(w)}\, .
+\end{equation*}
+A replacement at threshold~$d$ has density $d^{-2}$ in the variables $(d,\ell)$, and the heights $w_1,w_2,w_3$ of the three new slopes satisfy $w_1+w_2+w_3=w+2d$, so that
+\begin{equation*}
+f_d(w_1)f_d(w_2)f_d(w_3)=d^{-2}f_d(w)\, .
+\end{equation*}
+Multiplying the probabilities that no replacement takes place and the densities of the replacements, we find that a history with initial height~$w$ and final heights~$w_i$ has density $f_{h_0}(w)^{-1}\prod_if_r(w_i)$ in the variables $(d,\ell)$ of its replacements. The sum of the heights divided by~$h$ has conditional drift at most three times itself, hence the process has finitely many jumps almost surely.
+
+It remains to check that histories correspond to admissible chains, with Jacobian one. In an admissible chain with more than one slope, the shortest slope is not the first or the last, because each of those is longer than its neighbor. Removing the two endpoints of the shortest slope, of height~$d$, merges three slopes into one and gives a chain that is admissible at every threshold up to the height of its shortest slope. Since some slope opposite to the direction of the chain has height less than~$h_0$, repeating this removal in increasing order of~$d$ ends with the original slope. Read backwards, the removals are the replacements of a history, and each replacement inserts the two heights $\ell$ and $\ell+d$. Conversely, the last replacement of a history inserts the shortest slope. The densities in Step~1 and Step~2 are therefore proportional, and both have total mass one. Applying this conclusion at every threshold between $r$ and $h_0$ gives the law of the whole process.
+\end{proof}
+
+\subsection{Rectangles forced by a crossing}\label{ss:pairs}
+
+Fix $\lambda\in\R$. The \defn{overlap} of a slope $I$ of $A$ and a slope $J$ of $B$ is the intersection of the range of $I$ with the range of $J$ shifted by~$\lambda$. Start at a threshold~$h_0$ with one pair whose overlap $[u,v]$ has length greater than~$h_0$. Assume that, at every threshold, no height of an extremum of $A$ in $I$ equals the shifted height of an extremum of $B$ in $J$. As $h$ decreases we keep a collection of pairs of slopes contained in $I\times J$ by the following rule. Suppose that a slope of a pair with overlap $[u,v]$ is replaced by three slopes as in Lemma~\ref{l:refine}, and let $\ell$ and $\ell+h$ be the heights of the two new extrema.
+\begin{enumerate}[label=(\alph*)]
+\item If $u<\ell<\ell+h<v$, then we replace the pair by the three pairs formed with the three new slopes. Their overlaps are $[u,\ell+h]$ and $[\ell,\ell+h]$ and $[\ell,v]$.
+\item If $\ell<u$, then we replace the pair by the pair formed with the last new slope. If $\ell+h>v$, then we replace it by the pair formed with the first new slope. The overlap does not change.
+\end{enumerate}
+Every overlap in the collection has length at least~$h$, so the cases are exhaustive and exclusive (see Figure~\ref{f:split}). One replacement of a slope changes every pair that contains it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.56cm,y=.42cm,line join=round,line cap=round,font=\small,
+	ext/.style={circle,fill=black,inner sep=1.4pt}]
+\foreach \off in {0,12.6}{
+	\begin{scope}[shift={(\off,0)}]
+		\fill[RoyalBlue!12] (0,2.7) rectangle (9,6.7);
+		\node[left] at (0,2.7) {$u$};
+		\node[left] at (0,6.7) {$v$};
+	\end{scope}}
+\draw[RoyalBlue,line width=1.3pt] (0,.3)--(3.1,5.7)--(5.9,3.7)--(9,8.4);
+\node[ext,label=above:{$\ell+h$}] at (3.1,5.7) {};
+\node[ext,label=below:{$\ell$}] at (5.9,3.7) {};
+\begin{scope}[shift={(12.6,0)}]
+	\draw[black!40,line width=1pt] (0,.3)--(3.1,3.6)--(5.9,1.6);
+	\draw[RoyalBlue,line width=1.3pt] (5.9,1.6)--(9,8.4);
+	\node[ext,label=above:{$\ell+h$}] at (3.1,3.6) {};
+	\node[ext,label=below:{$\ell$}] at (5.9,1.6) {};
+\end{scope}
+\end{tikzpicture}
+\caption{The refinement of an upward slope. The band is the overlap $[u,v]$. In case~(a), on the left, a connected set that attains both $u$ and~$v$ crosses all three new slopes. In case~(b), on the right, it stays in the last one.}
+\label{f:split}
+\end{figure}
+
+We need two consequences of this rule. The first one connects the collection to a level set.
+
+\begin{lemma}\label{l:forced}
+Let $F_0\subset I\times J$ be a continuum on which $A(x)=B(y)+\lambda$ and on which the common height attains both endpoints of the overlap of $I$ and $J$. Then, at every threshold $h\leq h_0$, each rectangle in the collection contains a continuum in $F_0$ on which the height attains both endpoints of the overlap of that rectangle.
+\end{lemma}
+
+\begin{proof}
+It suffices to consider one replacement. In case~(a), let $s_1<s_2$ be the times of the two new extrema on the axis of the replaced slope, ordered so that their heights are $\ell+h$ and~$\ell$. The points of $F_0$ at heights $u$ and~$v$ lie in the first and in the last of the three strips bounded by the lines at $s_1$ and~$s_2$. The set $F_0$ is a limit of polygonal paths joining these two points. Each path contains a subpath in each strip: the initial part up to the first visit to the line at~$s_1$, the part between the last visit to the line at $s_1$ before the first visit to the line at~$s_2$ and this first visit, and the final part after the last visit to the line at~$s_2$. Limits of these subpaths in the Hausdorff metric are continua in $F_0$, and they attain the heights $u$ and $\ell+h$ in the first strip, $\ell+h$ and $\ell$ in the second, and $\ell$ and~$v$ in the third. In case~(b) with $\ell<u$, the height of $F_0$ is at least $u>\ell$, so $F_0$ does not meet the line at which the height $\ell$ is attained, and it contains a point at height $v>\ell+h$. It therefore lies in the last strip. The remaining case follows by reflection.
+\end{proof}
+
+The second consequence holds for every level, whether or not a connected set exists.
+
+\begin{lemma}\label{l:span}
+Let $h_0>0$ and let $I$ and $J$ be slopes at threshold~$h_0$. There exists $\rho=\rho(A,B,I,J,h_0)>0$ such that, for every $\lambda\in\R$ for which the overlap of $I$ and $J$ has length greater than~$h_0$ and every $h\leq h_0$, the first coordinates of the rectangles in the collection cover an interval of length at least~$\rho$.
+\end{lemma}
+
+\begin{proof}
+In each rectangle, join a point at the lower height of the overlap to a point at the upper height by a segment, where the heights on both axes are interpolated linearly between extrema. We show by induction that these segments form a connected chain from height $u$ to height~$v$, where $[u,v]$ is the initial overlap. A replacement in case~(a) replaces a segment by three segments with common endpoints, and a replacement in case~(b) replaces it by one segment with the same endpoint heights. It remains to consider two consecutive segments whose common endpoint lies in the interior of a slope that is replaced. This endpoint lies at an extremum of the other path. If the extremum is a maximum, then its height is the upper endpoint of both overlaps. In both pairs the segment that ends at this height is then drawn in the last new slope if the height exceeds $\ell+h$, and in the first new slope otherwise. The case of a minimum is symmetric. The two new segments therefore still meet.
+
+The first coordinates of the chain cover an interval on which $A$ takes the values $u$ and~$v$. Since $v-u>h_0$ and $A$ is uniformly continuous on~$I$, the length of this interval is bounded below uniformly in~$\lambda$.
+\end{proof}
+
+\subsection{Growth of the collection}\label{ss:growth}
+
+Let $n(t)$ be the number of pairs in the collection at threshold $h=e^{-t}$, and let $K(t)$ be the sum of the lengths of their overlaps divided by~$h$. Every overlap has length at least~$h$, so $K\geq n$. Let
+\begin{equation*}
+\theta\coloneqq\frac{1+\sqrt{17}}2\, ,\qquad\kappa\coloneqq\frac{5-\theta}4\, ,\qquad V\coloneqq K-\kappa n\, .
+\end{equation*}
+We have $0<\kappa<1$ and $(1-\kappa)K\leq V\leq K$. In this subsection we show that $V$ grows at least like $e^{\theta t}$, for every level at once.
+
+We first compute the drift of~$V$. Between replacements, $K$ grows at rate~$K$. By~\eqref{e:rate}, a pair with overlap of length~$w$ is replaced by three pairs at rate $2(\nf wh-1)$, where the factor two counts the two axes. Each such replacement increases both $K$ and~$n$ by two. The drifts of $K$ and $n$ are therefore $5K-4n$ and $4K-4n$. Since $\theta^2-\theta-4=0$, the drift of $V$ is $\theta V$. Let $\nu_t$ denote the conditional rate at which $V$ is multiplied by $1+z$, as a measure in $z>0$. The drift identity reads
+\begin{equation}\label{e:drift}
+\frac{K(t)}{V(t)}+\int z\,d\nu_t(z)=\theta\, .
+\end{equation}
+
+One replacement can change many pairs at once, so we need a bound on the jumps of~$V$. Fix a compact time interval and $\eps>0$. Almost surely, for all sufficiently small~$h$, every slope $I$ of $A$ at threshold $h$ in this interval satisfies
+\begin{equation}\label{e:slopes}
+h^{2+\eps}\leq|I|\leq h^{2-\eps}\, ,\qquad\osc_IA\leq h^{1-\eps}\, ,\qquad\sup_{z\in\R}\#\{I:z\in A(I)\}\leq h^{-1-3\eps}\, ,
+\end{equation}
+and the same bounds hold for~$B$. The lower bound on $|I|$ and the bound on the oscillation follow from the H\"older continuity of $A$ and the upper bound on~$|I|$. The upper bound holds since the probability that a Brownian path does not fall by $2h$ during an interval of length $h^{2-\eps}$ is at most $\exp(-ch^{-\eps})$, and we take a union bound over a grid of starting times and over dyadic~$h$. For the last bound, every slope whose range contains $z$ spends its whole duration within $h^{1-\eps}$ of~$z$. Since Brownian local times are continuous~\citep[Chapter~VI, Theorem~1.7]{RY99}, the total time spent there is at most $Ch^{1-\eps}$, and each slope lasts at least $h^{2+\eps}$.
+
+Consider all $\lambda$ for which the overlap of $I$ and $J$ at threshold~$h_0$ is longer than~$h_0$. By Lemma~\ref{l:span} and~\eqref{e:slopes}, we have $n\geq ch^{-2+\eps}$ for all small~$h$, uniformly in~$\lambda$. A replacement of one slope in case~(a) changes at most $h^{-1-3\eps}$ pairs, since the slopes of the other path in these pairs are distinct and their ranges contain a common height. Every possible jump $1+z$ of $V$ therefore satisfies
+\begin{equation}\label{e:jump}
+z\leq Ch^{1-4\eps}\, .
+\end{equation}
+
+\begin{proposition}\label{p:growth}
+Almost surely, for every dyadic $h_0$, every pair of slopes $I$ and $J$ at threshold $h_0$, and every $\lambda\in\R$ such that the overlap of $I$ and $J$ is longer than $h_0$ and no extremum of $A$ in $I$ has the same height as an extremum of $B+\lambda$ in $J$, we have
+\begin{equation*}
+\liminf_{t\to\infty}\frac{\log V(t)}t\geq\theta\, .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} We show that, for a deterministic $\lambda$ and a fixed pair of slopes, one unit of time increases $\log V$ by almost $\theta$, except with very small probability. Let $k$ be a positive integer and let $D\coloneqq\log V(k+1)-\log V(k)$. For every $q>0$, the exponential formula for jump processes gives
+\begin{equation*}
+\E\left[\exp\left(-qD+\int_k^{k+1}\left(\frac{qK(t)}{V(t)}+\int\left(1-(1+z)^{-q}\right)d\nu_t(z)\right)dt\right)\,\middle|\,\F_k\right]\leq1\, ,
+\end{equation*}
+where $\F_k$ is generated by the heights of the extrema up to time~$k$. Let $d_k\coloneqq e^{-\nf k2}$ and $b_k\coloneqq e^{-\nf k8}$. If all possible jumps in $[k,k+1]$ satisfy $z\leq d_k$, then~\eqref{e:drift} and the inequality $1-(1+z)^{-q}\geq qz-\nf12q(q+1)z^2$ show that the inner integrand is at least $q\theta-\nf12q(q+1)\theta d_k$. Taking $q=\nf{b_k}{\theta d_k}$ in Markov's inequality, we find that the probability that all possible jumps satisfy $z\leq d_k$ and that
+\begin{equation}\label{e:unit-growth}
+\log V(k+1)-\log V(k)\geq\theta-b_k-\theta d_k
+\end{equation}
+fails is at most $\exp(-(2\theta)^{-1}e^{\nf k4})$.
+
+\smallskip
+\emph{Step 2.} We pass to all $\lambda$ simultaneously. The probability in Step~1 is summable over $k$ after a union bound over all $\lambda\in e^{-40k}\Z\cap[-k,k]$. By~\eqref{e:jump}, the bound $z\leq d_k$ holds for all large~$k$ and all~$\lambda$. Hence, almost surely, \eqref{e:unit-growth} holds for all large~$k$ and all such~$\lambda$.
+
+At threshold $e^{-(k+1)}$, consider the first $e^{3k}$ extrema of each path. By~\eqref{e:slopes}, for large~$k$ these include every extremum in $I$ and in~$J$. The difference of two distinct numbers of the form $A(t_i)-B(s_j)$ contains a sum of independent exponential variables with signs, and conditionally on all but one of them it has density at most $e^{k+1}$. There are at most $e^{12k}$ pairs of such numbers. By the Borel--Cantelli lemma, for all large~$k$ every two of them differ by at least $e^{-30k}$.
+
+Let $\lambda$ be as in the statement. For large~$k$ there exists $\lambda_k\in e^{-40k}\Z$ with $|\lambda-\lambda_k|\leq2e^{-40k}$ such that no number $A(t_i)-B(s_j)$ lies between $\lambda$ and~$\lambda_k$. The rule in Section~\ref{ss:pairs} depends only on comparisons between such numbers and the level, so the collections for $\lambda$ and $\lambda_k$ consist of the same pairs up to time $k+1$. Each overlap length differs by at most $4e^{-40k}$, so the two values of $\log V$ differ by at most $Ce^{-39k}$ at times $k$ and $k+1$. Therefore~\eqref{e:unit-growth} holds for~$\lambda$ and all large~$k$ with an additional error $Ce^{-39k}$. Summing over $k$ gives the proposition at integer times. This suffices because $V$ is nondecreasing.
+\end{proof}
+
+\subsection{The first rectangle and the count}\label{ss:start}
+
+\begin{lemma}\label{l:start}
+Almost surely, for every $\lambda$ and $F$ as in Theorem~\ref{t:levels}, there exist a dyadic~$h$, slopes $I$ and $J$ at threshold~$h$ whose overlap is longer than~$h$, and a continuum $F_0\subset F\cap(I\times J)$ on which the height attains both endpoints of the overlap, such that no extremum of $A$ in $I$ has the same height as an extremum of $B+\lambda$ in~$J$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We remove coincidences of heights. By the density argument in Section~\ref{ss:extrema}, almost surely the difference of two distinct numbers $A(t_i)-B(s_j)$ is never of the form $\pm2^{-m}$ or $\pm2^{-m}\pm2^{-n}$ with integers $m$ and~$n$. Hence, for given~$\lambda$, at most one pair of extrema satisfies $A(t_i)-B(s_j)-\lambda\in\{0\}\cup\{\pm2^{-m}:m\geq1\}$. If there is such a pair, then we replace $F$ by a continuum contained in $F$ that has at least two points and does not meet the vertical line at the first extremum. This is possible since neither path is constant on an interval, so $F$ is not contained in a vertical line. We may therefore assume that no coincidence occurs in the rectangles that meet~$F$.
+
+\smallskip
+\emph{Step 2.} We show that, for small~$h$, a path that follows $F$ crosses a rectangle with overlap at least~$h$ between two distinct sides. The height is not constant on~$F$, since both projections of $F$ are nontrivial intervals. For small $h$ the rectangles $I\times J$ cover~$F$, and the oscillation of the height on each of them is much smaller than the oscillation on~$F$. No corner of a rectangle belongs to~$F$. The set $F$ meets only two sides of each rectangle, those on which one of the endpoint heights of the overlap is attained. Join two points of $F$ at the extreme heights by polygonal paths that converge to $F$ and cross the grid transversally, and list the sides that such a path crosses, with the height attained at each side. The first and last heights in this list differ by more than~$h$.
+
+Suppose that the path crosses between distinct sides only in rectangles with overlap shorter than~$h$. Since every range is longer than~$h$, such an overlap runs from a minimum of one path to a maximum of the other, say from $u=A(t_i)$ to $v=B(s_j)+\lambda$. The other endpoints of the two slopes of $A$ at $t_i$ are above $u+h>v$, and the other endpoints of the two slopes of $B+\lambda$ at $s_j$ are below $v-h<u$. Hence the four rectangles at the corner $(t_i,s_j)$ all have overlap $[u,v]$, and the only sides of them that meet $F$ are the four sides at this corner (see Figure~\ref{f:short}). Every later crossing between distinct sides starts from one of these four sides, so it takes place in one of the same four rectangles. The heights in the list therefore take only the values $u$ and~$v$, which is impossible because $v-u<h$.
+
+Some rectangle with overlap at least~$h$ is thus crossed between the same two sides along a sequence of paths converging to~$F$. The Hausdorff limit of the crossings is the required continuum~$F_0$. The overlap is longer than $h$ by Step~1.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.6cm,y=.48cm,line cap=round,line join=round,font=\small,
+	lo/.style={circle,fill=RoyalBlue,inner sep=1.7pt},hi/.style={circle,fill=BrickRed,inner sep=1.7pt}]
+\draw[RoyalBlue,line width=1pt] (4,0)--(4,7);
+\draw[BrickRed,line width=1pt] (0,3.5)--(8,3.5);
+\draw[black!70,thick,dashed] (2,3.5)--(4,5.25)--(6,3.5)--(4,1.75)--cycle;
+\node[lo,label=above right:{$u$}] at (4,5.25) {};
+\node[lo,label=below right:{$u$}] at (4,1.75) {};
+\node[hi,label=above left:{$v$}] at (2,3.5) {};
+\node[hi,label=above right:{$v$}] at (6,3.5) {};
+\node[below] at (4,0) {$x=t_i$};
+\node[right] at (8,3.5) {$y=s_j$};
+\end{tikzpicture}
+\caption{The four rectangles at a minimum of $A$ and a maximum of $B+\lambda$ with $v-u<h$. A path that follows $F$ can only alternate between the four sides at the corner.}
+\label{f:short}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{t:levels}]
+Let $\lambda$ and $F$ be as in the theorem, and let the slopes $I$ and $J$ and the continuum $F_0$ be given by Lemma~\ref{l:start}. Let $\eps>0$ and let $h=e^{-t}$ be small. By Lemma~\ref{l:forced}, $F$ meets each of the $n(t)$ rectangles in the collection that starts from $I\times J$. By~\eqref{e:slopes}, the sides of these rectangles are at least $h^{2+\eps}$, so a square of side $h^{2+\eps}$ meets at most nine of them. By~\eqref{e:slopes} we also have $V\leq K\leq h^{-\eps}n$. Hence
+\begin{equation*}
+N_{h^{2+\eps}}(F)\geq\frac{n(t)}9\geq\frac{h^\eps V(t)}9\, .
+\end{equation*}
+By Proposition~\ref{p:growth}, the lower box dimension of $F$ is at least $\nf{\theta-\eps}{2+\eps}$. Letting $\eps\to0$ gives the bound $\nf{\theta}2=\nf{1+\sqrt{17}}4$.
+\end{proof}

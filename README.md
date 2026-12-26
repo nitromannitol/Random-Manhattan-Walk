@@ -1,15 +1,14 @@
 # Return probabilities and the scaling limit of the random Manhattan walk
 
 [![LaTeX CI](https://github.com/nitromannitol/Random-Manhattan-Walk/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Random-Manhattan-Walk/actions/workflows/build.yml)
-
-**[Lean formalization of the December 22 version](https://github.com/nitromannitol/Manhattan-Transience)**
-
 [![Lean CI](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/build.yml)
 [![Comparator audit](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Manhattan-Transience/actions/workflows/comparator.yml)
 
-> [*Quenched return probabilities and displacement for the random Manhattan walk*](random-manhattan-walk.pdf) · [LaTeX source](random-manhattan-walk.tex)
+> [*Return probabilities and scaling limit for the random Manhattan walk*](random-manhattan-walk.pdf) · [LaTeX source](random-manhattan-walk.tex)
 >
-> **AI-generated and unverified.** Version of December 17, 2026, with a notice and provenance added December 18. No person has verified the proofs.
+> **AI-generated and unverified.** Draft of December 22, 2026. No person has verified the proofs.
+
+[Lean statements and proofs](https://github.com/nitromannitol/Manhattan-Transience/blob/main/ManhattanScaling/MainTheorems.lean) cover the main results in Section 1.
 
 Give each street of the square lattice a random one-way direction.
 At each intersection a walker tosses a fair coin to decide whether to follow the horizontal street or the vertical one.
@@ -49,7 +48,7 @@ The proposed estimates below quantify how quickly the probability of a visit fal
 
 ## Main claims of the manuscript
 
-### Theorem 1. Returns
+### Theorem 1.1. Returns
 
 For almost every environment, along admissible times,
 
@@ -57,16 +56,17 @@ $$\lim_{t\to\infty}\frac{\log p_t^\omega(0,0)}{\log t}=-\frac43.$$
 
 The claim for the average over street maps is $\mathbb E p_t^\omega(0,0)\asymp t^{-4/3}$, where $\asymp$ means bounds above and below by positive constant multiples.
 
-There is also a bound over a whole time interval.
-For every $0<\delta<1$ there are deterministic constants $0<c_\delta<C_\delta$ such that for every sufficiently large integer $T$, with environment probability at least $1-\delta$,
+The bounds also hold throughout a time interval.
+There are constants $C,\beta>0$ and, for every $q\ge1$, a constant $C_q$.
+For every power of two $K\ge4$ and integer $T\ge C K^\beta$, with probability at least $1-C_q K^{-q}$ over the map,
 
-$$c_\delta\le t^{4/3}p_t^\omega(0,0)\le C_\delta$$
+$$e^{-C K^\beta}\le t^{4/3}p_t^\omega(0,0)\le CK$$
 
 at every admissible time $t$ in $[T,2T]$.
 The set of good maps can depend on $T$.
 The almost sure exponent alone would allow the normalized probabilities to fluctuate.
 
-### Theorem 2. Collisions and transition probabilities
+### Theorem 1.2. Collisions and transition probabilities
 
 Start two walks at the origin on the same map, using independent coins.
 Their probability of occupying the same site at time $t$, averaged over the map, is claimed to satisfy
@@ -76,7 +76,7 @@ $$\mathbb E\sum_{y\in\mathbb Z^2}p_t^\omega(0,y)^2\asymp t^{-4/3}.$$
 For either clock and all $t\ge1$ the manuscript also gives $\sup_{x,y}\mathbb E p_t^\omega(x,y)\le C t^{-4/3}$ for an absolute constant $C$.
 Here and below discrete times are integers.
 
-### Theorem 3. Displacement
+### Theorem 1.3. Displacement
 
 Fix $0<\delta<1/2$.
 For either clock and all sufficiently large $T$, the claim is that a set of environments of probability at least $1-\delta$ has the following properties.
@@ -88,6 +88,7 @@ At each such time, with probability at least $1-\delta$ for the walk on that map
 
 $$c\delta^{3/2}s^{2/3}\le |X_s|\le C\delta^{-1}s^{2/3}.$$
 
+The return bound $p_s^\omega(0,0)\le C\delta^{-1}s^{-4/3}$ holds on that set as well.
 The same set of maps works for all these times. The probability for the walk is evaluated at each time separately.
 
 ## Why the return lower bound is harder
@@ -104,73 +105,57 @@ Two densities can have the same sum of squares and still concentrate on disjoint
 The proposed proof bounds the regions where each density is very small by estimating its logarithm.
 Varying the splitting time then gives overlap at the required return time.
 
-## The proposed scaling limit
+### Theorems 1.4 and 1.5. The scaling limit
 
-Let $R$ be the spatial scale and put $T=R^{3/2}$.
-At macroscopic time $s>0$ the rescaled position in continuous time is $X_{Ts}/R$.
-In discrete time use step $\lfloor2Ts\rfloor$.
-The partial sums of the row signs and of the column signs, divided by $\sqrt R$ on this spatial scale, give two independent two-sided Brownian motions in the limit.
+Add up the row directions and the column directions separately.
+On a spatial scale $R$, dividing each sum by $\sqrt R$ gives two independent Brownian motions in the limit.
+Theorem 1.4 says that these two paths determine a random transition density.
+In continuous time, scale space down by $R$, time by $R^{3/2}$ and multiply the transition probabilities by $R^2$.
+The interpolated densities converge in law, locally uniformly for positive times, jointly with the two rescaled sums.
+In discrete time the walk takes twice as many steps and occupies just one parity class, so the density factor is $R^2/2$ on that class.
 
-**Theorem 61 and Sections 37–38.** The manuscript claims joint convergence of the rescaled environment, transition kernels and walks.
-The Brownian pair determines a continuous, strictly positive transition density $\mathcal K(s,x,y)$.
-Conditional on the pair, the limiting walk is a continuous Markov process with this density.
-The pair determines the conditional law. Sampling a path still requires randomness.
+Theorem 1.5 gives convergence of the conditional path laws together with the rescaled environment.
+The limit starts at the origin and is Markov given the Brownian paths.
+Its paths are locally Hölder continuous of every order below $2/3$.
 
-**Section 42.** After averaging over the Brownian pair, the limiting path has stationary increments and is self-similar with index $2/3$.
-Write $k_s(z)=\mathbb E\mathcal K(s,0,z)$ for its density at time $s$.
-The proposed local limit theorem gives, in continuous time,
-
-$$R^2\mathbb E p_{Ts}^\omega(0,y)=k_s(y/R)+o(1)$$
-
-uniformly when $s$ stays in a compact subinterval of $(0,\infty)$ and $y/R$ stays in a bounded set.
-For discrete time $n$, take $s=n/(2T)$ and replace the multiplier $R^2$ by $R^2/2$ on the compatible parity class.
-On the other class the probability is zero.
-
-## Reading the manuscript
-
-| Where | What to look for |
-| --- | --- |
-| Pages 6–7 | Theorems 1–3, including the dependence on confidence |
-| Sections 3–5 | Exit probabilities, collisions and displacement |
-| Sections 6–10 | Time regularity, overlap and the return lower bound |
-| Sections 29–38 | Comparison at two resolutions and construction of the limiting law |
-| Sections 39–43 | Exceptional scales, local limits and leading constants |
-| Provenance and prompt transcript | How the text was produced and what was checked |
+**Corollary 1.6** gives positive, finite leading constants for the averaged return probability, collision probability and mean-square displacement.
+**Proposition 1.7** shows that for any fixed $a>0$ and $0<\varepsilon<1$, at each sufficiently large time $t$ a positive fraction of maps give the walk probability at least $1-\varepsilon$ of moving at least $a t^{2/3}$ to the right.
+The fraction is bounded below independently of $t$.
 
 ## Development and verification
 
-Ahmed Bou-Rabee chose the problem, wrote prompts, ran the AI agents and released the text.
-The starting material included an AI-generated manuscript from December 11 and a ChatGPT text shared by Yuval Peres.
-On December 17, AI agents extended and revised the argument in three rounds of simplification.
-Only AI models have checked the proofs.
-LaTeX CI compiles the manuscript and checks for unresolved references and citations.
-The Lean CI and comparator badges refer to the separate `ManhattanScaling` library.
-It follows an unpublished December 22 revision. The checks do not verify the December 17 manuscript linked above.
+Development is by Ahmed Bou-Rabee, Yuval Peres and Linzhi Yang.
+The end of the introduction describes how AI models produced the text.
+AI agents wrote the Lean statements and proofs in [ManhattanScaling](https://github.com/nitromannitol/Manhattan-Transience/tree/main/ManhattanScaling).
+The Lean CI and comparator badges track that repository.
+Lean checks proofs of the formal statements. Whether those statements capture the intended mathematics still needs human review.
+LaTeX CI builds the paper and checks its references and citations.
 
-To build the PDF from the repository root, run the following command three times so that the contents and references settle.
+## Build the paper
+
+Run these commands from the repository root with TeX Live installed.
 
 ~~~sh
+pdflatex random-manhattan-walk.tex
+bibtex random-manhattan-walk
+pdflatex random-manhattan-walk.tex
+pdflatex random-manhattan-walk.tex
 pdflatex random-manhattan-walk.tex
 ~~~
 
 ## How to cite this text
 
-Bou-Rabee and Peres are not the authors of this manuscript. Neither takes responsibility for its correctness or clarity.
-Please use the citation on the first page.
-
-> AI-generated text, unverified. *Quenched return probabilities and displacement for the random Manhattan walk.* Produced with AI agents run by A. Bou-Rabee. Version of 17 December 2026. https://github.com/nitromannitol/Random-Manhattan-Walk
+> AI-generated text, unverified. *Return probabilities and scaling limit for the random Manhattan walk.* Produced with AI agents run by A. Bou-Rabee. Version of 22 December 2026. https://github.com/nitromannitol/Random-Manhattan-Walk
 
 ```bibtex
 @misc{random-manhattan-walk-ai,
   author       = {{AI-generated text, unverified}},
-  title        = {Quenched return probabilities and displacement for the random {M}anhattan walk},
+  title        = {Return probabilities and scaling limit for the random {M}anhattan walk},
   howpublished = {\url{https://github.com/nitromannitol/Random-Manhattan-Walk}},
-  note         = {Produced with AI agents run by A. Bou-Rabee. Version of 17 December 2026},
+  note         = {Produced with AI agents run by A. Bou-Rabee. Version of 22 December 2026},
   year         = {2026}
 }
 ```
-
-This text will not be posted to arXiv. If we come to understand the arguments, we will write a human exposition, with its own authors, that cites this text and the people who produced it.
 
 ## License
 

@@ -1,0 +1,112 @@
+\section{The energies of the walk and of the reversed walk}\label{s:singular}
+
+In this section we prove Theorem~\ref{t:singular}, which asserts that the energy measures of a solution for the walk and of a solution for the reversed walk are carried by disjoint sets. We use the setting and the notation of Section~\ref{s:products}.
+
+\begin{theorem}\label{t:singular}
+Almost surely, the energy measures $\mu$ and $\nu$ of the functions $U$ and $V$ in~\eqref{e:UV} are mutually singular.
+\end{theorem}
+
+The proof is by contradiction and uses the contour argument of Section~\ref{s:local} a second time. Suppose that both measures have positive density at a point~$y$ with respect to their sum. We look at $U$ and $V$ on small squares around~$y$. There are two real numbers $z$ for which the measure on the right side of~\eqref{e:chain} has density zero at~$y$. For these $z$ the field $\fb\psi(U+zV)$ is almost divergence free for every~$\psi$, and Section~\ref{ss:contour} shows that $U+zV$ is almost constant. Since this holds for two values of~$z$, both $U$ and $V$ are almost constant, but this contradicts the positive energy near~$y$.
+
+\subsection{Magnification at an arbitrary point}
+
+The point $y$ depends on the Brownian motions, so $A$ and $B$ do not look like Brownian motions around~$y$ on every scale. The next lemma shows that on many scales they still have the property that we need. For an open rectangle $D$ let $\mathcal T(D)$ be the set of functions $S(x_1,x_2)=A(x_2)-B(x_1)$ on $D$ such that neither $A$ nor $B$ is constant on an interval and such that every continuum in $D$ with at least two points on which $S$ is constant has upper box dimension greater than~$1.268$. If $A$ and $B$ are independent Brownian motions, then almost surely $S\in\mathcal T(D)$. This follows from Theorem~\ref{t:levels} for the increments of $A$ and $B$ from the lower left corner of~$D$.
+
+For $y\in\R^2$ and $j\geq0$ let
+\begin{equation}\label{e:zoom}
+S_j^y(w)\coloneqq2^{\frac j2}\left(S(y+2^{-j}w)-S(y)\right)\, ,\qquad S(x_1,x_2)\coloneqq A(x_2)-B(x_1)\, .
+\end{equation}
+
+\begin{lemma}\label{l:zoom}
+Almost surely, the following holds for every $y\in\R^2$. Let $\mathcal I$ be a set of nonnegative integers with lower density at least~$\nf12$ such that the functions $S_j^y$ with $j\in\mathcal I$ are bounded in the $0.48$-H\"older norm on~$[-2,2]^2$. Then there is a sequence in $\mathcal I$ tending to infinity along which $S_j^y$ converges uniformly on $[-1,1]^2$ to a function in~$\mathcal T((-1,1)^2)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We choose compact sets of paths. For $d\geq1$ let $T_d=[-1,-2^{-d}]\cup[2^{-d},1]$, and for a pair of functions on $[-1,1]$ consider their restrictions to~$T_d$, where on each of the two intervals we subtract the value at the endpoint closest to zero. For two independent Brownian motions the function $S$ of this pair belongs to $\mathcal T(D)$ for each of the four open rectangles $D$ in $T_d\times T_d$, almost surely. The law of the pair is inner regular, so for every $p_d>0$ there is a compact set $\mathcal C_d$ of pairs with this property that has probability at least~$1-p_d$. We choose $p_d$ small in Step~2.
+
+\smallskip
+\emph{Step 2.} We bound the number of scales at which the restriction is far from~$\mathcal C_d$. Fix $y$ and~$d$. The restrictions to $T_d$ of the magnified paths at scales $j$ in one residue class modulo $d$ depend on disjoint increments and are independent. If $p_d$ is small, then the probability that more than $2^{-d-4}N$ of the scales $j<N$ have a restriction outside~$\mathcal C_d$ is at most $C(d)e^{-10N}$. By a union bound and the Borel--Cantelli lemma, for all integers $m$ and $k$, almost surely for all large~$N$, the number of these scales is at most $2^{-d-4}N$ for every point $y$ in $[-m,m]^2\cap k^{-1}2^{-N}\Z^2$. Let $y\in[-m,m]^2$ be arbitrary and let $x$ be the closest point of this grid. If $j<N$ and $S_j^y$ has $0.48$-H\"older norm at most $M$ on $[-2,2]^2$, then the restrictions at $y$ and at $x$ differ by at most~$CMk^{-0.48}$.
+
+\smallskip
+\emph{Step 3.} We find the sequence of scales. Let $y$ and $\mathcal I$ be as in the statement. For every $k_1\geq1$, Step~2 with $k$ large shows that infinitely many $j\in\mathcal I$ have the property that the restriction of the magnified paths to $T_d$ is within $\nf1{k_1}$ of $\mathcal C_d$ for every $d\leq k_1$, since $\sum_d2^{-d-4}<\nf12$. By the Arzel\`a--Ascoli theorem there is a sequence of such~$j$, with $k_1\to\infty$, along which $S_j^y$ converges uniformly. The restrictions of the limit $S_\infty$ to $T_d$ belong to~$\mathcal C_d$ for every~$d$. Hence $S_\infty\in\mathcal T(D)$ for each of the four open quadrants $D$ of $(-1,1)^2$, and its two components are not constant on an interval. Let $\Gamma\subset(-1,1)^2$ be a continuum with at least two points on which $S_\infty$ is constant. If $\Gamma$ is contained in the coordinate axes, then it contains a segment of an axis, on which one of the components is constant, and this is impossible. Otherwise $\Gamma$ has a point in an open quadrant. By the boundary bumping theorem~\citep[Theorem~5.4]{Nad92}, the connected component of this point in the intersection of $\Gamma$ with a small closed ball around it contains a point of the boundary of the ball. This component is a continuum with at least two points in the quadrant, so its upper box dimension is greater than~$1.268$.
+\end{proof}
+
+\subsection{The contour argument for continuous functions}
+
+\begin{lemma}\label{l:constant}
+Let $S_n(x_1,x_2)=A_n(x_2)-B_n(x_1)$ be functions on $[-1,1]^2$ whose components are bounded in the $0.48$-H\"older norm and that converge uniformly to a function in $\mathcal T((-1,1)^2)$. Let $W_n$ be continuous functions on $[-1,1]^2$ that converge in $L^2$ to a function~$W$ and satisfy
+\begin{equation}\label{e:shift-W}
+\int|W_n(x+q)-W_n(x)|^2\,dx\leq Ch^{1.49}\qquad\text{for}\ |q|_\infty\leq h\leq1\, ,
+\end{equation}
+where the integral is over the set of $x$ with $x,x+q\in[-1,1]^2$. Let $\fb_n=(A_n',B_n')$, and define the pairing~\eqref{e:pairing} with averages of $\fb_n$ over squares of a translate, which may depend on~$n$, of the dyadic partitions. Suppose that there are $\eps_n\to0$ such that, for every smooth function $\psi$ with bounded derivatives and every $\zeta\in C_c^\infty((-1,1)^2)$,
+\begin{equation}\label{e:entropy}
+\left|\langle\fb_n\psi(W_n),\nabla\zeta\rangle\right|\leq\eps_n\left(\|\psi'\|_\infty+\|\psi''\|_\infty\right)\|\zeta\|_\infty\, .
+\end{equation}
+Then $W$ is constant.
+\end{lemma}
+
+\begin{proof}
+Suppose that $W$ is not constant. Let $Q_0\subset(-1,1)^2$ be a closed square centered at the origin on which $W$ is not constant. We construct functions on finer and finer grids in $Q_0$ that satisfy the conditions of Lemma~\ref{l:contour}, which is a contradiction.
+
+\emph{Step 1.} We define the field~$J$. By~\eqref{e:shift-W}, the functional $\mathcal W(\ell)$ of Section~\ref{ss:regular} with $p=2$, with integrals in place of sums, and with $W_n$ in place of $u$ has a bounded integral over all horizontal and over all vertical lines, since $1.49>2s$. The estimates~\eqref{e:morrey} and~\eqref{e:line-osc} hold with $p=2$. As in the proof of Lemma~\ref{l:line}, there are intervals $\Lambda_n$ of length bounded below such that some line contains two intervals of length bounded below in the interior of $Q_0$, on which $W_n<\lambda$ and $W_n>\lambda$ for every $\lambda\in\Lambda_n$. Let $\delta_n\to0$ be such that $\eps_n\delta_n^{-2}\to0$. Let $\psi_\lambda(a)\coloneqq\phi(\nf{a-\lambda}{\delta_n})$, where $\phi\in C_c^\infty(\R)$ is equal to one on~$[-1,1]$. Let $k_\rho$ be a smooth probability density on $\R^2$ that is a product of two functions of one variable with support in $(-\rho,\rho)$. For $x\in Q_0$ and small $\rho$ let $J(x)$ be the vector whose components are the pairings of $\fb_n\psi_\lambda(W_n)$ with $k_\rho(x-\cdot)e_1$ and with $k_\rho(x-\cdot)e_2$. Then $J$ is smooth. By~\eqref{e:entropy},
+\begin{equation}\label{e:div-J}
+\int_{Q_0}|\Div J|\,dx\leq C\eps_n\delta_n^{-2}\to0\, .
+\end{equation}
+If $|W_n-\lambda|\leq\delta_n$ on $D_\rho(x)$, then $J(x)=(\partial_2S_n^\rho(x),-\partial_1S_n^\rho(x))$, where $S_n^\rho$ is the convolution of $S_n$ with~$k_\rho$.
+
+\smallskip
+\emph{Step 2.} We bound the flux of $J$ through segments of vertical lines. Let $\lambda$ be uniformly distributed in~$\Lambda_n$. The flux through the segment $\{x_1\}\times[a,a_1]$ is an average over $x$ with $|x-x_1|\leq\rho$ of the pairings of $A_n'$ with the function $\psi_\lambda(W_n(x,\cdot))\,\chi$ of one variable, where $0\leq\chi\leq1$ has total variation at most two. We write the pairing as a sum over dyadic scales $h$ as in the proof of Lemma~\ref{l:pairing}. The averages of $A_n'$ over intervals of length $h$ are at most $Ch^{\alpha-1}$ with $\alpha=0.48$. The term of scale $h$ is at most
+\begin{equation*}
+Ch^{\alpha-1}\int\psi_\lambda(W_n(x,a))\,da\qquad\text{and at most}\qquad Ch^\alpha\left(1+\sum_I\osc_I\psi_\lambda(W_n(x,\cdot))\right)\, ,
+\end{equation*}
+where $I$ ranges over intervals of length $h$ that partition the line. These bounds do not depend on the segment. The expectation over $\lambda$ of $\osc_I\psi_\lambda(W_n(x,\cdot))$ is at most $C\osc_IW_n(x,\cdot)$. By~\eqref{e:line-osc}, the mean over $x_1$ and $\lambda$ of the largest absolute flux through a segment is at most $C\sum_h\min(\delta_nh^{\alpha-1},h^\alpha+h^{\alpha+s-1})$, uniformly in~$\rho$. This tends to zero as $n\to\infty$, since $\alpha+s>1$. The horizontal lines are treated in the same way.
+
+\smallskip
+\emph{Step 3.} We pass to a grid. For each $n$ let $\rho=\rho_n$ be small and let $N=N_n$ be a large power of two such that $W_n$ varies by at most $\nf{\delta_n}4$ on squares of side $10(\rho_n+N_n^{-1})$. Let $u$ be the restriction of $W_n$ to a grid in $Q_0$ with $(N+1)^2$ points and mesh comparable to~$\nf1N$, let $H_N$ be the restriction of $S_n^\rho$ to the centers of its squares, and let $J_e$ be the flux of $J$ through the dual of the edge~$e$. We choose the grid among its translates by less than the mesh such that the averages over all lines of $\mathcal W(\ell)$, of $N^{1.49}|du|^2$, and of the fluxes in Step~2 are bounded by constant multiples of their means. This is possible by~\eqref{e:shift-W} and Markov's inequality. We check the conditions of Lemma~\ref{l:contour}. Condition~(i) holds since $S_n^{\rho_n}$ converges to the limit of~$S_n$. Condition~(ii) holds by Step~1 for the line of the grid closest to the line found there, after shortening $\Lambda_n$ by $\delta_n$ at both ends. For~(iii), $\omega_i(I)$ is at most the sum of the oscillations of $u$ on two pieces of columns and of the average of $|du(e)|$ over the horizontal edges between them. By~\eqref{e:line-osc}, the mean over $i$ of $\sum_I\omega_i(I)$ is at most $Ch^{s-1}+Ch^{-1}N^{-0.745}\leq Ch^{s-1}$. For~(iv), if $e$ is crossed, then $|W_n-\lambda|\leq\delta_n$ on the $\rho$-neighborhood of its dual, and Step~1 gives $J_e=\nabla^\perp H_N(e)$. The sum of $|\Div J|$ over the vertices is at most~\eqref{e:div-J}, and the fluxes were bounded in Step~2. By Lemma~\ref{l:contour} this is impossible.
+\end{proof}
+
+\subsection{Mutual singularity of the energies}
+
+\begin{proof}[Proof of Theorem~\ref{t:singular}]
+Let $\pi\coloneqq\mu+\nu$, and suppose that $\mu$ and $\nu$ are not mutually singular.
+
+\emph{Step 1.} We choose a point $y$ and a set of scales. By Proposition~\ref{p:mixed}, $\sigma$ has a density with respect to~$\pi$. By the differentiation theorem for Radon measures there is a point $y$ at which the densities
+\begin{equation*}
+\theta_1=\frac{d\mu}{d\pi}(y)>0\, ,\qquad\theta_2=\frac{d\nu}{d\pi}(y)>0\, ,\qquad\theta_3=\frac{d\sigma}{d\pi}(y)
+\end{equation*}
+exist and are the limits, in the $L^1(\pi)$ sense, of the densities on the squares $D_t(y)$ as $t\to0$. A covering argument shows that $\pi$-almost every point also satisfies $\pi(D_{2^{-j}}(y))\geq2^{-3j}$ for all large~$j$. For $t=2^{-j}$ let $M_j\coloneqq\pi(D_{64t}(y))$, and let $\mathcal I$ be the set of $j$ with
+\begin{equation}\label{e:doubling}
+G_j(y)\leq4X(m)\qquad\text{and}\qquad\pi(D_{\nf t2}(y))\geq e^{-100}M_j\, ,
+\end{equation}
+where $y\in(-m,m)^2$. By~\eqref{e:cost-sum}, the first condition fails for at most a quarter of the indices $j<N$. The product over $j<N$ of the ratios $\nf{M_j}{\pi(D_{\nf t2}(y))}$ telescopes and is at most $C(y)(2^{3N})^7$, so the second condition fails for at most a quarter of the indices if $N$ is large. Hence $\mathcal I$ has lower density at least~$\nf12$.
+
+\smallskip
+\emph{Step 2.} We magnify. For $j\in\mathcal I$ let
+\begin{equation*}
+U_j(w)\coloneqq t^{\frac14}M_j^{-\frac12}\left(U(y+tw)-U_{D_{4t}(y)}\right)\qquad\text{and}\qquad V_j(w)\coloneqq t^{\frac14}M_j^{-\frac12}\left(V(y+tw)-V_{D_{4t}(y)}\right)\, .
+\end{equation*}
+By~\eqref{e:loc-stream}, the functions $S_j^y$ in~\eqref{e:zoom} with $j\in\mathcal I$ are bounded in the $0.48$-H\"older norm on $[-2,2]^2$. By Lemma~\ref{l:zoom}, along a sequence in $\mathcal I$ they converge to a function in~$\mathcal T((-1,1)^2)$. Since $M_j\geq t^3$ for large~$j$, the numbers $m_j(y)$ and $\hat m_j(y)$ in~\eqref{e:local-mass} are at most~$CM_j$. By~\eqref{e:loc-mean} and~\eqref{e:loc-shift}, the functions $U_j$ and $V_j$ are bounded in $L^2([-1,1]^2)$ and satisfy~\eqref{e:shift-W}. After passing to a further subsequence they converge in $L^2([-1,1]^2)$.
+
+Let $\fb_j=\nabla^\perp S_j^y$ be the drift for~$S_j^y$, so that $\fb(y+tw)=t^{-\nf12}\fb_j(w)$. For $z\in\R$ let $W_j=U_j+zV_j$. Let $\zeta\in C_c^\infty((-1,1)^2)$. We apply~\eqref{e:chain} to the function $\zeta(t^{-1}(\cdot-y))$ and to $\psi$ composed with the affine map that takes $U+zV$ to~$W_j$. Changing variables and dividing by $\sqrt t$, we obtain
+\begin{equation}\label{e:chain-zoom}
+\begin{split}
+-\langle\fb_j\psi(W_j),\nabla\zeta\rangle={}&t^{\frac74}M_j^{-\frac12}\int\zeta\psi'(W_j)\,(F+z\hat F)(y+tw)\,dw\\
+&+\frac1{M_j}\int\zeta\left(\frac{\cdot-y}t\right)\psi''(W_j)\,d\left(\mu+z\sigma-z^2\nu\right)\, ,
+\end{split}
+\end{equation}
+where $W_j$ in the last integral is evaluated at $t^{-1}(\cdot-y)$. Since $M_j\geq t^3$, the first term on the right is at most $Ct^{\nf14}\|\psi'\|_\infty\|\zeta\|_\infty$.
+
+\smallskip
+\emph{Step 3.} We show that the limits of $U_j$ and $V_j$ are constant. Let $z$ be one of the two solutions of $\theta_1+\theta_3z-\theta_2z^2=0$, which are real and distinct since $\theta_1\theta_2>0$. The measure $\mu+z\sigma-z^2\nu$ then has density zero at~$y$ with respect to~$\pi$. By the choice of~$y$,
+\begin{equation*}
+\frac1{M_j}\left|\mu+z\sigma-z^2\nu\right|(D_t(y))\leq\frac1{\pi(D_{64t}(y))}\int_{D_{64t}(y)}\left|\frac{d(\mu+z\sigma-z^2\nu)}{d\pi}\right|d\pi\to0\, .
+\end{equation*}
+By~\eqref{e:chain-zoom}, the functions $W_j$ satisfy~\eqref{e:entropy}, and Lemma~\ref{l:constant} shows that the limit of $U_j+zV_j$ is constant. Since this holds for both solutions~$z$, the limits of $U_j$ and of $V_j$ are constant.
+
+\smallskip
+\emph{Step 4.} We derive a contradiction. Let $\zeta\in C_c^\infty((-1,1)^2)$ be nonnegative with $\zeta=1$ on $[-\nf12,\nf12]^2$. We apply~\eqref{e:chain-zoom} with $z=0$ and $\psi(a)=\nf{a^2}2$. By~\eqref{e:doubling} and since $\theta_1>0$, we obtain
+\begin{equation*}
+-\frac12\langle\fb_jU_j^2,\nabla\zeta\rangle\geq\frac{\mu(D_{\nf t2}(y))}{M_j}-Ct^{\frac14}\geq\frac{\theta_1}2e^{-100}-Ct^{\frac14}
+\end{equation*}
+for large~$j$. Let $a$ be the constant limit of~$U_j$. By~\eqref{e:pair-bound}, the pairing on the left differs by at most $Ch^{\nf18}$ from the same expression with averages of $\fb_j$ over squares of side~$h$, uniformly in~$j$. For fixed $h$ this expression changes by a quantity that tends to zero as $j\to\infty$ if we replace $U_j^2$ by~$a^2$, and then it vanishes by~\eqref{e:div-free}. Hence the left side tends to zero, and this is a contradiction.
+\end{proof}

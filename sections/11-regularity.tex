@@ -1,0 +1,104 @@
+\section{Continuity of the transition density}\label{s:regularity}
+
+In this section we prove Proposition~\ref{p:tight}, which asserts that the rescaled transition densities are tight as random continuous functions and that their limits are positive transition densities. It gives the existence of limits along subsequences in Theorem~\ref{t:limit}. In Sections~\ref{s:products}--\ref{s:limit} we show that the limit is unique.
+
+\begin{proposition}\label{p:tight}
+The laws of the functions $\sfp_R$ in~\eqref{e:rescaled} for $R\geq1$ are tight for locally uniform convergence on $(0,\infty)\times\R^2\times\R^2$. If $\sfp$ is a limit in law along a sequence $R\to\infty$, then almost surely $\sfp>0$ and~\eqref{e:semigroup} holds.
+\end{proposition}
+
+The proof has two parts. We first show that the upper and lower bounds of Sections~\ref{s:displacement}--\ref{s:returns} hold for all starting points in a square on which $G$ is bounded. Two walks that start in such a square then have a positive chance to be at the same place after they have moved across it. We apply this on most scales around a point, by Proposition~\ref{p:good}, and obtain the continuity.
+
+\subsection{Bounds for all starting points}
+
+Let $z\in\R^2$, let $r\geq1$, and let $\Kap\geq2$. For $x\in\Z^2$ and $t\geq1$ let
+\begin{equation*}
+\Kap_t(x)\coloneqq\Kap\left(2+\log_2\left(1+\frac{|x-z|}r\right)+\max\left(0,\log_2\frac r{t^{\nf23}}\right)\right)\, .
+\end{equation*}
+For $1\leq t\leq8r^{\nf32}$ we have $\Kap_t(x_1)\leq C\Kap_t(x)(1+\log_2(1+|x-x_1|t^{-\nf23}))$.
+
+\begin{lemma}\label{l:uniform}
+There exist $c>0$ and $C<\infty$ such that the following statements hold for every $z\in\R^2$ and all $r\geq1$ and $\Kap\geq2$ in every environment with $G(z,r)\leq\Kap$, in both clocks and for both $P$ and its transpose.
+\begin{enumerate}[label=(\roman*)]
+\item For $x\in\Z^2$ and $1\leq t\leq8r^{\nf32}$ and for $\rho\geq C\Kap_t(x)^C$, we have $P_x^\omega(\sup_{s\leq t}|X_s-x|\geq\rho t^{\nf23})\leq Ce^{-c\rho}$.
+\item For $x\in\Z^2$ and $1\leq t\leq8r^{\nf32}$, we have $h_t(x)+h_t^*(x)\leq C\Kap_t(x)^Ct^{-\nf43}$.
+\item If $r\geq C\Kap^C$, then, for all $x,y\in\Z^2$ with $|x-z|\leq r$ and $|y-z|\leq r$ and all $t\in[r^{\nf32},2r^{\nf32}]$, where in discrete time $t$ has the parity of $|x-y|_1$,
+\begin{equation*}
+p_t(x,y)\geq\exp\left(-C\Kap^C\right)r^{-2}\, .
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We prove~(i). Let $B$ be a square of dyadic side $\rho_0\leq Cr$ with corners in $(\nf{\rho_0}8)\Z^2$ or with $\rho_0\leq8$, and let $w=w(B;z,r)$. For every square $D\subset B$ in~\eqref{e:env} of side $s$ we have $w(D;z,r)\leq C(w+\log_2(\nf{\rho_0}s))$, and the same holds for the intervals. Let $H\geq2$ be a power of two, let $\ell=\nf{\rho_0}H$, and let $\lambda=H^2\rho_0^{-\nf32}$. By the definition of $G$, \eqref{e:env} holds with $U=V=C(\Kap w\log_2(2H))^C$. If $\ell\geq1$, then the right side of~\eqref{e:exit-det} is at most $CU(H^{-1}+V^2H^{-\nf12})$. It follows that
+\begin{equation}\label{e:laplace-good}
+\sup_{x\in B/3}E_x^\omega\left[e^{-\lambda\tau_B}\right]\leq\frac14\qquad\text{with}\qquad\lambda=(C\Kap w)^C\rho_0^{-\frac32}\, .
+\end{equation}
+If $\ell<1$, then~\eqref{e:laplace-good} follows by counting steps as in the proof of Lemma~\ref{l:exit}. We now argue as in the proof of Proposition~\ref{p:displacement}, with squares of dyadic side $\rho_0$ comparable to $t^{\nf23}$. The walk must leave at least $c\rho$ squares before it reaches distance $\rho t^{\nf23}$ from~$x$, and all these squares satisfy $\Kap w\leq C\Kap_t(x)\log_2(2+\rho)$. Since $\lambda t\leq(C\Kap_t(x)\log_2(2+\rho))^C\leq c\rho$ if $\rho\geq C\Kap_t(x)^C$ with a larger constant, (i)~follows. The discrete-time walk is treated as before.
+
+\smallskip
+\emph{Step 2.} We prove~(ii) by the argument of Section~\ref{ss:decay} with $q=1$. Let $f_s=p_s(\cdot,x)$ or $f_s=p_s(x,\cdot)$, and let $L$ be the largest power of two with $L\leq\alpha t^{\nf23}$. Here we use only the squares $Q_k$ of side $L$ with corners $k\in L\Z^2$, which cover~$\Z^2$. By~\eqref{e:G} and the proof of Proposition~\ref{p:cover}, the variable $Z_k$ of the square $Q_k$ satisfies $Z_k^4\leq C\Kap_t(x_1)^C$ for every $x_1\in Q_k$. By~(i), for $\nf t2\leq s\leq t$,
+\begin{equation*}
+\sum_kZ_k^4\sum_{x_1\in Q_k}f_s(x_1)\leq C\sum_{x_1\in\Z^2}\Kap_t(x_1)^Cf_s(x_1)\leq C\Kap_t(x)^C\, .
+\end{equation*}
+As in Steps~1 and~2 of the proof of Proposition~\ref{p:collisions}, we obtain in continuous time, if $\alpha$ is small,
+\begin{equation}\label{e:iteration-good}
+\|f_t\|_2^2\leq C\Kap_t(x)^Ct^{-\frac43}+\frac1{16}\|f_{\nf t2}\|_2^2\, .
+\end{equation}
+Since $\Kap_{\nf t2}(x)\leq\Kap_t(x)+\Kap$, iterating this bound proves~(ii). In discrete time we also need that both row signs occur in at least a quarter of the rows of every square of dyadic side $m\approx\beta\sqrt t$ with corners in $m\Z^2$ at distance at most $t$ from~$x$. By~\eqref{e:G}, the sum of the signs of these rows is at most $\sqrt m\,(C\Kap_t(x)\log_2(2+t))^C$. This is less than $\nf m2$ if $t\geq C\Kap_t(x)^C$, and Steps~3 and~4 of the proof of Proposition~\ref{p:collisions} then give~\eqref{e:iteration-good} with $\lfloor\nf t2\rfloor$ in place of~$\nf t2$. For smaller $t$ we use that $h_t(x)+h_t^*(x)\leq2$.
+
+\smallskip
+\emph{Step 3.} We prove~(iii). We apply Proposition~\ref{p:overlap} with a power of two $\hat\Kap\geq C\Kap^C$ in place of~$\Kap$, with $T=\lceil\nf t2\rceil$, and with the origin replaced by a point $z_0\in N\Z^2$ with $|z-z_0|\leq2N$. Then $T\leq t\leq2T$, and $N$ is comparable to~$r$. All squares and intervals in the definitions of $M(Q)$ and $M(Q_k)$ have their corners in $N\Z^2$ or in $(\nf s2)\Z^2$, where $s$ is their side. Up to a multiple of the logarithm of the ratio of the sides, their weights are therefore at most $C\log_2(2\hat\Kap)$ for $M(Q)$ and at most $C\log_2(2+|k|)$ for~$M(Q_k)$. The factor $(\nf sN)^{\nf1{64}}$ in~\eqref{e:MQ} and the factor $(1+|k|)^{\nf1{100}}$ compensate for the powers of these logarithms, and~\eqref{e:log-hyp} holds. The two bounds in~\eqref{e:keep} follow from (ii) and~(i), for all $x$ and $y$ as in the statement.
+\end{proof}
+
+\subsection{Modulus of continuity}
+
+We now show that $\sfp_R$ is H\"older continuous on scales larger than~$\nf1R$, with constants that do not depend on~$R$. This gives the tightness in Proposition~\ref{p:tight}.
+
+\begin{lemma}\label{l:modulus}
+Let $m\geq1$ and $\eps>0$. There exist $\gamma>0$ and $C_0<\infty$ such that, for every $R\geq1$, with probability at least $1-\eps$ we have $\sfp_R\leq C_0$ and
+\begin{equation}\label{e:modulus}
+|\sfp_R(s,x,y)-\sfp_R(s_1,x_1,y_1)|\leq C_0\left(|s-s_1|+|x-x_1|+|y-y_1|+\frac1R\right)^\gamma
+\end{equation}
+for all $s,s_1\in[\nf1m,m]$ and all $x,x_1,y,y_1\in[-m,m]^2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We fix the environment. By~\eqref{e:events}, the random variables $G(z,r)$ have uniformly bounded moments, so for each $n$ the supremum of $G(z,2^{-n}R)$ over $|z|_\infty\leq mR$ has a law that is tight in~$R$. We use this for bounded $N$ and Proposition~\ref{p:good} for large~$N$. There exists $\Kap<\infty$, which depends on $m$ and~$\eps$, such that with probability at least $1-\eps$ we have $G(0,R)\leq\Kap$ and
+\begin{equation}\label{e:half}
+\sum_{n=0}^{N-1}G(z,2^{-n}R)\leq\frac\Kap2N\qquad\text{for all}\ |z|_\infty\leq mR\ \text{and}\ 1\leq N\leq1+\log_2R\, .
+\end{equation}
+In particular, $G(z,2^{-n}R)\leq\Kap$ for at least half of the indices $n<N$. We consider such an environment. All constants below may depend on $m$ and~$\Kap$. By Lemma~\ref{l:uniform}(ii) with $z=0$ and $r$ a multiple of~$R$, and by~\eqref{e:split},
+\begin{equation}\label{e:upper-far}
+\sfp_R(s,x,y)\leq C\left(1+\log(1+|x|)\right)^C\qquad\text{for}\ s\in\left[\tfrac1{2m},m\right]\ \text{and}\ (x,y)\in\R^2\times[-m,m]^2\, .
+\end{equation}
+
+\smallskip
+\emph{Step 2.} We prove the bound for the variable~$x$. Fix $y\in R^{-1}\Z^2$ and $z\in R^{-1}\Z^2$ in $[-m,m]^2$, let $r_n=2^{-n}$ for $n\in\Z$, and let
+\begin{equation*}
+O_n\coloneqq\sup_{\sigma_n\leq s\leq m}\ \sup\left\{|\sfp_R(s,x,y)-\sfp_R(s,x_1,y)|:|x-z|\leq r_n,\ |x_1-z|\leq r_n\right\}\, ,
+\end{equation*}
+where $x,x_1\in R^{-1}\Z^2$ and where $\sigma_n$ increases from $\nf1{2m}$ to at most $\nf1m$, with $\sigma_n=\nf1{2m}$ for $n\leq n_0$ and $\sigma_n-\sigma_{n-1}\geq r_n^{\nf32}$ for $n>n_0$, for a constant~$n_0$. Let $n>n_0$ be such that $G(Rz,r_nR)\leq\Kap$ and $r_nR\geq C$. We first show that there exist $c_1\in(0,1)$ and $k_0<\infty$ such that, for every $k\geq k_0$,
+\begin{equation}\label{e:osc-step}
+O_n\leq(1-c_1)O_{n-k}+C\sum_{i\geq0}\exp\left(-c2^{i+k}\right)O_{n-k-i-1}\, .
+\end{equation}
+Let $t=(r_nR)^{\nf32}$. By Lemma~\ref{l:uniform}(iii), the laws $p_t(Rx,\cdot)$ and $p_t(Rx_1,\cdot)$ have a common part of mass at least~$c_1$. We use the semigroup property over the time~$t$ and cancel the common part. The difference $\sfp_R(s,x,y)-\sfp_R(s,x_1,y)$ is then an average of differences $\sfp_R(s-r_n^{\nf32},x_2,y)-\sfp_R(s-r_n^{\nf32},x_3,y)$ with total weight at most $1-c_1$. By Lemma~\ref{l:uniform}(i), the weight of the pairs for which $|x_2-z|$ or $|x_3-z|$ is larger than $2^ir_{n-k}$ is at most $C\exp(-c2^{i+k})$. This proves~\eqref{e:osc-step}.
+
+By~\eqref{e:upper-far}, $O_{n}\leq C(1+|n|)^C$ for $n\leq n_0$. Choose $k$ so large that the sum of the coefficients $C\exp(-c2^{i+k})$ is small compared with~$c_1$, and then choose $\gamma>0$ small. By induction over~$n$, \eqref{e:osc-step} and the monotonicity of $O_n$ give
+\begin{equation*}
+O_n\leq C\exp\left(-\gamma\,\#\{n_0<i\leq n:G(Rz,r_iR)\leq\Kap\}\right)\qquad\text{if}\ r_nR\geq C\, .
+\end{equation*}
+By~\eqref{e:half}, the number of these indices is at least $\nf n2-C$. This proves~\eqref{e:modulus} for $s=s_1$ and $y=y_1$, after a change of~$\gamma$. The transpose of $P$ satisfies the same bounds, which gives the estimate for the variable~$y$.
+
+\smallskip
+\emph{Step 3.} We prove the bound for the variable~$s$. For $\delta\in(0,1)$ and $x,y\in R^{-1}\Z^2$ in $[-m,m]^2$,
+\begin{equation*}
+\sfp_R(s+\delta,x,y)-\sfp_R(s,x,y)=\sum_{x_1}p_{R^{\nf32}\delta}(Rx,Rx_1)\left(\sfp_R(s,x_1,y)-\sfp_R(s,x,y)\right)\, .
+\end{equation*}
+If $R^{\nf32}\delta\geq1$, then by Lemma~\ref{l:uniform}(i) the walk moves in this time a rescaled distance larger than $\delta^{\nf12}$ with probability at most~$C\delta$. If $R^{\nf32}\delta<1$, then the number of its steps has an exponential tail. In both cases Step~2 on an enlarged box and~\eqref{e:upper-far} complete the proof.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:tight}]
+Tightness follows from Lemma~\ref{l:modulus} and the Arzel\`a--Ascoli theorem. By Lemma~\ref{l:uniform}(i) with $z=0$ and $r$ a multiple of~$R$, the mass of $\sfp_R(s,x,\cdot)$ and of $\sfp_R(s,\cdot,y)$ outside $[-M,M]^2$ tends to zero as $M\to\infty$, uniformly for $s$ in compact subsets of $(0,\infty)$ and $(x,y)$ in compact sets, in probability uniformly in~$R$. The identities~\eqref{e:semigroup} hold for $\sfp_R$ up to an error that tends to zero, so they hold for the limit.
+
+It remains to show that $\sfp>0$. For every $j\geq0$ and $z\in2^{-j}\Z^2$ the laws of $G(Rz,2^{-j}R)$ are tight, so we may assume that they converge jointly with~$\sfp_R$ to almost surely finite limits. By Lemma~\ref{l:uniform}(iii), $\sfp(s,x,y)>0$ if $x$ and $y$ are within $2^{-j}$ of some $z\in2^{-j}\Z^2$ and $s\in[1,2]\cdot2^{-\nf{3j}2}$. For arbitrary $s>0$ and $x,y\in\R^2$, take $j$ large and divide $s$ into $k$ equal parts in this interval. Then $k2^{-j}\geq cs2^{\nf j2}$ is larger than $C|x-y|$, and the semigroup property in~\eqref{e:semigroup} along a chain of $k$ points from $x$ to $y$ gives $\sfp(s,x,y)>0$.
+\end{proof}

@@ -1,0 +1,249 @@
+\section{A local inequality for the generator}\label{s:local}
+
+In this section we prove Proposition~\ref{p:local}, which bounds the oscillation of a function on a square by its gradient and the source in its equation. The gain over the Poincar\'e inequality is a factor $N^{-\nf14}$ on a square of side~$N$, and it is what makes the walk superdiffusive. All later estimates of the walk rest on this proposition.
+
+For an edge function $v$ and a vertex function $u$ on a square~$Q$, recall that $(\Div v)(x)$ is the sum of $v$ over the edges that leave $x$ in a positive coordinate direction minus the sum over the edges that enter $x$ in a positive coordinate direction, that $[u]_e$ is the average of $u$ over the endpoints of~$e$, and that $b_e$ is the sign of the line containing~$e$. Consider the equation
+\begin{equation}\label{e:local-eq}
+\Div(b[u]+v)=g\quad\text{in}\ Q^\circ\, .
+\end{equation}
+No boundary condition is imposed. By~\eqref{e:generator}, the equations $\LL u=g$ and $\LL^*u=g$ are of this form with $v=\nf{du}2$ and with $-\nf{du}2$ and $-g$ in place of $v$ and $g$.
+
+\begin{proposition}\label{p:local}
+There exists $c>0$ such that the following holds. For every $N\geq1$ and every square $Q$ of side~$N$ there is a random variable $K_Q\geq1$, which depends only on the signs of the lines that meet~$Q$, such that
+\begin{equation*}
+\E\left[\exp\left(cK_Q^4\right)\right]\leq2e
+\end{equation*}
+and such that, for every solution $(u,v,g)$ of~\eqref{e:local-eq} and every decomposition $du=d_1+d_2$ on the edges of~$Q$, we have
+\begin{equation}\label{e:local}
+\osc_2(u,Q)\leq K_Q\left(N^{-\frac14}\left(\|d_1\|_{2}+\|v\|_{2}\right)+N^{-\frac12}\left(\|d_2\|_{1}+\|g\|_{1}\right)\right)\, .
+\end{equation}
+The norms on the right are over the edges of $Q$ and over $Q^\circ$.
+\end{proposition}
+
+The part $d_2$ is used in Section~\ref{s:logs}, where the large increments of a logarithm are controlled only in~$\ell^1$. The exponent four is optimal. If the row signs alternate on~$Q$, then $u(x)=x_1+\nf{\xi_{x_2}}2$ satisfies $\LL u=0$ in~$Q^\circ$, and comparing the two sides of~\eqref{e:local} gives $K_Q\geq cN^{\nf14}$. This event has probability at least~$2^{-N}$. We will use the implication
+\begin{equation}\label{e:alternate}
+K_Q<cN^{\frac14}\quad\text{implies that the row signs do not alternate on}\ Q\, .
+\end{equation}
+
+The proof is by contradiction. If the proposition fails, then on a sequence of squares there are functions with oscillation one whose gradient is too small in~$\ell^2$. In Section~\ref{ss:regular} we show that such functions have fractional regularity of order almost $\nf34$ on most lines, so that a typical contour line of $u$ has dimension at most~$1.268$. The vector field $b[u]+v$ is almost divergence free, and we localize it near the contour line. Its flux then shows that the stream function of $b$ is nearly constant along the contour line. In the limit, the stream function is $A(y)-B(x)$ for two independent Brownian motions, and we obtain a connected set in one of its level sets. This contradicts Theorem~\ref{t:levels}, since $1.268<1.28$.
+
+\subsection{Reduction to a sequence of squares}
+
+For a square $Q$ let $K_Q^0$ be the least constant for which~\eqref{e:local} holds. It is finite, since $u$ and $\bar u$ differ by at most the sum of $|du|$. Reversing all signs replaces $(v,g)$ by $(-v,-g)$ in~\eqref{e:local-eq} and does not change~$K_Q^0$. We first take $N$ to be a power of two and let $Y_N$ be a random variable with the law of~$(K_Q^0)^2$ for squares of side~$N$.
+
+Let $m\geq4$ be a power of two with $m\leq N$ and let $r=\nf Nm$. Consider the squares $D_{ij}$ of side $2r$ with lower left corner at $(ir,jr)$ relative to the corner of~$Q$, for $0\leq i,j\leq m-2$. We first show that
+\begin{equation}\label{e:recursion}
+\left(K_Q^0\right)^2\leq Cm^{-\frac32}\sum_{i,j}\left(K_{D_{ij}}^0\right)^2+Cm^{-1}\max_{i,j}\left(K_{D_{ij}}^0\right)^2\, .
+\end{equation}
+The averages of $u$ over neighboring squares of side~$r$ differ by at most $C\osc_2(u,D_{ij})$ for a square $D_{ij}$ that contains both. The discrete Gagliardo--Nirenberg--Sobolev inequality in two dimensions bounds the $\ell^2$ norm of an array minus its mean by the $\ell^1$ norm of its gradient. Therefore
+\begin{equation}\label{e:array}
+\osc_2(u,Q)\leq\frac Cm\sum_{i,j}\osc_2(u,D_{ij})\, .
+\end{equation}
+We insert~\eqref{e:local} on each $D_{ij}$. The squares $D_{ij}$ have bounded overlap. The Cauchy--Schwarz inequality for the terms with $d_1$ and $v$, and the maximum of the constants for the terms with $d_2$ and~$g$, give~\eqref{e:recursion}.
+
+We divide the indices $(i,j)$ into at most $6m$ classes according to $j-i$ and $i$ modulo~$3$. Two squares in the same class have no row and no column in common, so their constants are independent. Hence
+\begin{equation}\label{e:groups}
+\left(K_Q^0\right)^2\leq\frac{C_0}{\sqrt m}\max_{\mathcal G}\sum_{(i,j)\in\mathcal G}\left(K_{D_{ij}}^0\right)^2\, ,
+\end{equation}
+where the maximum is over the classes and each sum has at most $m$ independent terms with the law of~$Y_{2r}$.
+
+\begin{lemma}\label{l:records}
+If $\sup_N\E[\exp(cY_N^2)]=\infty$ for every $c>0$, where $N$ ranges over the powers of two, then there exist $c_0>0$, a sequence of powers of two $N\to\infty$, and numbers $M=M(N)\to\infty$ such that
+\begin{equation}\label{e:record}
+\sup_{r\leq N}\E\left[\exp\left(M^{-2}Y_r\right)\right]\leq2\qquad\text{and}\qquad\P\left[Y_N\geq c_0^2M^2\right]\geq c_0\, .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $M_N$ be the least number such that $\E[\exp(M_N^{-2}Y_r)]\leq2$ for every power of two $r\leq N$.
+
+\emph{Step 1.} We show that the numbers $M_N$ are unbounded. Suppose that $M_N\leq C$ for every~$N$, and let $q\geq1$. If $N\geq8q$, then we take $m\in[4q,8q]$ in~\eqref{e:groups}. By independence, the maximum in~\eqref{e:groups} exceeds $x$ with probability at most $6m2^me^{-cx}$, so it has norm at most $Cm$ in~$L^q$, and $\|Y_N\|_q\leq C\sqrt q$. If $N<8q$, then the Gagliardo--Nirenberg--Sobolev inequality on the vertices of $Q$ gives $K_Q^0\leq CN^{\nf14}$, and again $Y_N\leq C\sqrt q$. Hence $\E[\exp(cY_N^2)]$ is bounded for some $c>0$, contrary to the assumption.
+
+\smallskip
+\emph{Step 2.} We derive~\eqref{e:record}. Fix a power of two $m$ with $8C_0<\sqrt m$ and $2^{\nf{\sqrt m}{8C_0}}\geq12m$. Let $N\geq m$ be such that $M\coloneqq M_N>M_{\nf N2}$. Then $\E[\exp(M^{-2}Y_N)]=2$. By Jensen's inequality, \eqref{e:groups}, and independence,
+\begin{equation*}
+2^{\nf{\sqrt m}{8C_0}}\leq\E\left[\exp\left(\frac{\sqrt m\,Y_N}{8C_0M^2}\right)\right]\leq6m\left(\E\left[\exp\left(\frac{Y_{\nf{2N}m}}{8M^2}\right)\right]\right)^m\, .
+\end{equation*}
+Since $e^{\nf x8}-1\leq C\sqrt xe^{\nf x2}$ for $x\geq0$, the last expectation is at most $1+CM^{-1}\E[Y_{\nf{2N}m}]^{\nf12}$. By the choice of~$m$, we get $\E[Y_{\nf{2N}m}]\geq cM^2$. Since $\E[Y_{\nf{2N}m}^2]\leq CM^4$, the Paley--Zygmund inequality gives $\P[Y_{\nf{2N}m}\geq c_0^2M^2]\geq c_0$. We obtain~\eqref{e:record} with $\nf{2N}m$ in place of~$N$. As $M\to\infty$, the sides $\nf{2N}m$ tend to infinity because $K_Q^0\leq CN^{\nf14}$.
+\end{proof}
+
+In Sections~\ref{ss:regular}--\ref{ss:contour} we show that sequences as in Lemma~\ref{l:records} do not exist.
+
+\subsection{Regularity on a deterministic sequence}\label{ss:regular}
+
+Suppose that $N$ and $M$ are as in Lemma~\ref{l:records}. Let
+\begin{equation*}
+\eps=\frac1{200}\, ,\qquad s_0=\frac34-\eps=0.745\, ,\qquad s=0.74\, ,\qquad\alpha=0.48\, .
+\end{equation*}
+In this subsection we choose a sequence of environments and functions $u$ on $Q=\{0,\ldots,N\}^2$, and we estimate their increments. For $0\leq i,j<N$ define the stream function
+\begin{equation}\label{e:stream}
+H_N(i,j)\coloneqq N^{-\frac12}\left(\sum_{k=1}^j\xi_k-\sum_{k=1}^i\eta_k\right)
+\end{equation}
+at the center $(i+\nf12,j+\nf12)$ of a unit square. A step between two neighboring centers crosses one edge~$e$, and $H_N$ changes by $N^{-\nf12}b_e$ upwards and by $-N^{-\nf12}b_e$ to the right. We regard $H_N$ as a function on the unit square by linear interpolation of the two sums.
+
+We first choose the environments. By~\eqref{e:record}, for every $q$ the variables $\nf{K_D^0}M$ have $q$-th moments bounded uniformly over squares $D$ of dyadic side at most~$N$. Taking $q>\nf2{\eps}$ in a union bound over the squares of side $2r$ with corners in $r\Z^2$, we find that, outside an event of probability at most~$\nf{c_0}4$,
+\begin{equation}\label{e:subsquares}
+K_D^0\leq CM\left(\frac Nr\right)^\eps\quad\text{for every square}\ D\subset Q\ \text{of side}\ 2r\ \text{with corners in}\ r\Z^2\, ,
+\end{equation}
+where $r$ ranges over the powers of two up to~$\nf N2$. By Donsker's theorem and Kolmogorov's criterion, $H_N$ converges in law to $A(y)-B(x)$ for independent Brownian motions $A$ and~$B$, and the $\alpha$-H\"older norms of its two sums are bounded by a constant outside an event of probability at most~$\nf{c_0}4$. By Skorokhod's representation theorem and~\eqref{e:record}, we can choose deterministic environments along a subsequence such that $K_Q^0\geq c_0M$, such that~\eqref{e:subsquares} and the H\"older bounds hold, and such that $H_N$ converges uniformly to a function $H(x,y)=A(y)-B(x)$ for which the conclusion of Theorem~\ref{t:levels} holds.
+
+We next choose the functions. In each of these environments we take a solution of~\eqref{e:local-eq} and a decomposition $du=d_1+d_2$ such that the left side of~\eqref{e:local} is at least half of the right side with $K_Q^0$ in place of~$K_Q$. Since $\Div b=0$, we may subtract a constant from~$u$. After normalizing we have
+\begin{equation}\label{e:normalized}
+\bar u=0\, ,\qquad\osc_2(u,Q)=1\, ,\qquad S_2\leq\frac{C\sqrt N}{M^2}\, ,\qquad S_1\leq\frac{C\sqrt N}M\, ,
+\end{equation}
+where $S_2\coloneqq\|d_1\|_2^2+\|v\|_2^2$ and $S_1\coloneqq\|d_2\|_1+\|g\|_1$.
+
+We now bound the increments of~$u$. Let $1\leq p\leq2$, let $z\in\Z^2$ with $0<|z|_\infty\leq N$, and let $h=\nf{|z|_\infty}N$. We show that
+\begin{equation}\label{e:increments}
+\left(N^{-2}\sum_{x,x+z\in Q}|u(x+z)-u(x)|^p\right)^{\frac1p}\leq C\left(h^{s_0}+h^{\frac2p-\frac12-\eps}\right)\, .
+\end{equation}
+For $h>\nf12$ this follows from~\eqref{e:normalized}. Otherwise let $r$ be the least power of two with $r\geq|z|_\infty$. The points $x$ and $x+z$ belong to a common square $D$ of side~$2r$ as in~\eqref{e:subsquares}. Comparing with the averages over these squares and using~\eqref{e:local} and~\eqref{e:subsquares}, we bound the left side by
+\begin{equation*}
+CMh^{\frac2p-\eps}\left(r^{-\frac14}\left(\sum_DS_2(D)^{\frac p2}\right)^{\frac1p}+r^{-\frac12}\left(\sum_DS_1(D)^p\right)^{\frac1p}\right)\, ,
+\end{equation*}
+where $S_1(D)$ and $S_2(D)$ are the parts of $S_1$ and $S_2$ in~$D$. There are at most $Ch^{-2}$ squares and they have bounded overlap, so the two sums are at most $Ch^{1-\nf2p}\sqrt{S_2}$ and~$CS_1$. Now~\eqref{e:normalized} gives~\eqref{e:increments}.
+
+By~\eqref{e:increments} with $p=2$ and the Kolmogorov--Riesz theorem, the functions $u$, extended to the unit square as constants on cells, converge strongly in $L^2$ along a subsequence. The limit has mean zero and norm one, so it is not constant.
+
+We finally pass from the square to its rows and columns. Let $p=\nf32$. Both exponents in~\eqref{e:increments} are then at least~$s_0$. For a row or column $\ell$, on which $u$ has the values $u_0,\ldots,u_N$, let
+\begin{equation*}
+\mathcal W(\ell)\coloneqq\frac1N\sum_iu_i^2+N^{ps-1}\sum_{i\neq j}\frac{|u_i-u_j|^p}{|i-j|^{1+ps}}\, .
+\end{equation*}
+Since $s<s_0$, summing~\eqref{e:increments} over axial translations gives $N^{-1}\sum_\ell\mathcal W(\ell)\leq C$, where the sum is over all rows or over all columns. For an interval $I$ of $\ell$ let $\mathcal W_I$ be the second term of $\mathcal W(\ell)$ restricted to $i,j\in I$. Since $ps>1$, the fractional Morrey inequality gives, for an interval of $m+1$ indices,
+\begin{equation}\label{e:morrey}
+\osc_Iu\coloneqq\max_{i,j\in I}|u_i-u_j|\leq C\left(\frac mN\right)^{s-\frac1p}\mathcal W_I^{\frac1p}\, .
+\end{equation}
+Consequently, if $\mathcal I$ is a family of at most $\nf Ch$ intervals of length at most $ChN$ in $\ell$ with bounded overlap, then H\"older's inequality gives
+\begin{equation}\label{e:line-osc}
+\sum_{I\in\mathcal I}\osc_Iu\leq Ch^{s-1}\mathcal W(\ell)^{\frac1p}\, .
+\end{equation}
+
+\begin{lemma}\label{l:line}
+There exists $\delta_0>0$ such that, for infinitely many $N$ in the sequence, some row or column contains two intervals of length at least $\delta_0N$, at distance at least $\delta_0N$ from the boundary of~$Q$, with $u<\lambda$ on the first and $u>\lambda$ on the second for every $\lambda$ in an interval $\Lambda_N$ of length at least~$\delta_0$.
+\end{lemma}
+
+\begin{proof}
+The limit of the functions $u$ has positive variance on some interior square. The variance of a function on a product is at most the sum of the mean variances along the two coordinates. Hence the mean variance of $u$ on the lines in one of the two directions inside this square is bounded below for large~$N$. The lines with $\mathcal W(\ell)$ greater than a large constant contribute little, since they are a small fraction of all lines and $u^2$ is uniformly integrable. Some line therefore has variance bounded below and $\mathcal W(\ell)\leq C$. By~\eqref{e:morrey}, $u$ is close to its minimum and to its maximum on two intervals as in the statement.
+\end{proof}
+
+\subsection{Localization at a level}\label{ss:currents}
+
+In this subsection we choose a level $\lambda$ and a vector field that is close to~$N^{-\nf12}b$ on the edges where $u$ crosses~$\lambda$ and has small divergence. Let $\lambda$ be uniformly distributed in the interval $\Lambda_N$ of Lemma~\ref{l:line}, and write $\E_\lambda$ for the expectation over~$\lambda$. We say that an edge is \defn{crossed} if $u-\lambda$ has different signs at its endpoints. Let $\phi\in C_c^\infty(\R)$ with $\phi(0)=1$, let $\delta\coloneqq M^{-\nf12}$, and let
+\begin{equation*}
+\psi(t)\coloneqq\phi\left(\frac{t-\lambda}\delta\right)\, ,\qquad J_e\coloneqq N^{-\frac12}\left(b_e[\psi(u)]_e+v_e[\psi'(u)]_e\right)\, .
+\end{equation*}
+
+\begin{lemma}\label{l:current}
+As $N\to\infty$ along the sequence, we have
+\begin{equation}\label{e:div-small}
+\sup_\lambda\sum_{x\in Q^\circ}|\Div J(x)|\to0\qquad\text{and}\qquad\E_\lambda\left[\sum_{e\ \text{crossed}}\left|J_e-N^{-\frac12}b_e\right|\right]\to0\, .
+\end{equation}
+For $0\leq i<N$ let $\Phi_i$ be the maximum of the absolute flux of $J$ through a segment of the vertical line of centers $\{(i+\nf12,j+\nf12):0\leq j<N\}$. Then
+\begin{equation}\label{e:flux-small}
+\E_\lambda\left[\frac1N\sum_{i=0}^{N-1}\Phi_i\right]\to0\, ,
+\end{equation}
+and the same holds for the horizontal lines of centers.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We prove~\eqref{e:div-small}. Let $w_e\coloneqq\min(1,\nf{|du(e)|}{\delta})$. Since $du=d_1+d_2$, we have $w_e^2\leq C(\delta^{-2}d_1(e)^2+\delta^{-1}|d_2(e)|)$. At a vertex $x\in Q^\circ$, we use $\Div b=0$ to write $\Div(b[\psi(u)])(x)$ as a sum of four increments $\pm\frac12b_e(\psi(u(y))-\psi(u(x)))$. We expand to first order in $d_1$ and bound the change due to $d_2$ by the Lipschitz constant of~$\psi$. By~\eqref{e:local-eq}, the first order terms add up to $\psi'(u)g$, so that
+\begin{equation*}
+\sqrt N|\Div J(x)|\leq\frac C\delta|g(x)|+C\sum_{e\ni x}\left(\frac{d_1(e)^2}{\delta^2}+\frac{|d_2(e)|}\delta+\frac{|v_e|w_e}\delta\right)\, .
+\end{equation*}
+Summing over $x$ and using~\eqref{e:normalized}, we obtain
+\begin{equation}\label{e:error-sum}
+\sum_{x\in Q^\circ}|\Div J(x)|\leq CN^{-\frac12}\left(\frac{S_2}{\delta^2}+\frac{S_1}\delta\right)\leq C\left(M^{-1}+M^{-\frac12}\right)\, .
+\end{equation}
+If $e$ is crossed, then $u$ is within $|du(e)|$ of $\lambda$ at both endpoints, hence $|\sqrt NJ_e-b_e|\leq C(w_e+\nf{|v_e|}{\delta})$. The probability that $e$ is crossed is at most $C\min(1,|du(e)|)\leq Cw_e$. The second sum in~\eqref{e:div-small} therefore has expectation at most the middle expression in~\eqref{e:error-sum}.
+
+\smallskip
+\emph{Step 2.} We prove~\eqref{e:flux-small}. The integral of $|\psi'|$ over $\lambda$ is bounded, so the terms with $v$ contribute at most $CN^{-\nf32}\|v\|_1\leq CN^{-\nf12}\sqrt{S_2}$, which tends to zero. For the terms with~$b$ it suffices to bound, for each column~$\ell$ with values $u_0,\ldots,u_N$, the maximum over intervals $I$ of $N^{-\nf12}|\sum_{j\in I}\xi_j\psi(u_j)|$. We write $\psi(u_j)$ as the value at the left endpoint of the full column plus the sum over dyadic scales of the differences between the values at the left endpoints of consecutive dyadic intervals containing~$j$. By the H\"older bound on the stream function, the normalized sum of the signs over an interval of length $hN$ is at most~$Ch^\alpha$. We also have $\E_\lambda|\psi(t_1)-\psi(t_2)|\leq C\min(\delta,|t_1-t_2|)$. By~\eqref{e:line-osc}, the expected maximum is at most
+\begin{equation*}
+C\delta+C\sum_h\min\left(\delta h^{\alpha-1},h^{\alpha+s-1}\mathcal W(\ell)^{\frac1p}\right)\, ,
+\end{equation*}
+where $h$ ranges over the powers of two between $\nf1N$ and~$1$. The average over $\ell$ of the second term in the minimum is at most $Ch^{\alpha+s-1}$, which is summable since $\alpha+s-1=0.22$. Each term tends to zero with~$\delta$, and~\eqref{e:flux-small} follows.
+\end{proof}
+
+\subsection{A long contour line in a level set}\label{ss:contour}
+
+The rest of the argument uses only a few properties of $u$ and~$J$. We state it for general functions because we use it again in Section~\ref{s:singular}. For a function $H_N$ on the centers and an edge~$e$, let $\nabla^\perp H_N(e)$ be the value above $e$ minus the value below $e$ if $e$ is horizontal, and the value to the left minus the value to the right if $e$ is vertical. For the stream function~\eqref{e:stream} this is~$N^{-\nf12}b_e$. For $0\leq i<N$ and a segment $I$ of the vertical line of centers between the columns $i$ and~$i+1$, let $\omega_i(I)$ be the maximum minus the minimum of $u$ over the vertices of the unit squares with centers in~$I$. We use the same notation for horizontal lines. Recall that $s=0.74$ and $\alpha=0.48$.
+
+\begin{lemma}\label{l:contour}
+Let $C<\infty$ and $\delta_0>0$. There is no sequence of powers of two $N\to\infty$ with functions $u$ on $\{0,\ldots,N\}^2$, functions $H_N$ on the centers, intervals $\Lambda_N$, and edge functions $J=J^\lambda$ for $\lambda\in\Lambda_N$, such that the following conditions hold.
+\begin{enumerate}[label=(\roman*)]
+\item The function $H_N(i,j)$ is a function of $j$ minus a function of~$i$. After rescaling to the unit square, both are bounded by $C$ in the $\alpha$-H\"older norm, and $H_N$ converges uniformly to a function~$H$. Every continuum in $(0,1)^2$ with at least two points on which $H$ is constant has upper box dimension greater than~$1.268$.
+\item The interval $\Lambda_N$ has length at least~$\delta_0$, and some row or column contains two intervals of length at least~$\delta_0N$, at distance at least $\delta_0N$ from the boundary, with $u<\lambda$ on the first and $u>\lambda$ on the second for every $\lambda\in\Lambda_N$.
+\item For every power of two $h\in[\nf1N,1]$, the mean over $i$ of $\sum_I\omega_i(I)$ is at most~$Ch^{s-1}$, where $I$ ranges over the $\nf1h$ segments of $hN$ centers that partition the line. The same holds for the horizontal lines.
+\item If $\lambda$ is uniformly distributed in~$\Lambda_N$, then~\eqref{e:div-small} and~\eqref{e:flux-small} hold with $\nabla^\perp H_N(e)$ in place of~$N^{-\nf12}b_e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose that such a sequence exists. We find a long path of crossed edges, show that few cells of a grid meet it, and compute the change of $H_N$ along it.
+
+\emph{Step 1.} We choose the level and a grid. Independently of~$\lambda$, choose a uniform random translation modulo~$N$ of the vertical and of the horizontal lines of centers. For $0\leq k\leq\log_2N$ let $\mathcal G_k$ be the union of the lines of centers whose translated indices are multiples of $N2^{-k}$. A \defn{contact} is a center in $\mathcal G_k$ that is an endpoint of the dual of a crossed edge. For $k\leq n\leq\log_2N$ divide each line of $\mathcal G_k$ into segments of $N2^{-n}$ consecutive centers, and let $Z_{k,n}$ be the number of segments that contain a contact. If a segment $I$ contains a contact, then $\lambda$ lies between two values of $u$ in the definition of~$\omega_i(I)$, which has probability at most~$C\omega_i(I)$. Each of the $2^k$ vertical lines in $\mathcal G_k$ is uniformly distributed, and the same holds for the horizontal lines. By~(iii),
+\begin{equation*}
+\E\left[Z_{k,n}\right]\leq C2^k2^{(1-s)n}\, .
+\end{equation*}
+Since $1-s=0.26$, Markov's inequality and~(iv) allow us to choose $\lambda$ and the translations for each $N$ in the sequence such that, for a constant~$C$,
+\begin{equation}\label{e:contacts}
+Z_{k,n}\leq C2^{1.004k}2^{0.264n}\quad\text{for}\ 0\leq k\leq n\leq\log_2N\, ,
+\end{equation}
+such that $\sum_{e\ \text{crossed}}|J_e-\nabla^\perp H_N(e)|\to0$, and such that, for each fixed~$k$, the maximum of the flux $\Phi$ over the lines of $\mathcal G_k$ tends to zero.
+
+\smallskip
+\emph{Step 2.} We construct the path. Each unit square has an even number of crossed edges, so the duals of the crossed edges decompose into simple cycles and simple paths that end outside~$Q$. Consider the segment that joins the midpoints of the two intervals in~(ii). The function $u-\lambda$ has different signs at its endpoints, so some simple cycle or path in the decomposition crosses it an odd number of times. A path of this kind leaves~$Q$. A cycle crosses the whole line an even number of times, so it also crosses it outside the segment, and hence at distance at least $\nf{\delta_0N}2$ from the segment, because $u-\lambda$ has constant sign on each of the two intervals. In both cases there is a simple path $\Gamma_N$ of duals of crossed edges with diameter at least $c\delta_0N$ that stays at distance at least $c\delta_0N$ from the boundary of~$Q$. We rescale by $N^{-1}$ and regard $\Gamma_N$ as a subset of the unit square. After passing to a subsequence, $\Gamma_N$ converges in the Hausdorff metric to a continuum~$\Gamma$ in the open unit square with positive diameter.
+
+\smallskip
+\emph{Step 3.} We bound the dimension of~$\Gamma$. Fix a large~$k$. The diameter of $\Gamma_N$ exceeds that of the cells of $\mathcal G_k$, so every point of $\Gamma_N$ is within $2\cdot2^{-k}$ of a contact on~$\Gamma_N$. By~\eqref{e:contacts} with $n=k$, the set $\Gamma_N$ is covered by $C2^{1.268k}$ balls of radius $3\cdot2^{-k}$. Letting $N\to\infty$ we get
+\begin{equation}\label{e:thin}
+\limsup_{\delta\to0}\frac{\log N_\delta(\Gamma)}{|\log\delta|}\leq1.268\, .
+\end{equation}
+
+\smallskip
+\emph{Step 4.} We show that $H$ is constant on~$\Gamma$. Fix $k$ and order the contacts of $\Gamma_N$ with $\mathcal G_k$ along~$\Gamma_N$. Let $\gamma_N$ be the largest difference of $H_N$ between consecutive contacts. We first show that $\gamma_N\to0$. The part of $\Gamma_N$ between two consecutive contacts stays in one closed cell of~$\mathcal G_k$. This cell is contained in~$Q$ if $k$ is large. We close the part along the boundary of the cell (see Figure~\ref{f:contour}). The flux of $J$ through the resulting polygon is at most $\sum|\Div J|$, and the flux through the part on the boundary of the cell is at most four times the maximum of $\Phi$ on~$\mathcal G_k$. Both tend to zero. The increment of $H_N$ along the part of $\Gamma_N$ is the flux of $\nabla^\perp H_N$ through it, which differs from the flux of $J$ by at most the sum of $|J_e-\nabla^\perp H_N(e)|$ over crossed edges. This sum also tends to zero, and therefore $\gamma_N\to0$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.62cm,y=.62cm,line join=round,line cap=round,font=\small,
+	pt/.style={circle,fill=black,inner sep=1.5pt}]
+\fill[RoyalBlue!12] (0,3)--(1,3)--(1,2)--(3,2)--(3,4)--(4,4)--(4,5)--(0,5)--cycle;
+\draw[black!50,line width=.7pt] (0,0) rectangle (5,5);
+\draw[RoyalBlue,line width=1.4pt] (-1.4,4)--(-1.4,3)--(0,3)--(1,3)--(1,2)--(3,2)--(3,4)--(4,4)--(4,5)--(4,6)--(5.6,6);
+\draw[BrickRed,densely dashed,line width=1.3pt] (4,5)--(0,5)--(0,3);
+\node[pt,label=below left:{$x$}] at (0,3) {};
+\node[pt,label=above left:{$y$}] at (4,5) {};
+\end{tikzpicture}
+\caption{A part of $\Gamma_N$ between consecutive contacts $x$ and $y$ with the boundary of a cell of~$\mathcal G_k$, closed along the dashed part of the boundary.}
+\label{f:contour}
+\end{figure}
+
+By the H\"older bound in~(i), the values of $H_N$ at the contacts in one of the $Z_{k,n}$ segments lie in an interval of length~$C2^{-\alpha n}$. Enlarging these intervals by $\gamma_N$ on both sides, we cover the whole range between the smallest and the largest value of $H_N$ at a contact of~$\Gamma_N$. Since every point of $\Gamma_N$ is within $2\cdot2^{-k}$ of a contact,
+\begin{equation*}
+\osc_{\Gamma_N}H_N\leq C2^{-\alpha k}+CZ_{k,n}\left(2^{-\alpha n}+\gamma_N\right)\, .
+\end{equation*}
+We let first $N$, then $n$, and then $k$ tend to infinity. By~\eqref{e:contacts} and since $0.264<\alpha$, the right side tends to zero. Hence $H$ is constant on~$\Gamma$.
+
+Thus $\Gamma$ is a continuum in $(0,1)^2$ with at least two points on which $H$ is constant, and~\eqref{e:thin} contradicts~(i).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:local}]
+\emph{Step 1.} We show that there is no sequence as in Lemma~\ref{l:records}. Otherwise let the functions $u$ and $H_N$, the interval $\Lambda_N$, and the edge function $J$ be as in Sections~\ref{ss:regular} and~\ref{ss:currents}. We check the conditions of Lemma~\ref{l:contour}. Condition~(i) follows from the choice of the environments and Theorem~\ref{t:levels}, since $1.268<1.28$. Conditions~(ii) and~(iv) are Lemmas~\ref{l:line} and~\ref{l:current}. For~(iii), $\omega_i(I)$ is at most the sum of the oscillations of $u$ on two pieces of the columns $i$ and $i+1$ and of $|du(e)|$ for one horizontal edge~$e$ between them. By~\eqref{e:line-osc}, the Cauchy--Schwarz inequality for $d_1$, and~\eqref{e:normalized}, the mean over $i$ of $\sum_I\omega_i(I)$ is at most
+\begin{equation*}
+Ch^{s-1}+Ch^{-\frac12}\left(\frac{S_2}N\right)^{\frac12}+\frac{CS_1}N\leq Ch^{s-1}+Ch^{-\frac12}N^{-\frac14}+CN^{-\frac12}\leq Ch^{s-1}\, ,
+\end{equation*}
+where we used $h\geq N^{-1}$. This contradicts Lemma~\ref{l:contour}.
+
+\smallskip
+\emph{Step 2.} We bound the moments of~$K_Q$. By Step~1 and Lemma~\ref{l:records}, $\E[\exp(c(K_Q^0)^4)]$ is bounded over squares whose side is a power of two. Let $N$ be arbitrary and let $r\in[\nf N2,N]$ be a power of two. Nine squares of side $r$ cover~$Q$, and we can choose them such that neighboring squares overlap in a fixed fraction of their vertices. Comparing the averages of $u$ over neighboring squares, we find that $K_Q^0$ is at most a constant times the sum of the nine constants. Therefore $\E[\exp(c(K_Q^0)^4)]$ is bounded over all squares. By Jensen's inequality we can decrease $c$ until the bound is at most~$2$, and then $K_Q\coloneqq\max(1,K_Q^0)$ satisfies the proposition if $c\leq1$.
+\end{proof}
+
+We record two consequences for later use. Both follow from a union bound over dyadic scales. Let $\eps>0$ and let $Q$ be a square of dyadic side~$N$. For each power of two $r\leq N$ consider the squares of side $r$ in $Q$ whose corners lie on the grid of mesh $\nf r2$ relative to~$Q$, with mesh one if $r=1$, and the intervals of length~$r$ that partition the row and column indices of~$Q$ without the last one. Let
+\begin{equation}\label{e:MQ}
+M_\eps(Q)\coloneqq\max_r\left(\frac rN\right)^\eps\max\left(\max_BK_B\, ,\ \max_Ir^{-\frac12}\Big|\sum_{j\in I}\xi_j\Big|\, ,\ \max_Ir^{-\frac12}\Big|\sum_{i\in I}\eta_i\Big|\right)\, ,
+\end{equation}
+where $B$ and $I$ range over these squares and intervals. Then, for every $\eps>0$ and $q<\infty$, there exists $C(\eps,q)<\infty$ such that
+\begin{equation}\label{e:MQ-moments}
+\E[M_\eps(Q)^q]\leq C(\eps,q)\qquad\text{and}\qquad M_\eps(B)\leq\left(\frac Nr\right)^\eps M_\eps(Q)
+\end{equation}
+for every square $B$ of side $r$ whose corner lies in $r\Z^2$ relative to~$Q$. We write $M(Q)\coloneqq M_{\nf1{64}}(Q)$.

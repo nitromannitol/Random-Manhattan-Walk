@@ -1,0 +1,149 @@
+\section{Collision probabilities and displacement}\label{s:collisions}
+
+In this section we prove Proposition~\ref{p:collisions}, which bounds the $L^q$ norm of the quenched collision probability of two walks at time $t$ by $C(q)t^{-\nf43}$ for every~$q$. We then deduce the bounds for the averaged collision probability in Theorem~\ref{t:collisions} and the order of the displacement at a fixed time in Theorem~\ref{t:displacement}.
+
+For $x\in\Z^2$ and $t\geq0$, let
+\begin{equation*}
+h_t(x)\coloneqq\sum_{y\in\Z^2}p_t(x,y)^2\qquad\text{and}\qquad h_t^*(x)\coloneqq\sum_{y\in\Z^2}p_t(y,x)^2\, .
+\end{equation*}
+Since the matrix $P$ is doubly stochastic, both quantities are nonincreasing in~$t$. Reversing all signs replaces $P$ by its transpose, so $h_t(x)$ and $h_t^*(x)$ have the same law, which does not depend on~$x$.
+
+\begin{proposition}\label{p:collisions}
+For every $q\geq1$ there exists $C(q)<\infty$ such that, in both clocks and for every $t\geq1$,
+\begin{equation}\label{e:collision-moments}
+\E\left[h_t(0)^q\right]^{\frac1q}\leq C(q)t^{-\frac43}\, .
+\end{equation}
+In continuous time, $C(q)\leq Cq^{\nf23}$ for a constant~$C$.
+\end{proposition}
+
+The proof compares $h_t(0)$ with $h_{\nf t2}(0)$. The transition probabilities, multiplied by a cutoff in time, have a Fourier transform $W$ in time that solves $\mathcal DW=zW+G$ with a small source~$G$. Proposition~\ref{p:cover} bounds the norm of $W$ by its averages over squares of side $L\approx t^{\nf23}$ and by its gradient. The averages give the order $L^{-2}\approx t^{-\nf43}$, since the transition probabilities have total mass one. The gradient is bounded by the decay of the norm between the times $\nf t2$ and~$t$, which gives a small multiple of $h_{\nf t2}(0)$.
+
+\subsection{The Fourier transform in time}\label{ss:fourier}
+
+Let $f_t$ be one of the functions $p_t(x_0,\cdot)$ and $p_t(\cdot,x_0)$ for a fixed $x_0\in\Z^2$, and let $\mathcal D=\LL^*$ in the first case and $\mathcal D=\LL$ in the second. In continuous time $\partial_tf_t=\mathcal Df_t$, and in discrete time $f_{j+1}=(I+\nf{\mathcal D}2)f_j$. For a function $a\geq0$ of time with compact support in $(0,\infty)$, which we assume to be smooth in continuous time, let
+\begin{equation*}
+W_\vartheta\coloneqq\int e^{-it\vartheta}a_tf_t\,dt\qquad\text{or}\qquad W_\vartheta\coloneqq\sum_je^{-ij\vartheta}a_jf_j
+\end{equation*}
+for $\vartheta\in\R$ in continuous time and $\vartheta\in[-\pi,\pi]$ in discrete time. We integrate in $\vartheta$ with respect to $d\nu\coloneqq\nf{d\vartheta}{2\pi}$. An integration or a summation by parts gives $\mathcal DW=zW+G$ with
+\begin{align*}
+z&=i\vartheta\, ,&G&=-\int e^{-it\vartheta}a'_tf_t\,dt&&\text{in continuous time}\, ,\\
+z&=2(e^{i\vartheta}-1)\, ,&G&=2\sum_je^{-ij\vartheta}(a_j-a_{j+1})f_{j+1}&&\text{in discrete time}\, .
+\end{align*}
+Both satisfy $|z|\geq|\vartheta|$. For a step $x\to y$ of the walk with generator~$\mathcal D$, let $d_\vartheta W(x,y)\coloneqq W(y)-W(x)$ in continuous time and $d_\vartheta W(x,y)\coloneqq W(y)-e^{i\vartheta}W(x)$ in discrete time.
+
+\begin{lemma}\label{l:energy}
+Let $T\geq1$, let $\chi\geq0$ be a smooth function with compact support in $(0,\infty)$, let $a_t=T^{-\nf12}\chi(\nf tT)$, and let $h$ be an upper bound for $\|f_t\|_2^2$ on the times at which $a_t$ or $a_{t-1}$ is nonzero. There exists $C(\chi)<\infty$ such that
+\begin{equation*}
+\int\left(\|W_\vartheta\|_2^2+T\|d_\vartheta W_\vartheta\|_2^2+T^2\|G\|_2^2\right)d\nu\leq C(\chi)h\, .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The bounds for $W$ and $G$ follow from Plancherel's identity. For the gradient in continuous time, $\|df_t\|_2^2=-\partial_t\|f_t\|_2^2$, and an integration by parts gives $\int a_t^2\|df_t\|_2^2\,dt\leq\nf{C(\chi)h}T$. In discrete time the Fourier coefficients of $d_\vartheta W(x,y)$ are $a_jf_j(y)-a_{j+1}f_{j+1}(x)$. Since $f_{j+1}(x)$ is the average of $f_j$ over the two endpoints of the steps from~$x$, and since every vertex is the endpoint of two steps, we have
+\begin{equation*}
+\int\|d_\vartheta W_\vartheta\|_2^2\,d\nu=2\sum_j\left(a_j^2\left(\|f_j\|_2^2-\|f_{j+1}\|_2^2\right)+(a_j-a_{j+1})^2\|f_{j+1}\|_2^2\right)\, .
+\end{equation*}
+The bounds $a_j^2\leq\nf{C(\chi)}T$ and $|a_j-a_{j+1}|\leq C(\chi)T^{-\nf32}$ complete the proof.
+\end{proof}
+
+In discrete time, Proposition~\ref{p:cover} requires a bound on $dW$ instead of~$d_\vartheta W$. The two differ by at most $|\vartheta||W|$, so we need a bound of $|\vartheta|\|W\|_2$ by~$\|d_\vartheta W\|_2$. The next lemma gives such a bound on squares on which both row signs are frequent. It uses that the phases around a rectangle with opposite row signs do not cancel.
+
+\begin{lemma}\label{l:phase}
+There exists $C<\infty$ such that the following holds. Let $Q$ be a square with $L\geq16$ vertices on each side on which each of the two row signs occurs in at least $\nf L4$ rows. Then, for every $u\colon Q\to\C$ and $|\vartheta|\leq\nf18$,
+\begin{equation}\label{e:phase}
+\min\left(\vartheta^2,L^{-2}\right)\sum_{x\in Q}|u(x)|^2\leq C\sum_{(x,y)}|d_\vartheta u(x,y)|^2\, ,
+\end{equation}
+where the sum on the right is over the steps $x\to y$ in~$Q$.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the right side without the constant, let $k\coloneqq\lfloor\min(\nf L4,\nf1{4|\vartheta|})\rfloor$, and fix two rows with opposite signs. Two of the three columns with indices $i+jk$ for $j\in\{0,1,2\}$ have the same sign. Consider the rectangle formed by these two columns and the two rows, and let $m\in\{k,2k\}$ be its width. Going around it once, we traverse the two horizontal sides in the same sense with respect to their arrows, and one of the vertical sides with its arrows and the other against them. Let $u_0$ be the value of $u$ at a corner. The phases accumulated along the vertical sides cancel, and hence $|e^{2im\vartheta}-1||u_0|$ is at most the sum of $|d_\vartheta u|$ over the edges of the rectangle. Since $2m|\vartheta|\leq1$, the first factor is at least $c\min(1,L|\vartheta|)$. We square, use the Cauchy--Schwarz inequality on each side, and sum over the at least $\nf L2$ values of~$i$. If $E_1$ and $E_2$ are the parts of $E$ in the two rows and $x_i$ is the corner chosen for~$i$, then
+\begin{equation*}
+\min(1,L^2\vartheta^2)\sum_i|u(x_i)|^2\leq CLE+Ck^2(E_1+E_2)\, .
+\end{equation*}
+Since $|d|u||\leq|d_\vartheta u|$, the Poincar\'e inequality on columns and on $Q$ allows us to replace $|u(x_i)|^2$ by $L^{-2}\sum_Q|u|^2$ at the cost~$CLE$. We average over the pairs of rows with opposite signs. By assumption the average of $E_1+E_2$ is at most $\nf{CE}L$, and $k\leq L$. Dividing by $L$ gives~\eqref{e:phase}.
+\end{proof}
+
+\subsection{Decay of the collision probability}\label{ss:decay}
+
+\begin{proof}[Proof of Proposition~\ref{p:collisions}]
+By symmetry, it suffices to bound $h_t^*(0)$, so let $f_t=p_t(\cdot,0)$ and $\mathcal D=\LL$. Let $t\geq C_0q^2$ for a large constant~$C_0$, and let $a_s=t^{-\nf12}\chi(\nf st)$ for a smooth function $\chi\geq0$ supported in $(\nf12,1)$. We normalize $\chi$ such that $\int a_s^2\,ds$ or $\sum_ja_j^2$ is one, so that
+\begin{equation}\label{e:lower-W}
+h_t^*(0)\leq\int\|W_\vartheta\|_2^2\,d\nu\, .
+\end{equation}
+Let $L$ be the largest power of two with $L\leq\alpha t^{\nf23}q^{-\nf13}$, where $\alpha\in(0,1)$ is a small constant to be chosen.
+
+\emph{Step 1.} We consider the terms with the averages. For $k\in\Z^2$ let $Q_k\coloneqq k+\{0,\ldots,L\}^2$, and let $Z_k$ and $\mathcal B_k$ be the random variable and the cover of Proposition~\ref{p:cover} for~$Q_k$. The cover does not depend on~$\vartheta$. By Plancherel's identity and since $\sum_{x\in B}f_s(x)\leq1$,
+\begin{equation}\label{e:mass-term}
+\frac1{L^2}\sum_k\int\sum_{B\in\mathcal B_k}\frac1{|B|}\left|\sum_{x\in B}W_\vartheta(x)\right|^2d\nu\leq\frac C{L^2}\int a_s^2\Theta_s\,ds\, ,\qquad\Theta_s\coloneqq\frac1{L^2}\sum_kZ_k^4\sum_{x\in Q_k}f_s(x)\, ,
+\end{equation}
+with a sum over $s$ in discrete time. The numbers $\sum_{x\in Q_k}f_s(x)$ have sum $(L+1)^2$ over~$k$. By Jensen's inequality and the invariance of the environment under translations,
+\begin{equation*}
+\E\left[\Theta_s^q\right]\leq\frac{C^q}{L^2}\sum_{x\in Q_0}\sum_{k\in\Z^2}\E\left[Z_k^{4q}p_s(k+x,0)\right]=\frac{C^q}{L^2}\sum_{x\in Q_0}\E\left[Z_0^{4q}\sum_{k\in\Z^2}p_s(x,-k)\right]\leq C^q\, .
+\end{equation*}
+
+\smallskip
+\emph{Step 2.} We complete the proof in continuous time. We apply~\eqref{e:cover} to $W_\vartheta$ on every~$Q_k$, sum over~$k$, divide by~$L^2$, and integrate over~$\vartheta$. By~\eqref{e:lower-W}, \eqref{e:mass-term}, and Lemma~\ref{l:energy},
+\begin{equation*}
+h_t^*(0)\leq\frac C{L^2}\int a_s^2\Theta_s\,ds+C\sqrt q\left(\frac{L^{\frac32}}t+\frac{L^3}{t^2}\right)h_{\nf t2}^*(0)\, .
+\end{equation*}
+By the choice of $L$, the coefficient of $h^*_{\nf t2}(0)$ is at most~$C\alpha^{\nf32}$. We choose $\alpha$ such that it is at most~$\nf1{16}$. Taking the norm in~$L^q$, we find that $\Psi(t)\coloneqq\E[h_t^*(0)^q]^{\nf1q}$ satisfies
+\begin{equation}\label{e:iteration}
+\Psi(t)\leq Cq^{\frac23}t^{-\frac43}+\frac1{16}\Psi\left(\frac t2\right)\qquad\text{for}\ t\geq C_0q^2\, .
+\end{equation}
+For $t\leq C_0q^2$ we use that $h_t^*(0)\leq\nf Ct$ in every environment. This follows from $\partial_th_t^*(0)=-\|df_t\|_2^2$ and Nash's inequality, and we have $t^{-1}\leq Cq^{\nf23}t^{-\nf43}$ for these~$t$. Since $\nf{2^{\nf43}}{16}<1$, iterating~\eqref{e:iteration} proves $\Psi(t)\leq Cq^{\nf23}t^{-\nf43}$.
+
+\smallskip
+\emph{Step 3.} We bound the high frequencies in discrete time. Let $m\coloneqq\lfloor\beta\sqrt t\rfloor$ for a small constant $\beta>0$, and partition $\Z^2$ into squares with $m$ vertices on each side. Let $\mathcal A_t$ be the event that both row signs occur in at least $\nf m4$ rows of every such square that contains a vertex at distance at most $t$ from the origin. The probability of its complement is at most $Ct^2e^{-c\sqrt t}$. We first show that frequencies with $|\vartheta|>\nf18$ can be ignored. The function $(1-8|\vartheta|)_+$ on $[-\pi,\pi]$ has nonnegative Fourier coefficients, and the one of index zero is positive. Since $a_jf_j\geq0$, expanding the square of $W_\vartheta(x)$ gives
+\begin{equation*}
+\sum_ja_j^2f_j(x)^2\leq C\int(1-8|\vartheta|)_+|W_\vartheta(x)|^2\,d\nu\leq C\int_{|\vartheta|\leq\nf18}|W_\vartheta(x)|^2\,d\nu
+\end{equation*}
+for every $x\in\Z^2$. On the event $\mathcal A_t$, Lemma~\ref{l:phase} on the squares of the partition gives
+\begin{align*}
+\|W_\vartheta\|_2^2&\leq Cm^2\|d_\vartheta W_\vartheta\|_2^2&&\text{for}\ \frac1m\leq|\vartheta|\leq\frac18\, ,\\
+\|dW_\vartheta\|_2^2&\leq C\|d_\vartheta W_\vartheta\|_2^2&&\text{for}\ |\vartheta|\leq\frac1m\, .
+\end{align*}
+
+\smallskip
+\emph{Step 4.} We complete the proof in discrete time. On $\mathcal A_t$, we use the first bound of Step~3 for $|\vartheta|\geq\nf1m$, and for $|\vartheta|\leq\nf1m$ we argue as in Step~2. With Lemma~\ref{l:energy} we obtain
+\begin{equation*}
+h_t^*(0)\leq\frac C{L^2}\sum_ja_j^2\Theta_j+C\left(\alpha^{\frac32}+\beta^2\right)h_{\lfloor\nf t2\rfloor}^*(0)\, .
+\end{equation*}
+We choose $\alpha$ and $\beta$ such that the last coefficient is at most~$\nf1{16}$. Since $h_t^*(0)\leq1$, the function $\Psi$ satisfies
+\begin{equation*}
+\Psi(t)\leq Cq^{\frac23}t^{-\frac43}+\frac1{16}\Psi\left(\left\lfloor\frac t2\right\rfloor\right)+\left(Ct^2e^{-c\sqrt t}\right)^{\frac1q}\, .
+\end{equation*}
+The last term is at most $C(q)t^{-\nf43}$, and iterating proves~\eqref{e:collision-moments}.
+\end{proof}
+
+\subsection{Averaged collisions and displacement at a fixed time}
+
+\begin{proof}[Proof of Theorem~\ref{t:collisions}]
+The upper bound in~\eqref{e:t-collision} is Proposition~\ref{p:collisions} with $q=1$. For the upper bound on $\E[p_t(x,y)]$, write $t=s_1+s_2$ with $s_1=s_2$ in continuous time and $|s_1-s_2|\leq1$ in discrete time. By the Cauchy--Schwarz inequality,
+\begin{equation}\label{e:split}
+p_t(x,y)=\sum_zp_{s_1}(x,z)p_{s_2}(z,y)\leq h_{s_1}(x)^{\frac12}h_{s_2}^*(y)^{\frac12}\, ,
+\end{equation}
+and we take expectations. For the lower bound in~\eqref{e:t-collision}, let $\Lambda_t$ be the ball of radius $C_1t^{\nf23}$ around the origin. By Proposition~\ref{p:displacement} we can choose $C_1$ such that $\bP[X_t\in\Lambda_t]\geq\nf12$ for every $t\geq1$. By the Cauchy--Schwarz inequality,
+\begin{equation*}
+\frac14\leq\left(\E\sum_{y\in\Lambda_t}p_t(0,y)\right)^2\leq|\Lambda_t|\,\E\sum_yp_t(0,y)^2\leq Ct^{\frac43}\,\E[h_t(0)]\, .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:displacement}]
+By Proposition~\ref{p:displacement} and Proposition~\ref{p:collisions} with $q=1$,
+\begin{equation*}
+\bE\left[\sup_{s\leq2T}|X_s|^2\right]\leq CT^{\frac43}\qquad\text{and}\qquad\E\left[h_{\lfloor\nf T2\rfloor}(0)+h_{\lfloor\nf T2\rfloor}^*(0)\right]\leq CT^{-\frac43}\, .
+\end{equation*}
+By Markov's inequality, with probability at least $1-\delta$ the quenched expectation of $\sup_{s\leq2T}|X_s|^2$ is at most $C\delta^{-1}T^{\nf43}$ and $h_{\lfloor\nf T2\rfloor}(0)+h_{\lfloor\nf T2\rfloor}^*(0)$ is at most $C\delta^{-1}T^{-\nf43}$. We fix such an environment and let $s\in[T,2T]$. The upper bound on $E_0^\omega[|X_s|^2]$ holds, and~\eqref{e:split} gives the bound on $p_s(0,0)$.
+
+Let $w\in\R^2$ and $a>0$. Since $h_s(0)\leq C\delta^{-1}s^{-\nf43}$, the Cauchy--Schwarz inequality on a ball gives
+\begin{equation}\label{e:small-ball}
+P_0^\omega\left(|X_s-w|\leq as^{\frac23}\right)\leq C\delta^{-\frac12}\left(a+s^{-\frac23}\right)\, .
+\end{equation}
+Let $T$ be so large that $s^{-\nf23}\leq c\delta^{\nf32}$. With $w=0$ and $a=c\delta^{\nf12}$, the right side of~\eqref{e:small-ball} is at most~$\nf12$, and therefore $E_0^\omega[|X_s|^2]\geq c\delta s^{\nf43}$. With $w=0$ and $a=c\delta^{\nf32}$, the right side is at most $\nf{\delta}2$. By Markov's inequality for $|X_s|^2$, the probability that $|X_s|\geq C\delta^{-1}s^{\nf23}$ is at most $\nf{\delta}2$. The last two bounds give the third display of the theorem.
+\end{proof}
+
+Taking $w=E_0^\omega[X_s]$ and $a=c\delta^{\nf12}$ in~\eqref{e:small-ball} shows that the trace of the quenched covariance matrix of $X_s$ is also at least $c\delta s^{\nf43}$ on the event of Theorem~\ref{t:displacement}. The cutoff on $T$ in the proof is of order $\delta^{-\nf94}$. Taking $\delta=k^{-2}$ on the interval $[2^k,2^{k+1}]$, we obtain from the Borel--Cantelli lemma that, almost surely as $s\to\infty$,
+\begin{equation*}
+E_0^\omega\left[|X_s|^2\right]=s^{\frac43+o(1)}\, .
+\end{equation*}

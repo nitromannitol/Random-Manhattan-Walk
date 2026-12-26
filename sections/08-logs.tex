@@ -1,0 +1,125 @@
+\section{Logarithms of the transition probabilities}\label{s:logs}
+
+In this section we prove Proposition~\ref{p:logs}, which asserts that the time average of a truncated logarithm of the rescaled density is nearly constant in space. This is the input that rules out regions in which the density is exponentially small in the truncation parameter. The proof applies Proposition~\ref{p:local} to the time average of the logarithm, whose small increments are controlled in $\ell^2$ and whose large increments are controlled in~$\ell^1$.
+
+We use the notation fixed at the beginning of Section~\ref{s:time}. Let $\mathcal D$ be the generator with $\partial_tf_t=\mathcal Df_t$ or $f_{j+1}=(I+\nf{\mathcal D}2)f_j$. For $a\geq1$, the \defn{truncated logarithm} of $u$ is
+\begin{equation}\label{e:trunc}
+F\coloneqq\frac1a\log\left(1+e^au\right)\, .
+\end{equation}
+It satisfies $0\leq F\leq1+\nf ua$. If $u\geq e^{-a}$, then $F$ is within $\nf{\log2}a$ of $1+a^{-1}\log u$, and if $u\leq e^{-a}$, then $0\leq F\leq\nf{\log2}a$. For $k\in\Z^2$ let $Q_k\coloneqq Nk+\{0,\ldots,N\}^2$, and let $M(Q)$ be as in~\eqref{e:MQ} with $\eps=\nf1{64}$.
+
+\begin{proposition}\label{p:logs}
+There exists $C<\infty$ such that the following holds in both clocks. Let $\Kap\geq1$, let $R\geq1$ be a power of two, and let $Q=\{-RN,\ldots,RN\}^2$. Suppose that, in a given environment,
+\begin{equation}\label{e:log-hyp}
+M(Q)\leq\Kap\qquad\text{and}\qquad M(Q_k)\leq\Kap(1+|k|)^{\frac1{100}}\quad\text{for every}\ k\in\Z^2\, .
+\end{equation}
+Then, for every $a\geq1$ with $2a^{\nf23}\leq N$ and every interval $I\subset[\nf18,3]$, the function $V\coloneqq\int_IF(s,\cdot)\,ds$ satisfies
+\begin{equation}\label{e:flat}
+\left(\int_Q\left|V-\bar V\right|^2d\mu\right)^{\frac12}\leq C(\Kap R)^Ca^{-\frac14}\, ,
+\end{equation}
+where $\bar V$ is the average of $V$ over~$Q$.
+\end{proposition}
+
+The bound is uniform in the interval~$I$, and this allows us in Section~\ref{s:returns} to take short intervals whose number grows with~$a$. The proof has two parts. We first show that the logarithm satisfies an equation whose right side is nonnegative and controls the increments of~$F$. We then bound the total mass of this right side by testing against a slowly decaying weight.
+
+\subsection{The equation for the logarithm}
+
+For $r\in\R$ let $\Psi_a(r)\coloneqq\nf{e^{ar}-1-ar}a$. By Taylor's formula for $|r|\leq\nf1a$ and by convexity for $|r|>\nf1a$, there exists $c>0$ with
+\begin{equation}\label{e:psi}
+\Psi_a(r)\geq c\left(ar^2\1_{\{|r|\leq\nf1a\}}+|r|\1_{\{|r|>\nf1a\}}\right)\, .
+\end{equation}
+We sum over the steps $x\to y$ of the walk with generator~$\mathcal D$. In continuous time, dividing the equation for $e^{aF}=1+e^au$ by $ae^{aF}$ gives
+\begin{equation}\label{e:prod-ct}
+\partial_sF-T\mathcal DF=q\, ,\qquad q(s,x)\coloneqq T\sum_{x\to y}\Psi_a\left(F(s,y)-F(s,x)\right)\, .
+\end{equation}
+In discrete time, write $F_j$ for the value of $F$ on $[\nf jT,\nf{j+1}T)$. Since $e^{aF_{j+1}(x)}$ is the average of $e^{aF_j(y)}$ over the two steps $x\to y$, we have
+\begin{equation}\label{e:prod-dt}
+F_{j+1}-F_j-\frac12\mathcal DF_j=q_j\, ,\qquad q_j(x)\coloneqq\frac12\sum_{x\to y}\Psi_a\left(F_j(y)-F_{j+1}(x)\right)\, .
+\end{equation}
+The functions $q$ and $q_j$ are nonnegative. For an interval $I\subset[\nf18,3]$ let $\mathcal P_I\coloneqq\int_Iq(s,\cdot)\,ds$ in continuous time and $\mathcal P_I\coloneqq\sum_jw_jq_j$ in discrete time, where $w_j$ is $T$ times the length of $I\cap[\nf jT,\nf{j+1}T)$.
+
+\begin{lemma}\label{l:log-increments}
+There exists $C<\infty$ such that, for every $a\geq1$, every interval $I\subset[\nf18,3]$, and $V=\int_IF(s,\cdot)\,ds$, the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+\item There are $\gamma\in\{\nf12,1\}$, which depends only on the clock, and a function $E_I\colon\Z^2\to\R$ such that
+\begin{equation}\label{e:balance}
+\mathcal P_I=E_I-\gamma T\mathcal DV\qquad\text{and}\qquad\int_B\left(|E_I|+V\right)d\mu\leq C(1+\mu(B))
+\end{equation}
+for every finite set $B\subset\Z^2$.
+\item There is a decomposition $dV=d_1+d_2$ such that, for every square~$B$,
+\begin{equation}\label{e:log-costs}
+\begin{aligned}
+N^{-\frac14}\|d_1\|_{2,B}&\leq C\left(\frac1a\int_B\mathcal P_I\,d\mu\right)^{\frac12}\, ,\\
+N^{-\frac12}\left(\|d_2\|_{1,B}+\|\mathcal DV\|_{1,B}\right)&\leq C\int_B\left(\mathcal P_I+|E_I|\right)d\mu\, .
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In continuous time let $\gamma=1$ and let $E_I$ be the difference of $F$ at the two endpoints of~$I$. In discrete time let $\gamma=\nf12$ and $E_I\coloneqq\sum_jw_j(F_{j+1}-F_j)$. The identity in~\eqref{e:balance} follows from~\eqref{e:prod-ct} and~\eqref{e:prod-dt}. The weights $w_j\in[0,1]$ are first nondecreasing and then nonincreasing in~$j$, so the coefficients of the functions $F_j$ in $E_I$ have absolute sum at most two. The bound in~\eqref{e:balance} follows from $0\leq F\leq1+u$ and $\int u\,d\mu=1$.
+
+For~(ii), let $x\to y$ be a step and let $\zeta$ be $F(s,y)-F(s,x)$ in continuous time and $F_j(y)-F_{j+1}(x)$ in discrete time. On this edge we let $d_1$ be the contribution to $V(y)-V(x)$ of the times at which $|\zeta|\leq\nf1a$, computed with $\zeta$ in place of the increment of~$F$, and we let $d_2$ be the rest. In discrete time $d_2$ includes the term $T^{-1}E_I(x)$, since $F_j(y)-F_j(x)=\zeta+F_{j+1}(x)-F_j(x)$. Then~\eqref{e:log-costs} follows from~\eqref{e:psi}, the Cauchy--Schwarz inequality in time, \eqref{e:balance}, and the comparability of $T$ and~$N^{\nf32}$.
+\end{proof}
+
+\subsection{The mass of the right side}
+
+Let $\chi(x)\coloneqq(1+|\nf xN|^2)^{-2}$ for $x\in\Z^2$. We now bound the integral of $\chi\mathcal P_I$. We state the bound for a general function, since only the equation and the bounds on the increments are used.
+
+\begin{lemma}\label{l:mass}
+For every $C_1<\infty$ there exists $C<\infty$ such that the following holds. Let $\Kap,H\geq1$, and suppose that the second part of~\eqref{e:log-hyp} holds. Let $V,\mathcal P,E\colon\Z^2\to\R$ and $\beta\in[-1,1]$ satisfy
+\begin{equation*}
+0\leq\mathcal P\leq E+\beta\mathcal DV\qquad\text{and}\qquad E\geq0\, .
+\end{equation*}
+For $k\in\Z^2$ let $H_k\coloneqq H(1+|k|)^{\nf54}$ and $D_k\coloneqq H_k+N^{-\nf12}\sum_{x\in Q_k}\mathcal P(x)$, and suppose that $\int_{Q_k}|V|\,d\mu+N^{-\nf12}\sum_{x\in Q_k}E(x)\leq H_k$ and that there is a decomposition $dV=d_1+d_2$ on $Q_k$ with
+\begin{equation*}
+N^{-\frac14}\|d_1\|_{2,Q_k}\leq C_1\sqrt{D_k}\qquad\text{and}\qquad N^{-\frac12}\left(\|d_2\|_{1,Q_k}+\|\mathcal DV\|_{1,Q_k}\right)\leq C_1D_k\, .
+\end{equation*}
+Then
+\begin{equation}\label{e:mass}
+N^{-\frac12}\sum_{x\in\Z^2}\chi(x)\mathcal P(x)\leq C\Kap^4H\, .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Constants in this proof may depend on~$C_1$. Let $\Sigma$ be the left side of~\eqref{e:mass} and let $\rho_k\coloneqq(1+|k|)^{-4}$, which is comparable to $\chi$ on~$Q_k$. We have $\sum_k\rho_kH_k\leq CH$ and $\sum_k\rho_kD_k\leq C(H+\Sigma)$. The bounds on $V$ and $E$ show that $\Sigma$ is finite.
+
+\emph{Step 1.} We bound the oscillation of $V$ at smaller scales. For a power of two $m\leq N$ let $\Pi_mV$ be the function that is equal to the average of $V$ on each of the $m^2$ squares of side $\nf Nm$ that partition $Q_k$ without its last row and column. By Proposition~\ref{p:local} and~\eqref{e:local-eq}, on a closed square $B$ of side $\nf Nm$ we have
+\begin{equation*}
+\osc_2(V,B)\leq CK_B\left(\left(\frac Nm\right)^{-\frac14}\|d_1\|_{2,B}+\left(\frac Nm\right)^{-\frac12}\left(\|d_2\|_{1,B}+\|\mathcal DV\|_{1,B}\right)\right)\, .
+\end{equation*}
+Here we moved $d_2$ from $v=\nf{dV}2$ into the source. Summing over the squares and using the Cauchy--Schwarz inequality and $K_B\leq m^\eps M(Q_k)$, we obtain
+\begin{equation*}
+\int_{Q_k}|V-\Pi_mV|\,d\mu\leq CM(Q_k)\left(m^{-\frac34+\eps}\sqrt{D_k}+m^{-\frac32+\eps}D_k\right)\, .
+\end{equation*}
+
+\smallskip
+\emph{Step 2.} We test the inequality for $\mathcal P$ against~$\chi$. The term with $E$ contributes at most $CH$. In the term with $\mathcal DV$ we move $\mathcal D$ to~$\chi$. The symmetric part contributes at most $CH$, since $|\Delta\chi|\leq CN^{-2}\chi$. For each direction~$i$, the antisymmetric part contributes at most
+\begin{equation*}
+\sum_kN^{-\frac32}\left|\sum_xb_i(x)G_i(x)V(x)\right|\, ,\qquad G_i(x)\coloneqq\frac N2\left(\chi(x+e_i)-\chi(x-e_i)\right)\, ,
+\end{equation*}
+where the inner sum is over $Q_k$ without its last row and column. On $Q_k$ the function $G_i$ is at most $C\rho_k(1+|k|)^{-1}$ and has Lipschitz constant $CN^{-1}\rho_k(1+|k|)^{-1}$. We apply Lemma~\ref{l:drift} to the product of $V$ and $\rho_k^{-1}(1+|k|)G_i$. By Step~1 its assumptions hold with $(X,Y,Z)=(CH_k,C(\sqrt{D_k}+H_k),CD_k)$. Since $1\leq H_k\leq D_k$, the term with index $k$ is at most
+\begin{equation*}
+C\rho_k(1+|k|)^{-1}M(Q_k)^2\sqrt{H_kD_k}\leq C\Kap^2\rho_k\sqrt{H_kD_k}\, .
+\end{equation*}
+By the Cauchy--Schwarz inequality in $k$, we obtain $\Sigma\leq CH+C\Kap^2\sqrt{H(H+\Sigma)}$, which implies~\eqref{e:mass}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:logs}]
+\emph{Step 1.} We show that
+\begin{equation}\label{e:prod-Q}
+\int_Q\mathcal P_I\,d\mu\leq C(\Kap R)^C\, .
+\end{equation}
+Since $\mathcal P_I$ is nondecreasing in~$I$, we may take $I=[\nf18,3]$. We apply Lemma~\ref{l:mass} to $\mathcal P=T^{-1}\mathcal P_I$, $E=T^{-1}|E_I|$, and~$V$, with $\beta=-\gamma$ and with large constants $H$ and~$C_1$. Its assumptions follow from Lemma~\ref{l:log-increments}, because $T$ is comparable to $N^{\nf32}$, and hence $T^{-1}N^{-\nf12}\sum_{x\in B}\mathcal P_I(x)$ is comparable to $\int_B\mathcal P_I\,d\mu$. Then~\eqref{e:mass} gives $\int\chi\mathcal P_I\,d\mu\leq C\Kap^4$, and $\chi\geq cR^{-4}$ on~$Q$.
+
+\smallskip
+\emph{Step 2.} We prove~\eqref{e:flat}. By~\eqref{e:prod-Q} and Lemma~\ref{l:log-increments}, there is a decomposition $dV=d_1+d_2$ on $Q$ with
+\begin{equation}\label{e:costs-Q}
+N^{-\frac14}\|d_1\|_{2,Q}\leq\frac{C(\Kap R)^C}{\sqrt a}\qquad\text{and}\qquad N^{-\frac12}\left(\|d_2\|_{1,Q}+\|\mathcal DV\|_{1,Q}\right)\leq C(\Kap R)^C\, .
+\end{equation}
+Let $m$ be a power of two in $[a^{\nf23},2a^{\nf23}]$ with $m\geq4$, after enlarging $m$ by a bounded factor if necessary, and let $r=\nf{2RN}m$. By~\eqref{e:array} and Proposition~\ref{p:local} on the squares of side~$2r$, as in~\eqref{e:recursion},
+\begin{equation*}
+\osc_2(V,Q)\leq C\Kap m^\eps\left(r^{-\frac14}\|d_1\|_{2,Q}+m^{-1}r^{-\frac12}\left(\|d_2\|_{1,Q}+\|\mathcal DV\|_{1,Q}\right)\right)\, .
+\end{equation*}
+By~\eqref{e:costs-Q}, the right side is at most $C(\Kap R)^C(m^{\nf14+\eps}a^{-\nf12}+m^{-\nf12+\eps})$. Since $m$ is comparable to~$a^{\nf23}$ and $\eps=\nf1{64}$, both terms are at most $C(\Kap R)^Ca^{-\nf14}$. Multiplying by $\mu(Q)^{\nf12}\leq CR$ gives~\eqref{e:flat}.
+\end{proof}

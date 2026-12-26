@@ -1,0 +1,97 @@
+\section{Tails of the displacement}\label{s:displacement}
+
+In this section we prove Proposition~\ref{p:displacement}, which asserts that the largest displacement up to time $t$ is at most of order $t^{\nf23}$, with an exponential tail in the joint law of the environment and the walk. It gives the upper bounds on the displacement at a fixed time in Theorem~\ref{t:displacement}. In the proof of Theorem~\ref{t:returns}, the exponential tail keeps most of the mass of the walk in a box whose size is a power of the confidence parameter.
+
+We write $\bP$ for the joint law of the environment and the walk started at the origin. Its expectation is~$\bE$.
+
+\begin{proposition}\label{p:displacement}
+There exist $c>0$ and $C<\infty$ such that, in both clocks and for both $P$ and its transpose, for every $t\geq1$ and $\rho\geq1$,
+\begin{equation}\label{e:tail}
+\bP\left[\sup_{s\leq t}|X_s|_\infty\geq\rho t^{\frac23}\right]\leq Ce^{-c\rho}\, .
+\end{equation}
+\end{proposition}
+
+The proof reduces to an estimate on one square. A walk that reaches distance $\rho t^{\nf23}$ by time $t$ crosses of order $\rho$ squares of side comparable to~$t^{\nf23}$. We show that, outside an event of probability $Ce^{-c\rho}$, each crossing takes time of order $\nf t{\rho}$ with probability bounded below, whatever its starting point.
+
+For a square $B$ let $\tau_B$ be the first time at which the walk is at the boundary of~$B$, and let $B/3$ be the set of vertices in the concentric square of a third of the side. We write $P_x^\omega$ and $E_x^\omega$ for the law and the expectation of the walk started at $x$ in the environment~$\omega$.
+
+We first prove a deterministic bound. Let $\delta=\nf1{32}$. For a square $B$ of dyadic side $r$ and a power of two $s\leq r$, partition $B$ without its last row and column into squares $D$ of side~$s$. Let $A_s(I)\coloneqq s^{-\nf12}|\sum_{j\in I}\sigma_j|$ for the corresponding intervals $I$ of row or column indices, where $\sigma$ is $\xi$ or~$\eta$, and let $J_D$ be the constant of Proposition~\ref{p:frequency} for the closed square.
+
+\begin{lemma}
+There exist $c>0$ and $C<\infty$ such that the following holds for the continuous-time walk. Let $B$ be a square of dyadic side~$r$, let $\ell\leq cr$ be a power of two, let $\lambda>0$, and let $U,V\geq1$ satisfy, for every power of two $s\leq\ell$,
+\begin{equation}\label{e:env}
+\frac sr\sum_IA_s(I)^2\leq U\left(\frac\ell s\right)^{2\delta}\qquad\text{and}\qquad\max_DJ_D\leq V\left(\frac\ell s\right)^\delta\, .
+\end{equation}
+Then
+\begin{equation}\label{e:exit-det}
+\sup_{x\in B/3}E_x^\omega\left[e^{-\lambda\tau_B}\right]\leq CU\left(\frac1{\ell\lambda\sqrt r}+V^2\left(\frac\ell r\right)^{\frac12}\right)\, .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $u(x)\coloneqq E_x^\omega[e^{-\lambda\tau_B}]$ for $x\in B$. The function $u$ takes values in $(0,1]$, is equal to one on $\partial B$, and satisfies $\LL u=\lambda u$ in~$B^\circ$. Consequently
+\begin{equation}\label{e:square}
+\LL(u^2)(x)=2\lambda u^2(x)+\sum_{x\to y}(u(y)-u(x))^2\, ,
+\end{equation}
+where the sum is over the two possible steps from~$x$. Let $\phi\colon B\to[0,1]$ be a smooth cutoff function on the scale~$r$ that is one on the concentric square of side $\nf{3r}4$ and zero outside the concentric square of side~$\nf{7r}8$, and let
+\begin{equation*}
+S\coloneqq\sum_{x\in B^\circ}\phi^2(x)\LL(u^2)(x)\, .
+\end{equation*}
+By~\eqref{e:square}, $S$ is at least $2\lambda\|\phi u\|_2^2$ and at least the sum of $\phi^2(x)(u(y)-u(x))^2$ over all steps $x\to y$ from $x\in B^\circ$. We estimate $S$ from above by moving $\LL$ to~$\phi^2$, and we then estimate $u$ on $B/3$ by~$S$.
+
+\smallskip
+\emph{Step 1.} Let $R\coloneqq(\ell\lambda)^{-\nf12}+V\ell^{\nf14}$. We show that~\eqref{e:exit-det} follows from the two bounds
+\begin{equation}\label{e:laplace-two}
+S\leq CU\left(\sqrt\ell+R\sqrt S\right)\qquad\text{and}\qquad\sup_{B/3}u\leq Cr^{-\frac12}R\sqrt S\, .
+\end{equation}
+The first bound gives $S\leq CU\sqrt\ell+CU^2R^2$, which is at most $CU^2R^2$ since $R^2\geq\sqrt\ell$. The second bound then gives $\sup_{B/3}u\leq CUr^{-\nf12}R^2$, and this is~\eqref{e:exit-det}.
+
+\smallskip
+\emph{Step 2.} We prove the first bound in~\eqref{e:laplace-two}. After a summation by parts, the symmetric part of $\LL$ contributes at most $C$ to~$S$, since the second differences of $\phi^2$ are at most $Cr^{-2}$ and $u\leq1$. For each direction $i$, the antisymmetric part contributes a term $r^{-1}\sum_xb_i(x)w(x)u^2(x)$, where $w$ is $\nf r2$ times a centered difference of~$\phi^2$. It satisfies $|w|\leq C(\phi+\nf1r)$ and has Lipschitz constant~$\nf Cr$. Let $\Pi_sb_i$ be the average of $b_i$ over the squares of side~$s$, so that
+\begin{equation*}
+b_i=\Pi_\ell b_i+\sum_{s<\ell}\left(\Pi_sb_i-\Pi_{2s}b_i\right)\, .
+\end{equation*}
+
+We first consider $\Pi_\ell b_i$. By~\eqref{e:env} its $\ell^2$ norm is at most $CU^{\nf12}r\ell^{-\nf12}$. The norm of $\phi u^2$ is at most $\|\phi u\|_2\leq(\nf S{\lambda})^{\nf12}$. This term is therefore at most $CU(1+(\ell\lambda)^{-\nf12}\sqrt S)$.
+
+We next consider the term with $s<\ell$. The function $\Pi_sb_i-\Pi_{2s}b_i$ has mean zero on each square $D$ of side~$2s$ and is at most $Cs^{-\nf12}A_D$ there, where $A_D$ is the larger of the two values $A_s(I)$ in the direction transverse to~$e_i$. We may thus subtract a constant from $wu^2$ on~$D$. Replacing $w$ by its value at a minimum of $\phi$ on $D$ and using Proposition~\ref{p:frequency} with $z=\lambda$ and no source, we see that the root mean square deviation of $wu^2$ from a constant on $D$ is at most
+\begin{equation*}
+\frac{Cs}r+CJ_Ds^{-\frac14}\left(\sum_{e\subset D}\min_D\phi^2|du(e)|^2\right)^{\frac12}\, .
+\end{equation*}
+Multiplying by $r^{-1}s^{\nf32}A_D$, summing over~$D$, and using the Cauchy--Schwarz inequality and~\eqref{e:env}, we bound the term with index $s$ by
+\begin{equation*}
+CU\left(\frac\ell s\right)^{2\delta}\left(\sqrt s+Vs^{\frac14}\sqrt S\right)\, .
+\end{equation*}
+Since $2\delta<\nf14$, the sum over $s$ is at most $CU(\sqrt\ell+V\ell^{\nf14}\sqrt S)$.
+
+\smallskip
+\emph{Step 3.} We prove the second bound in~\eqref{e:laplace-two}. Let $x\in B/3$. Since $\LL u=\lambda u>0$ in~$B^\circ$, one of the two steps from each interior vertex increases~$u$. We follow such steps from $x$ until the distance from $x$ is at least~$\nf r8$. We choose a set of at least $\nf r8$ vertices on this path with distinct first coordinates or distinct second coordinates, and let $\mu$ be the uniform probability measure on this set. Then $\mu(D)\leq\nf{Cs}r$ for every square $D$ of side~$s$, and $u(x)\leq\sum_y\mu(y)u(y)$. If $c$ is small, then $\phi=1$ on all squares of side at most $\ell$ that meet the path. We compare the average of $u$ over the square of side~$\ell$ that contains $y$ with~$u(y)$ along the dyadic squares that contain~$y$. By the Cauchy--Schwarz inequality, the weighted sum of the averages over the squares of side $\ell$ is at most
+\begin{equation*}
+\sum_D\mu(D)\ell^{-1}\|u\|_{2,D}\leq C\left(\frac\ell r\right)^{\frac12}\ell^{-1}\|\phi u\|_2\leq Cr^{-\frac12}(\ell\lambda)^{-\frac12}\sqrt S\, .
+\end{equation*}
+By Proposition~\ref{p:frequency} and~\eqref{e:env}, the comparisons cost at most
+\begin{equation*}
+C\sum_{s\leq\ell}V\left(\frac\ell s\right)^\delta s^{-\frac14}\left(\frac sr\right)^{\frac12}\sqrt S\leq Cr^{-\frac12}V\ell^{\frac14}\sqrt S\, .\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{lemma}\label{l:exit}
+There exist $c>0$ and $C,\Lambda<\infty$ such that, for every $q\geq1$ and every square $B$ of dyadic side~$r$, outside an event of probability at most $Ce^{-cq}$, the continuous-time walk satisfies
+\begin{equation}\label{e:laplace}
+\sup_{x\in B/3}E_x^\omega\left[e^{-\lambda\tau_B}\right]\leq\frac14\qquad\text{with}\qquad\lambda=\Lambda qr^{-\frac32}\, .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $a\in(0,1)$ be a small constant and let $\Lambda=a^{-2}$. If $\nf{ar}q<2$, then $\lambda\geq(2a\sqrt r)^{-1}$. The walk needs at least $\nf r3$ steps to reach $\partial B$ from~$B/3$, and each waiting time is exponential of rate two, so the left side of~\eqref{e:laplace} is at most $(1+\nf{\lambda}2)^{-\nf r3}\leq\nf14$ if $a$ is small. Otherwise let $\ell$ be the largest power of two with $\ell\leq\nf{ar}q$. The variables $A_s(I)^2$ for disjoint intervals are independent with a bounded exponential moment, so the first condition in~\eqref{e:env} fails for a large constant $U$ with probability at most $\sum_{s\leq\ell}Ce^{-\nf{cr}s}\leq Ce^{-cq}$. By Proposition~\ref{p:frequency} and a union bound over at most $C(\nf qa)^2(\nf{\ell}s)^2$ squares for each~$s$, the second condition fails with probability at most $Ce^{-cq}$ if $V=C(q+\log(\nf2a))^{\nf14}$. If both conditions hold, then $\ell\lambda\sqrt r\geq\nf1{2a}$ and $V^2(\nf{\ell}r)^{\nf12}\leq C(a(1+\log(\nf2a)))^{\nf12}$. By~\eqref{e:exit-det}, the left side of~\eqref{e:laplace} is at most $\nf14$ if $a$ is small.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:displacement}]
+The transpose of $P$ is the transition matrix of the walk with all signs reversed, so it suffices to consider~$P$. We may assume that $\rho$ is large. Let $\beta\geq1$ be a constant to be chosen, let $r$ be a power of two with $\beta t^{\nf23}\leq r\leq2\beta t^{\nf23}$, and let $k\coloneqq\lfloor\nf{\rho}{2\beta}\rfloor$. Cover the box $\{x:|x|_\infty\leq\rho t^{\nf23}\}$ by the sets $B/3$ for at most $C\rho^2$ squares $B$ of side~$r$. By Lemma~\ref{l:exit} with $q=k$, outside an event of probability at most $C\rho^2e^{-ck}$, all these squares satisfy~\eqref{e:laplace}.
+
+In such an environment, start the walk at the origin, choose a square $B$ in the cover with $0\in B/3$, run the walk until it reaches the boundary of~$B$, and repeat this from the new position. The walk moves a distance at most $r$ between consecutive choices, so it completes at least $k$ rounds before it reaches distance $\rho t^{\nf23}$. By the strong Markov property and~\eqref{e:laplace}, the probability that $k$ rounds are completed by time~$t$ is at most
+\begin{equation*}
+e^{\lambda t}4^{-k}\leq\exp\left(\Lambda k\beta^{-\frac32}\right)4^{-k}\leq2^{-k}\, ,
+\end{equation*}
+if $\beta$ is large. This proves~\eqref{e:tail} for the continuous-time walk. For the discrete-time walk, let $\tau_B^{\mathrm d}$ be the number of steps to reach~$\partial B$. The waiting times are independent and exponential of rate two, so $E_x^\omega[e^{-\lambda\tau_B}]=E_x^\omega[(1+\nf{\lambda}2)^{-\tau_B^{\mathrm d}}]$, and the same argument applies because $(1+\nf{\lambda}2)^t\leq e^{\lambda t}$.
+\end{proof}

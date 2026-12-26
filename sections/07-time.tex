@@ -1,0 +1,65 @@
+\section{Regularity in time}\label{s:time}
+
+In this section we prove Proposition~\ref{p:time}, which asserts that the rescaled transition probabilities change little in $L^2$ over short intervals of rescaled time. We use it in Section~\ref{s:returns} to replace the transition probability at a given time by an average over a short time interval. The proof bounds the high frequencies in time by the estimate~\eqref{e:tiles}.
+
+We fix the following notation for this section and the next two. Let $T\geq1$ be an integer, let $N$ be the largest power of two with $N\leq T^{\nf23}$, and let $\mu$ be the measure on $\Z^2$ that gives mass $N^{-2}$ to every vertex. For $x_0\in\Z^2$ let $f_t$ be one of the functions $p_t(x_0,\cdot)$ and $p_t(\cdot,x_0)$, as in Section~\ref{ss:fourier}. The \defn{rescaled density} is the function $u\colon[\nf18,3]\times\Z^2\to[0,\infty)$ defined by
+\begin{equation*}
+u(s,x)\coloneqq N^2f_{Ts}(x)\qquad\text{or}\qquad u(s,x)\coloneqq\frac{N^2}2\left(f_j(x)+f_{j+1}(x)\right)\quad\text{with}\ j=\lfloor Ts\rfloor\, ,
+\end{equation*}
+in continuous and in discrete time. The average over two consecutive times in discrete time removes the effect of parity. For every $s$ we have $\int u(s,\cdot)\,d\mu=1$. We write $M(Q)$ for the random variable in~\eqref{e:MQ} with $\eps=\nf1{64}$.
+
+\begin{proposition}\label{p:time}
+There exists $C<\infty$ such that the following holds in both clocks. Let $\Kap\geq2$, let $R\geq1$ be a power of two, let $Q=x_1+\{-RN,\ldots,RN\}^2$ for some $x_1\in\Z^2$, and let $T\geq C(\Kap R)^C$. Suppose that, in a given environment,
+\begin{equation}\label{e:time-hyp}
+M(Q)\leq\Kap\qquad\text{and}\qquad N^2\|f_{\lfloor\nf T{32}\rfloor}\|_2^2\leq\Kap\, .
+\end{equation}
+Let $\eta>0$, and let $\Pi u$ be the function obtained from $u$ by averaging in time over each interval of a partition of $[\nf18,3]$ into intervals of length at most~$\eta$. Then
+\begin{equation}\label{e:time-reg}
+\left(\int_{\nf18}^3\int_Q|u-\Pi u|^2\,d\mu\,ds\right)^{\frac12}\leq C(\Kap R)^C\left(\eta^{\frac18}+T^{-\frac1{40}}\right)\, .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $a_t=NT^{-\nf12}\chi(\nf tT)$, where $\chi\geq0$ is smooth, supported in $(\nf1{16},4)$, and one on $[\nf1{10},\nf72]$, and let the functions $W_\vartheta$ and $G$ and the number $z$ be as in Section~\ref{ss:fourier}. By Lemma~\ref{l:energy} and~\eqref{e:time-hyp},
+\begin{equation}\label{e:three}
+\int\|W_\vartheta\|_2^2\,d\nu\leq C\Kap\, ,\qquad\int\|d_\vartheta W_\vartheta\|_2^2\,d\nu\leq\frac{C\Kap}T\, ,\qquad\int\|G\|_2^2\,d\nu\leq\frac{C\Kap}{T^2}\, .
+\end{equation}
+Let $1\leq A\leq T^{\nf14}$ and let $L=2RN$ be the side of~$Q$. In Steps 1 and~2 we bound the part of $W$ on $Q$ at frequencies above~$\nf AT$. In Step~3 we remove these frequencies from~$u$.
+
+\smallskip
+\emph{Step 1.} We bound the frequencies above $\nf18$ and pass from $d_\vartheta W$ to $dW$ in discrete time. Let $m$ be a power of two that is comparable to $C_0\Kap^4L^{\nf1{16}}$, and cover $Q$ by squares of side~$m$ on the grid relative to~$Q$. We have $m\leq L$ since $T\geq C(\Kap R)^C$. Let $B$ be one of these squares. By~\eqref{e:time-hyp}, the sum of the row signs of $B$ is at most $\sqrt m\,\Kap(\nf Lm)^{\nf1{64}}$ and $K_B\leq\Kap(\nf Lm)^{\nf1{64}}$. If $C_0$ is large, then the first bound shows that both row signs occur in at least a quarter of the rows of~$B$, and the second bound and~\eqref{e:alternate} show that the row signs do not alternate on~$B$. Hence $B$ has two consecutive rows with equal signs and two consecutive rows with opposite signs. It follows that $B$ contains a unit square on which exactly one of the two pairs of opposite sides has opposite signs.
+
+As in the proof of Lemma~\ref{l:phase}, the phases around this unit square add up to $\pm2\vartheta$. Following a path of length at most $Cm$ from $x\in B$ to the unit square, going around it, and returning along the same path, we obtain
+\begin{equation*}
+|1-e^{2i\vartheta}|^2|W_\vartheta(x)|^2\leq Cm\sum_{(y,y_1)}|d_\vartheta W_\vartheta(y,y_1)|^2\, ,
+\end{equation*}
+where the sum is over the steps in~$B$. For $\nf18\leq|\vartheta|\leq\nf\pi2$ we sum over $x\in B$ and over~$B$. For $\nf1m\leq|\vartheta|\leq\nf18$ and for $|\vartheta|\leq\nf1m$ we use Lemma~\ref{l:phase} on each~$B$. This gives
+\begin{align}
+\|W_\vartheta\|_{2,Q}^2&\leq Cm^3\|d_\vartheta W_\vartheta\|_2^2&&\text{for}\ \frac1m\leq|\vartheta|\leq\frac\pi2\, ,\label{e:band}\\
+\|dW_\vartheta\|_{2,Q}^2&\leq C\|d_\vartheta W_\vartheta\|_2^2&&\text{for}\ |\vartheta|\leq\frac1m\, .\label{e:gradients}
+\end{align}
+By~\eqref{e:three} and since $m^3\leq C(\Kap R)^CT^{\nf18}$, the integral of~\eqref{e:band} over $\nf1m\leq|\vartheta|\leq\nf\pi2$ is at most $C(\Kap R)^CT^{-\nf78}$.
+
+\smallskip
+\emph{Step 2.} We bound the frequencies between $\nf AT$ and $\nf1m$, or all $|\vartheta|\geq\nf AT$ in continuous time. If $|z|\leq8^{-\nf32}$, then we apply~\eqref{e:tiles} on~$Q$. Its assumption $|z|\geq L^{-\nf32}$ holds since $|z|\geq|\vartheta|\geq\nf1T$. Let $r\leq|z|^{-\nf23}\leq(\nf TA)^{\nf23}$ be as in~\eqref{e:tiles}. Since $14\eps=\nf7{32}$, the factors in~\eqref{e:tiles} satisfy
+\begin{equation*}
+\left(\frac Lr\right)^{\frac7{32}}r^{\frac32}\leq CR\,T\,A^{-\frac{41}{48}}\qquad\text{and}\qquad\left(\frac Lr\right)^{\frac7{32}}r^3\leq CR\,T^2A^{-\frac{89}{48}}\, .
+\end{equation*}
+If $|z|>8^{-\nf32}$, then we use part~(iii) of Lemma~\ref{l:mean}. With~\eqref{e:three} and, in discrete time, \eqref{e:gradients}, we find that the integral of $\|W_\vartheta\|_{2,Q}^2$ over these frequencies is at most $C(\Kap R)^CA^{-\nf34}$. This also bounds the contribution of~\eqref{e:band}, because $A\leq T^{\nf14}$.
+
+In discrete time, let $v_j\coloneqq\nf{a_jf_j+a_{j+1}f_{j+1}}2$, whose transform is $\nf{(1+e^{i\vartheta})W_\vartheta}2$. Since $f_j$ vanishes at the vertices $x$ for which $|x-x_0|_1+j$ is odd, $|W_{\vartheta+\pi}|=|W_\vartheta|$, so the bounds above also hold with $\vartheta$ replaced by $\vartheta\pm\pi$. Within distance $\nf AT$ of $\pm\pi$ the factor $1+e^{i\vartheta}$ is at most $\nf{CA}T\leq CA^{-3}$ in absolute value. In continuous time let $v_t\coloneqq a_tf_t$. In both clocks, the transform $V_\vartheta$ of $v$ satisfies
+\begin{equation}\label{e:high}
+\int_{|\vartheta|\geq\nf AT}\|V_\vartheta\|_{2,Q}^2\,d\nu\leq C(\Kap R)^CA^{-\frac34}\, .
+\end{equation}
+
+\smallskip
+\emph{Step 3.} We remove the high frequencies. Since $\chi=1$ on $[\nf1{10},\nf72]$ and $T$ is large, we have for $\nf18\leq s\leq3$ that $u(s,\cdot)=N\sqrt T\,v_{Ts}$ in continuous time and $u(s,\cdot)=N\sqrt T\,v_{\lfloor Ts\rfloor}$ in discrete time. Let
+\begin{equation*}
+g(s)\coloneqq N\sqrt T\int_{|\vartheta|\leq\nf AT}e^{iTs\vartheta}V_\vartheta\,d\nu\, .
+\end{equation*}
+By Plancherel's identity and~\eqref{e:three}, the norm of $\partial_sg$ in $L^2(\R\times\Z^2,ds\times\mu)$ is at most $C\sqrt\Kap A$. In discrete time, replacing $g(s)$ by $g(T^{-1}\lfloor Ts\rfloor)$ changes it by at most $T^{-1}\|\partial_sg\|$. By~\eqref{e:high}, the difference between $u$ and the resulting function has squared norm at most $C(\Kap R)^CA^{-\nf34}$ on~$Q$. The Poincar\'e inequality on the intervals of the partition, applied to~$g$, shows that the left side of~\eqref{e:time-reg} is at most
+\begin{equation*}
+C(\Kap R)^C\left(\eta A+\frac AT+A^{-\frac38}\right)\, .
+\end{equation*}
+For $\eta\leq1$ we take $A=\min(\eta^{-\nf12},T^{\nf14})$ and obtain~\eqref{e:time-reg}, since $\nf3{16}>\nf18$ and $\nf3{32}>\nf1{40}$. For $\eta>1$ the left side of~\eqref{e:time-reg} is at most $C\sqrt\Kap$ by~\eqref{e:time-hyp}.
+\end{proof}

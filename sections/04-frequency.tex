@@ -1,0 +1,113 @@
+\section{The inequality at complex frequencies}\label{s:frequency}
+
+In this section we prove Proposition~\ref{p:frequency}, which asserts that the local inequality of Section~\ref{s:local} holds for the equation $\LL u-zu=g$ with a constant that does not depend on~$z\in\C$. We apply it to Fourier transforms in time of the transition probabilities, where $z$ is the frequency. The constant must not depend on $z$ because we integrate over all frequencies in one environment. Proposition~\ref{p:cover} restates the bound as a norm estimate on a cover of the square.
+
+Throughout this section $\mathcal D$ denotes either $\LL$ or~$\LL^*$, and all functions are complex valued.
+
+\begin{proposition}\label{p:frequency}
+There exist $c>0$ and $C<\infty$ such that, for every power of two $N$ and every square $Q$ of side~$N$, there is a random variable $J_Q\geq1$, which depends only on the signs of the lines that meet~$Q$, with $\E[\exp(cJ_Q^4)]\leq C$ and such that, for every $z\in\C$, every $u\colon Q\to\C$, and $g\coloneqq\mathcal Du-zu$ in~$Q^\circ$, we have
+\begin{equation}\label{e:frequency}
+\osc_2(u,Q)\leq J_Q\left(N^{-\frac14}\|du\|_{2}+N^{\frac12}\|g\|_{2}\right)\, .
+\end{equation}
+\end{proposition}
+
+The term $zu$ is a source in the equation $\mathcal Du=zu+g$, and Proposition~\ref{p:local} bounds its effect only if $|z|N^{\nf32}$ is small. On a square with $|z|N^{\nf32}$ of order one we bound the average of $u$ itself, by testing the equation against a smooth function. The drift term in this test is small because the signs average out on large scales. Larger squares are divided into squares of this size.
+
+Let $\eps=\nf1{64}$ and let $M(Q)\geq1$ be defined by~\eqref{e:MQ} with this~$\eps$. We first prove an estimate for averages of a function against the signs, which we use again in Section~\ref{s:logs}. For a square $Q$ of dyadic side $N$, let $Q^-$ be $Q$ without its last row and its last column. For a power of two $m\leq N$ let $\Pi_mf$ be the function that is equal to the average of $f$ over each of the $m^2$ squares of side $\nf Nm$ that partition~$Q^-$. We write $\avg f$ for the average of $f$ over~$Q^-$, and $b_i(x)$ for the sign of the line through $x$ in direction~$e_i$.
+
+\begin{lemma}\label{l:drift}
+There exists $C<\infty$ such that the following holds. Let $M=M(Q)$, let $X,Y,Z\geq0$, and let $f\colon Q^-\to\C$ satisfy $\avg|f|\leq X$ and
+\begin{equation*}
+\avg|f-\Pi_mf|\leq M\left(m^{-\frac34+\eps}Y+m^{-\frac32+\eps}Z\right)
+\end{equation*}
+for every power of two $m\leq N$. Then, for $i\in\{1,2\}$,
+\begin{equation*}
+\sqrt N\left|\avg b_if\right|\leq CM\left(X+MY+\sqrt{MXZ}\right)\, .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Since $\avg|f-\Pi_mf|\leq2X$ and $\min(\alpha,\beta)\leq\sqrt{\alpha\beta}$ for $\alpha,\beta\geq0$, we have $\avg|f-\Pi_mf|\leq Cm^{-\nf34+\eps}(MY+\sqrt{MXZ})$. By the definition of $M(Q)$, the average of $b_i$ over a square of side $\nf Nm$ is at most $MN^{-\nf12}m^{\nf12+\eps}$ in absolute value. We write
+\begin{equation*}
+\avg b_if=\avg\left(\Pi_1b_i\right)\left(\Pi_1f\right)+\sum_{m=2,4,\ldots,N}\avg\left(\Pi_mb_i\right)\left(\Pi_mf-\Pi_{\nf m2}f\right)\, .
+\end{equation*}
+The first term is at most $MN^{-\nf12}X$ and the term with index $m$ is at most $CMN^{-\nf12}m^{-\nf14+2\eps}(MY+\sqrt{MXZ})$. The sum over $m$ converges.
+\end{proof}
+
+The next lemma contains the estimate at frequencies up to $|z|\approx N^{-\nf32}$ and the estimate for larger frequencies that results from it. We use the second one again in Section~\ref{s:time}.
+
+\begin{lemma}\label{l:mean}
+There exists $C<\infty$ such that the following statements hold for every square $Q$ of dyadic side $N\geq8$, every $z\in\C$, every $u\colon Q\to\C$, and $g\coloneqq\mathcal Du-zu$ in~$Q^\circ$, where $M=M(Q)$.
+\begin{enumerate}[label=(\roman*)]
+\item If $|z|N^{\nf32}\leq1$, then
+\begin{equation}\label{e:mean}
+\osc_2(u,Q)+|z|N^{\frac32}\cdot N^{-1}\|u\|_{2}\leq CM^7\left(N^{-\frac14}\|du\|_{2}+N^{\frac12}\|g\|_{2}\right)\, .
+\end{equation}
+\item If $N^{-\nf32}\leq|z|\leq8^{-\nf32}$ and $r$ is the largest power of two with $r\leq|z|^{-\nf23}$, then
+\begin{equation}\label{e:tiles}
+\|u\|_{2}^2\leq CM^{14}\left(\frac Nr\right)^{14\eps}\left(r^{\frac32}\|du\|_{2}^2+r^3\|g\|_{2}^2\right)\, .
+\end{equation}
+\item If $|z|\geq8^{-\nf32}$, then $\|u\|_{2}\leq C\left(\|du\|_{2}+\|g\|_{2}\right)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We write
+\begin{equation*}
+\kappa\coloneqq|z|N^{\frac32}\, ,\qquad U\coloneqq N^{-1}\|u\|_{2}\, ,\qquad S\coloneqq\osc_2(u,Q)\, ,\qquad W\coloneqq N^{-\frac14}\|du\|_{2}+N^{\frac12}\|g\|_{2}\, .
+\end{equation*}
+
+\emph{Step 1.} We show that, for every power of two $m\leq N$,
+\begin{align}
+N^{-1}\|u-\Pi_mu\|_{2}&\leq CM\left(m^{-\frac34+\eps}W+\kappa m^{-\frac32+\eps}U\right)\, ,\label{e:projection}\\
+S&\leq CM\left(m^{\frac14+\eps}W+\kappa m^{-\frac12+\eps}U\right)\, .\label{e:glue}
+\end{align}
+We apply Proposition~\ref{p:local} to the real and imaginary parts of $u$ on the closed squares of side $r=\nf Nm$, with $d_1=du$ and $d_2=0$ and with the source $zu+g$, whose $\ell^1$ norm is at most $r$ times its $\ell^2$ norm. The constants are at most $m^\eps M$. Summing the squares over these squares gives~\eqref{e:projection}. The same bound holds for the squares of side $2r$ in~\eqref{e:array}, and~\eqref{e:array} and the Cauchy--Schwarz inequality give~\eqref{e:glue}, with the loss of a factor~$m$.
+
+\smallskip
+\emph{Step 2.} Suppose that $\kappa\leq1$. We bound $\kappa U$ by testing the equation. Let $\phi\colon\R^2\to[0,1]$ be a fixed smooth function that is one on $[\nf14,\nf34]^2$ and zero outside $(\nf18,\nf78)^2$, and test $\mathcal Du=zu+g$ against $\phi(\cdot/N)$, where the corner of $Q$ is the origin. We divide by~$\sqrt N$. The term $z\bar u$ contributes at least $c\kappa|\bar u|$ in absolute value. By the Cauchy--Schwarz inequality, the terms with $z(u-\bar u)$ and $g$ are at most $CS$ and~$CW$. The symmetric part of $\mathcal D$ contributes at most $CW$ after a summation by parts. The antisymmetric part annihilates constants on the interior and contributes
+\begin{equation*}
+\sum_{i=1}^2N^{-\frac32}\left|\sum_{x\in Q^-}b_i(x)f_i(x)\right|\, ,\qquad f_i(x)\coloneqq(u(x)-\bar u)\frac N2\left(\phi\left(\frac{x+e_i}N\right)-\phi\left(\frac{x-e_i}N\right)\right)\, .
+\end{equation*}
+The second factor in $f_i$ is bounded with Lipschitz constant~$\nf CN$. By~\eqref{e:projection}, the function $f_i$ satisfies the assumptions of Lemma~\ref{l:drift} with $(X,Y,Z)=(CS,C(S+W),C\kappa U)$. Since $U\leq|\bar u|+S$, we obtain
+\begin{equation*}
+\kappa U\leq CM^2(S+W)+CM^{\frac32}\sqrt{S\kappa U}\, ,\qquad\text{hence}\qquad\kappa U\leq CM^3(S+W)\, .
+\end{equation*}
+
+\smallskip
+\emph{Step 3.} We prove~(i). Insert the last bound into~\eqref{e:glue} and let $m$ be the least power of two with $m\geq(C_0M)^{10}$. The coefficient of $S$ on the right is at most $CM^4m^{-\nf12+\eps}\leq\nf12$ if $C_0$ is large, and the coefficient of $W$ is at most $CMm^{\nf14+\eps}+\nf12\leq CM^4$. If $m\leq N$, then this gives $S\leq CM^4W$. If $m>N$, then the Poincar\'e inequality gives $S\leq C\|du\|_{2}\leq CN^{\nf14}W\leq CM^4W$. By Step~2 we get $\kappa U\leq CM^7W$.
+
+\smallskip
+\emph{Step 4.} We prove~(ii) and~(iii). In~(ii) we have $8\leq r\leq N$ and $2^{-\nf32}\leq|z|r^{\nf32}\leq1$. We apply~\eqref{e:mean} to the squares $B$ of side~$r$ that cover~$Q$, use $M(B)\leq(\nf Nr)^\eps M$, and sum the squares of the norms. For~(iii), the equation gives $|z||u|\leq|\mathcal Du|+|g|$ in $Q^\circ$, and $|\mathcal Du|$ is at most the sum of two increments. Every vertex of $Q$ is within two steps of~$Q^\circ$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:frequency}]
+Let $J_Q$ be the least number greater than or equal to one for which~\eqref{e:frequency} holds for all $z$ and $u$ and both choices of~$\mathcal D$.
+
+\emph{Step 1.} We show that $J_Q\leq CM(Q)^7$. For $N<8$ this follows from the Poincar\'e inequality. For $N\geq8$ and $|z|N^{\nf32}\leq1$ it is~\eqref{e:mean}. For larger $|z|$ we bound $\osc_2(u,Q)$ by~$N^{-1}\|u\|_2$. In case~(ii) of Lemma~\ref{l:mean} the coefficients satisfy $(\nf Nr)^{7\eps}r^{\nf34}\leq N^{\nf34}$ and $(\nf Nr)^{7\eps}r^{\nf32}\leq N^{\nf32}$ since $7\eps<\nf34$, and in case~(iii) we use $N\geq1$. By~\eqref{e:MQ-moments}, all moments of $J_Q$ are bounded uniformly in~$Q$.
+
+\smallskip
+\emph{Step 2.} We improve the moments. The proof of~\eqref{e:recursion} applies to~$J_Q$, because the restriction of $u$ to a smaller square satisfies the equation with the same $z$ and the restriction of~$g$. The cost on the right of~\eqref{e:frequency} is the sum of two $\ell^2$ norms, so there is no term with a maximum, and we have $J_Q^2\leq Cm^{-\nf32}\sum_{i,j}J_{D_{ij}}^2$. In particular~\eqref{e:groups} holds for~$J_Q$, and $J_Q\leq CN^{\nf14}$ holds by the Poincar\'e inequality. The proof of Lemma~\ref{l:records} uses only these two facts. If $\E[\exp(cJ_Q^4)]$ were unbounded for every $c>0$, then it would give squares and numbers $M\to\infty$ with $\P[J_Q\geq c_0M]\geq c_0$. This is impossible because the second moment of $J_Q$ is bounded.
+\end{proof}
+
+We now restate Proposition~\ref{p:frequency} as a bound on the norm of~$u$. The parameter $q$ is the order of the moment that we estimate in Section~\ref{s:collisions}.
+
+\begin{proposition}\label{p:cover}
+There exist $C<\infty$ and $c>0$ such that, for every power of two $L$, every square $Q$ of side~$L$, and every $q\geq1$, there exist a random variable $Z_Q\geq1$ with $\E[Z_Q^{4q}]\leq C^q$ and a random cover $\mathcal B$ of $Q$ by at most $CZ_Q^4$ squares and single vertices with overlap at most four such that $|B|\geq cL^2Z_Q^{-4}$ for every $B\in\mathcal B$ and such that, for every $z\in\C$, every $u\colon Q\to\C$, and $g\coloneqq\mathcal Du-zu$ in~$Q^\circ$,
+\begin{equation}\label{e:cover}
+\|u\|_{2}^2\leq C\sum_{B\in\mathcal B}\frac1{|B|}\left|\sum_{x\in B}u(x)\right|^2+C\sqrt q\left(L^{\frac32}\|du\|_{2}^2+L^3\|g\|_{2}^2\right)\, .
+\end{equation}
+Both $Z_Q$ and $\mathcal B$ depend only on the signs of the lines that meet~$Q$.
+\end{proposition}
+
+\begin{proof}
+For a power of two $s\leq L$ let $\mathcal B_s$ be the set of the $(\nf Ls)^2$ closed squares of side $s$ that cover~$Q$. Let
+\begin{equation*}
+Z_Q\coloneqq\max\left(1,\max_{s\leq L}\left(\frac sL\right)^{\frac18}\max_{B\in\mathcal B_s}q^{-\frac14}J_B\right)\, .
+\end{equation*}
+By Proposition~\ref{p:frequency} and a union bound for the moment of order $32q$, we have $\E[Z_Q^{4q}]\leq C^q$. Let $m$ be the least power of two with $m\geq Z_Q^2$. If $m\leq L$, then we let $\mathcal B\coloneqq\mathcal B_{\nf Lm}$. For $B\in\mathcal B$ and $s=\nf Lm$ we have $J_B^2\leq q^{\nf12}Z_Q^2m^{\nf14}$, so that
+\begin{equation*}
+J_B^2s^{\frac32}\leq q^{\frac12}Z_Q^2m^{-\frac54}L^{\frac32}\leq q^{\frac12}L^{\frac32}\, ,
+\end{equation*}
+and similarly $J_B^2s^3\leq q^{\nf12}L^3$. Multiplying the square of~\eqref{e:frequency} by $|B|$ and summing over $B$ gives~\eqref{e:cover}. If $m>L$, then we let $\mathcal B$ be the set of all vertices, and the first sum in~\eqref{e:cover} is~$\|u\|_2^2$. Since $m\leq2Z_Q^2$, the bounds on the sizes and on the number of the sets in $\mathcal B$ hold in both cases.
+\end{proof}

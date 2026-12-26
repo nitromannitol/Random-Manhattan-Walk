@@ -1,0 +1,173 @@
+\section{Two limits with the same Brownian motions}\label{s:products}
+
+In this section we prove Proposition~\ref{p:mixed}, which compares two limits of the transition densities that are defined with the same pair of Brownian motions. The difference between them is expressed by a signed measure, and this measure is bounded by the energies of a solution for the walk and a solution for the reversed walk. In Section~\ref{s:singular} we show that these two energies are carried by disjoint sets, and in Section~\ref{s:limit} we conclude that the two limits are equal.
+
+\subsection{The setting}
+
+Let $A$ and $B$ be independent two-sided Brownian motions with $A(0)=B(0)=0$, and let $A_R$ and $B_R$ be the rescaled sums in~\eqref{e:sums}. In this section and the next one we fix the following objects on one probability space. Let $R_n\to\infty$ and $\hat R_n\to\infty$, and let $\omega_n$ and $\hat\omega_n$ be environments, each with the law~$\P$, such that almost surely, as $n\to\infty$,
+\begin{equation}\label{e:coupling}
+(A_{R_n},B_{R_n},\sfp_{R_n})\to(A,B,\sfp)\ \text{for}\ \omega_n\qquad\text{and}\qquad(A_{\hat R_n},B_{\hat R_n},\sfp_{\hat R_n})\to(A,B,\hat\sfp)\ \text{for}\ \hat\omega_n
+\end{equation}
+locally uniformly, where the functions $A$ and $B$ are the same in both limits. By Proposition~\ref{p:good}, the variables
+\begin{equation*}
+G(R_ny,2^{-j}R_n)\ \text{for}\ j\geq0\ \text{and}\ y\in2^{-j}\Z^2\, ,\qquad\max_{1\leq N\leq1+\log_2R_n}\ \sup_{|z|_\infty\leq mR_n}\frac1N\sum_{j=0}^{N-1}G(z,2^{-j}R_n)\ \text{for}\ m\geq1
+\end{equation*}
+in the environments $\omega_n$ are tight, and the same holds for~$\hat\omega_n$. We assume that they converge almost surely to finite limits. For $y\in\R^2$ let $\lfloor y\rfloor_j$ be the lower left corner of the dyadic square of side $2^{-j}$ that contains~$y$, and let $G_j(y)$ be the sum of the limits of $G(R_n\lfloor y\rfloor_j,2^{-j}R_n)$ and $G(\hat R_n\lfloor y\rfloor_j,2^{-j}\hat R_n)$. Then there exist finite random variables $X(m)$ such that
+\begin{align}
+\sum_{j=0}^{N-1}G_j(y)&\leq X(m)N&&\text{for}\ N\geq1\ \text{and}\ y\in[-m,m]^2\, ,\label{e:cost-sum}\\
+G_j(x)&\leq CG_j(y)&&\text{for}\ |x-y|_\infty\leq64\cdot2^{-j}\, .\label{e:cost-compare}
+\end{align}
+By~\eqref{e:weight} we also have $G_0(y)\leq C(1+\log(1+|y|))^8G_0(0)$.
+
+Let $\kappa>0$ and let $f,g\colon\R^2\to\R$ be continuous with compact support. Let
+\begin{equation}\label{e:UV}
+\begin{split}
+U(x)&\coloneqq\int_0^\infty e^{-\kappa s}\int\sfp(s,x,y)f(y)\,dy\,ds\qquad\text{and}\\
+V(y)&\coloneqq\int_0^\infty e^{-\kappa s}\int\hat\sfp(s,x,y)g(x)\,dx\,ds\, .
+\end{split}
+\end{equation}
+These functions are bounded and integrable by~\eqref{e:semigroup}. They are the limits of the corresponding functions $U_n$ on $R_n^{-1}\Z^2$ and $V_n$ on $\hat R_n^{-1}\Z^2$, defined with $\sfp_{R_n}$ and $\sfp_{\hat R_n}$ and with sums in place of the integrals, and the convergence is locally uniform, since times $s\leq\delta$ contribute at most $C\delta$ to these functions, large times are bounded by the factor $e^{-\kappa s}$, and the other times are covered by~\eqref{e:coupling}. In particular, $U$ and $V$ are continuous. Regarding $U_n$ and $V_n$ as functions on $\Z^2$, we have
+\begin{equation}\label{e:resolvent}
+R_n^{\frac32}\LL U_n=\kappa U_n-f\qquad\text{and}\qquad\hat R_n^{\frac32}\LL^*V_n=\kappa V_n-g\, ,
+\end{equation}
+where $\LL$ is the generator for $\omega_n$ and $\LL^*$ is the transpose of the generator for~$\hat\omega_n$. Let
+\begin{equation*}
+F\coloneqq\kappa U-f\qquad\text{and}\qquad\hat F\coloneqq g-\kappa V\, .
+\end{equation*}
+
+Let $\mu_n$ be the measure on $\R^2$ with mass $\frac12R_n^{-\nf12}|dU_n(e)|^2$ at the midpoint of each edge $e$ of~$R_n^{-1}\Z^2$, and let $\nu_n$ be defined in the same way with $V_n$ and~$\hat R_n$. By~\eqref{e:resolvent} and the identity $\LL(U_n^2)(x)=2U_n(x)\LL U_n(x)+\sum_{x\to y}(U_n(y)-U_n(x))^2$, their total masses are bounded. After passing to a subsequence, which may depend on the realization, they converge vaguely to finite measures $\mu$ and~$\nu$. We call $\mu$ and $\nu$ the \defn{energy measures} of $U$ and~$V$.
+
+\subsection{Local estimates}
+
+The drift in the limit is the distribution $\fb=(A'(y),B'(x))$. For $s=2^{-i}$ let $\fb_s$ be the vector field that is constant on dyadic squares of side~$s$ and whose components on the square with lower left corner $(x_0,y_0)$ are $s^{-1}(A(y_0+s)-A(y_0))$ and $s^{-1}(B(x_0+s)-B(x_0))$. For a function $H$ and a smooth vector field $\Phi$ with compact support let
+\begin{equation}\label{e:pairing}
+\langle\fb H,\Phi\rangle\coloneqq\lim_{s\to0}\int H(x)\,\fb_s(x)\cdot\Phi(x)\,dx\, ,
+\end{equation}
+if the limit exists. The first component of $\fb_s$ does not depend on the first coordinate, and the second does not depend on the second coordinate. Hence, for $\zeta\in C_c^\infty(\R^2)$ and every~$s$,
+\begin{equation}\label{e:div-free}
+\int\fb_s\cdot\nabla\zeta\,dx=0\qquad\text{and}\qquad\langle\fb,\nabla\zeta\rangle=0\, .
+\end{equation}
+
+For $y\in\R^2$ and $t>0$ let $D_t(y)\coloneqq y+(-t,t)^2$. For $t=2^{-j}$ let
+\begin{equation}\label{e:local-mass}
+\begin{split}
+m_j(y)&\coloneqq\mu\left(\overline{D_{32t}(y)}\right)+t^{\frac32}\int_{D_{32t}(y)}F^2\,dx\qquad\text{and}\\
+\hat m_j(y)&\coloneqq\nu\left(\overline{D_{32t}(y)}\right)+t^{\frac32}\int_{D_{32t}(y)}\hat F^2\,dx\, .
+\end{split}
+\end{equation}
+We write $U_{D}$ for the average of $U$ over a set~$D$, and $L(h)\coloneqq(1+\log_2(\nf1h))^4$ for $0<h\leq1$.
+
+\begin{lemma}\label{l:local-limit}
+There exists $C<\infty$ such that, almost surely, the following bounds hold for every $y\in\R^2$, every $j\geq0$ with $t=2^{-j}$, and every $0<s\leq t$. If $a$ and $a_1$ are at distance at most $8t$ from $y_2$ and $|a-a_1|\leq s$, then
+\begin{equation}\label{e:loc-stream}
+|A(a)-A(a_1)|\leq CG_j(y)^{\frac12}\sqrt s\,L(\nf st)\, ,
+\end{equation}
+and the same holds for $B$ with $y_1$ in place of~$y_2$. For every $q\in\R^2$ with $|q|_\infty\leq s$,
+\begin{align}
+\int_{D_{4t}(y)}\left|U-U_{D_{4t}(y)}\right|^2dx&\leq CG_j(y)^{\frac12}t^{\frac32}m_j(y)\, ,\label{e:loc-mean}\\
+\int_{D_{4t}(y)}|U(x+q)-U(x)|^2\,dx&\leq CG_j(y)^{\frac12}L(\nf st)\,s^{\frac32}m_j(y)\, ,\label{e:loc-shift}
+\end{align}
+and the same holds for $V$ with $\hat m_j$ in place of~$m_j$.
+\end{lemma}
+
+\begin{proof}
+An interval of length $s$ is a union of dyadic intervals, at most two of each length. By~\eqref{e:G} the sum of the signs over each of them is bounded in terms of $G(R_n\lfloor y\rfloor_j,2^{-j}R_n)$, and summing over the lengths and letting $n\to\infty$ gives~\eqref{e:loc-stream}. For~\eqref{e:loc-shift} we cover $D_{4t}(y)$ by at most $C(\nf ts)^2$ squares with bounded overlap such that $x$ and $x+q$ belong to a common square for every $x\in D_{4t}(y)$. For large $n$, we can take squares $B$ whose side on $\Z^2$ is a power of two comparable to $R_ns$, with corners that are multiples of an eighth of the side, and which are contained in~$D_{16t}(y)$. By~\eqref{e:G} we have $K_B\leq CG_j(y)^{\nf14}L(\nf st)^{\nf12}$. Proposition~\ref{p:local} with $d_1=dU_n$ and $d_2=0$, \eqref{e:resolvent}, and the Cauchy--Schwarz inequality for the source give
+\begin{equation*}
+\osc_2(U_n,B)\leq CK_B\left(s^{-\frac14}\mu_n(B)^{\frac12}+s^{\frac12}\left(R_n^{-2}\sum_{x\in B}|\kappa U_n(x)-f(x)|^2\right)^{\frac12}\right)\, .
+\end{equation*}
+We multiply the square of this bound by $s^2$, sum over the squares~$B$, and let $n\to\infty$. Since $s\leq t$, this gives~\eqref{e:loc-shift}. The proof of~\eqref{e:loc-mean} is the same with one square.
+\end{proof}
+
+\begin{lemma}\label{l:pairing}
+There exists $C<\infty$ such that the following holds. Let $y\in\R^2$ and $t=2^{-j}$, and let $u$ and $v$ be bounded functions such that, for some $a_1\geq0$,
+\begin{equation}\label{e:pair-hyp}
+\int_{D_{4t}(y)}u^2\,dx\leq a_1^2t^{\frac32}\qquad\text{and}\qquad\int_{D_{4t}(y)}|u(x+q)-u(x)|^2\,dx\leq a_1^2L(\nf st)s^{\frac32}
+\end{equation}
+for all $0<s\leq t$ and $|q|_\infty\leq s$, and such that $v$ satisfies the same bounds with a number $a_2\geq0$. Let $\Phi$ be a smooth vector field with support in $D_t(y)$, with $|\Phi|\leq t^{-1}$ and $|\nabla\Phi|\leq t^{-2}$. Then $\langle\fb uv,\Phi\rangle$ exists, and for every dyadic $s\leq t$
+\begin{equation}\label{e:pair-bound}
+\left|\langle\fb uv,\Phi\rangle\right|\leq CG_j(y)^{\frac12}a_1a_2\qquad\text{and}\qquad\left|\langle\fb uv,\Phi\rangle-\int uv\,\fb_s\cdot\Phi\,dx\right|\leq C\left(\frac st\right)^{\frac18}G_j(y)^{\frac12}a_1a_2\, .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e:loc-stream}, $|\fb_s|\leq CG_j(y)^{\nf12}s^{-\nf12}L(\nf st)$ on $D_{2t}(y)$. For $s=t$, the integral of $uv\,\fb_t\cdot\Phi$ is at most $CG_j(y)^{\nf12}t^{-\nf12}t^{-1}\cdot a_1a_2t^{\nf32}$. For $s\leq t$ the field $\fb_{\nf s2}-\fb_s$ has mean zero on every dyadic square $E$ of side~$s$, so we may subtract a constant from $uv\Phi$ on~$E$. Since $uv-u_Ev_E=u(v-v_E)+v_E(u-u_E)$, the Cauchy--Schwarz inequality and~\eqref{e:pair-hyp} give
+\begin{align*}
+\left|\int uv(\fb_{\nf s2}-\fb_s)\cdot\Phi\,dx\right|&\leq CG_j(y)^{\frac12}s^{-\frac12}L(\nf st)\left(t^{-1}t^{\frac34}s^{\frac34}L(\nf st)^{\frac12}+st^{-2}t^{\frac32}\right)a_1a_2\\
+&\leq C\left(\frac st\right)^{\frac18}G_j(y)^{\frac12}a_1a_2\, .
+\end{align*}
+Summing over the dyadic $s$ proves the lemma.
+\end{proof}
+
+By Lemma~\ref{l:local-limit}, the assumption~\eqref{e:pair-hyp} holds for $u=U-U_{D_{4t}(y)}$ with $a_1=CG_j(y)^{\nf14}m_j(y)^{\nf12}$, and for $V$ with~$\hat m_j(y)$. It holds for $u=1$ with $a_1=8t^{\nf14}$. If $u$ is bounded and satisfies~\eqref{e:pair-hyp}, then a Lipschitz function of $u$ satisfies it with a larger constant. With a partition of unity, the pairing~\eqref{e:pairing} is therefore defined for the products of Lipschitz functions of $U$ and~$V$ and for all smooth vector fields~$\Phi$ with compact support.
+
+\begin{lemma}
+Almost surely, for every $\zeta\in C_c^\infty(\R^2)$,
+\begin{align}
+-\langle\fb U,\nabla\zeta\rangle&=\int\zeta F\,dx\, ,&-\frac12\langle\fb U^2,\nabla\zeta\rangle&=\int\zeta UF\,dx+\int\zeta\,d\mu\, ,\label{e:U-eq}\\
+-\langle\fb V,\nabla\zeta\rangle&=\int\zeta\hat F\,dx\, ,&-\frac12\langle\fb V^2,\nabla\zeta\rangle&=\int\zeta V\hat F\,dx-\int\zeta\,d\nu\, .\label{e:V-eq}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We multiply~\eqref{e:resolvent} and the identity for $\LL(U_n^2)$ by $R_n^{-2}\zeta$ and sum by parts. The symmetric part of $\LL$ contributes at most $CR_n^{-\nf12}$, because $U_n$ and the second derivatives of $\zeta$ are bounded. The antisymmetric part is the sum over $x\in R_n^{-1}\Z^2$ of $-R_n^{-2}U_n(x)\sqrt{R_n}\,b(x)\cdot\nabla\zeta(x)$, up to an error of the same order. Let $b_s$ be the average of $\sqrt{R_n}\,b$ over the points of $R_n^{-1}\Z^2$ in each dyadic square of side~$s$. The proofs of Lemmas~\ref{l:local-limit} and~\ref{l:pairing} apply to $U_n$ for $s\geq CR_n^{-1}$, and they bound the error from replacing $\sqrt{R_n}\,b$ by $b_s$ by $C(\omega)s^{\nf18}$, uniformly in~$n$. For fixed $s$ the sum with $b_s$ converges to the integral with~$\fb_s$ as $n\to\infty$. Letting $n\to\infty$ and then $s\to0$ proves~\eqref{e:U-eq}. The signs in~\eqref{e:V-eq} are different because the antisymmetric part of $\LL^*$ has the opposite sign.
+\end{proof}
+
+\subsection{The measure of the difference}
+
+For $\zeta\in C_c^\infty(\R^2)$ let
+\begin{equation}\label{e:sigma}
+\sigma(\zeta)\coloneqq-\langle\fb UV,\nabla\zeta\rangle-\int\zeta\left(U\hat F+VF\right)dx\, .
+\end{equation}
+
+\begin{proposition}\label{p:mixed}
+Almost surely, the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+\item \underline{\emph{Total variation}}: the functional $\sigma$ is a signed measure, and for every $m\geq1$ and every Borel set $E\subset(-m,m)^2$ its total variation satisfies
+\begin{equation}\label{e:mixed}
+|\sigma|(E)\leq CX(m)\left(\mu(E)\,\nu(E)\right)^{\frac12}\, .
+\end{equation}
+\item \underline{\emph{Chain rule}}: for every $z\in\R$, every $\psi\in C^\infty(\R)$, and every $\zeta\in C_c^\infty(\R^2)$, the function $W=U+zV$ satisfies
+\begin{equation}\label{e:chain}
+-\langle\fb\psi(W),\nabla\zeta\rangle=\int\zeta\psi'(W)(F+z\hat F)\,dx+\int\zeta\psi''(W)\,d\left(\mu+z\sigma-z^2\nu\right)\, .
+\end{equation}
+\item \underline{\emph{Total mass}}: if $\zeta\in C_c^\infty(\R^2)$ is equal to one near the origin, then $\sigma(\zeta(\cdot/\rho))\to\int(fV-gU)\,dx$ as $\rho\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+Part~(i) is the reason for the fourth power of $K_D$ in Section~\ref{s:good}. The local estimates bound $\sigma$ on a square of side $2^{-j}$ around $y$ by exactly the first power of~$G_j(y)$, and only the first power is bounded on average over~$j$.
+
+\begin{proof}
+\emph{Step 1.} We bound $\sigma(\phi)$ for $\phi$ supported in a small square. Let $t=2^{-j}$, and let $\phi$ have support in $D_t(y)$ such that $|\nabla^k\phi|\leq t^{-k}$ for $k\in\{0,1,2\}$. Let $u$ and $v$ be $U$ and $V$ minus their averages over~$D_{4t}(y)$. By~\eqref{e:div-free}, \eqref{e:U-eq}, and~\eqref{e:V-eq}, the averages cancel in~\eqref{e:sigma}, and we have
+\begin{equation*}
+\sigma(\phi)=-\langle\fb uv,\nabla\phi\rangle-\int\phi(u\hat F+vF)\,dx\, .
+\end{equation*}
+By Lemma~\ref{l:pairing}, the first term is at most $CG_j(y)(m_j(y)\hat m_j(y))^{\nf12}$. By~\eqref{e:loc-mean}, \eqref{e:local-mass}, and the Cauchy--Schwarz inequality, the second term satisfies the same bound. Hence
+\begin{equation}\label{e:sigma-local}
+|\sigma(\phi)|\leq CG_j(y)\left(m_j(y)\,\hat m_j(y)\right)^{\frac12}\, .
+\end{equation}
+
+\smallskip
+\emph{Step 2.} We prove~(i). Let $\zeta\in C_c^\infty((-m,m)^2)$, and let $\phi_y$ for $y\in t\Z^2$ be a smooth partition of unity such that $\phi_y$ has support in $D_t(y)$. By~\eqref{e:sigma-local}, $|\sigma(\zeta\phi_y)|$ is at most $CG_j(y)(m_j(y)\hat m_j(y))^{\nf12}$ times $\sup_{D_t(y)}|\zeta|+C(\zeta)t$. We sum over~$y$, and use the Cauchy--Schwarz inequality, the bound~\eqref{e:cost-compare}, and the bounded overlap of the squares~$D_{32t}(y)$. This gives $|\sigma(\zeta)|\leq C(I_j\hat I_j)^{\nf12}$ with
+\begin{equation*}
+I_j\coloneqq\int G_j(x)\left(|\zeta(x)|+C(\zeta)2^{-j}\1_{(-m,m)^2}(x)\right)d\mu(x)+C(\zeta,\omega)\,2^{-j}\sup_{(-m,m)^2}G_j\, ,
+\end{equation*}
+and with $\hat I_j$ defined in the same way for~$\nu$, for all $j$ such that $2^{-j}$ is small compared with the distance from the support of $\zeta$ to the boundary of $(-m,m)^2$. By~\eqref{e:cost-sum}, $G_j\leq X(m)(j+1)$. The left side does not depend on~$j$. Averaging over $j<N$, using the Cauchy--Schwarz inequality and~\eqref{e:cost-sum}, and letting $N\to\infty$, we obtain
+\begin{equation*}
+|\sigma(\zeta)|\leq CX(m)\left(\int|\zeta|\,d\mu\int|\zeta|\,d\nu\right)^{\frac12}\, .
+\end{equation*}
+Therefore $\sigma$ is a signed measure that is absolutely continuous with respect to $\mu+\nu$, and~\eqref{e:mixed} follows by approximation.
+
+\smallskip
+\emph{Step 3.} We prove~(ii). By~\eqref{e:U-eq}, \eqref{e:V-eq}, and~\eqref{e:sigma}, the identity holds for $\psi(w)=w$ and for $\psi(w)=\nf{w^2}2$. Let $\phi_y$ be as in Step~2, let $W_y$ be the average of $W$ over~$D_{4t}(y)$, and let $w=W-W_y$. On $D_{4t}(y)$,
+\begin{equation*}
+\psi(W)=\psi(W_y)+\psi'(W_y)w+\frac12\psi''(W_y)w^2+\psi_3(w)\, ,\qquad|\psi_3(w)|\leq C|w|^3\, ,\qquad|\psi_3'(w)|\leq Cw^2\, .
+\end{equation*}
+We pair each term with $-\fb\cdot\nabla(\zeta\phi_y)$ and sum over~$y$. By the two special cases, the first three terms give the right side of~\eqref{e:chain} in the limit $j\to\infty$, since $W$ is continuous. Let $\rho_j$ be the supremum of $|w|$ over $D_{8t}(y)$ and over all $y$ near the support of~$\zeta$. The proof of Lemma~\ref{l:pairing} applies to $\psi_3(w)$ in place of $uv$, with an additional factor~$C\rho_j$. The remainders therefore contribute at most $C(\zeta)\rho_jI_j$, where now $I_j$ is defined with $\mu+\nu$ in place of~$\mu$ and with $\1_{(-m,m)^2}$ in place of~$|\zeta|$. The average of this bound over $j<N$ tends to zero as $N\to\infty$, by~\eqref{e:cost-sum} and since $\rho_j\to0$. This proves~\eqref{e:chain}, since the two sides do not depend on~$j$.
+
+\smallskip
+\emph{Step 4.} We prove~(iii). Since $U\hat F+VF=gU-fV$, it suffices to show that $\langle\fb UV,\nabla\zeta(\cdot/\rho)\rangle\to0$. We use a partition of unity on squares of side comparable to one, which corresponds to $j=0$. The function $U$ satisfies~\eqref{e:pair-hyp} on $D_4(y)$ with $a_1^2=CG_0(y)^{\nf12}(m_0(y)+\int_{D_4(y)}U^2)$, and similarly for~$V$. Since $|\nabla\zeta(\cdot/\rho)|\leq C\rho^{-1}$, Lemma~\ref{l:pairing} and the Cauchy--Schwarz inequality show that the pairing is at most
+\begin{equation*}
+\frac C\rho\sup_{|y|\leq C\rho}G_0(y)\left(\mu(\R^2)+\int(F^2+U^2)\,dx\right)^{\frac12}\left(\nu(\R^2)+\int(\hat F^2+V^2)\,dx\right)^{\frac12}\, .
+\end{equation*}
+The supremum grows at most like a power of $\log\rho$, so the pairing tends to zero.
+\end{proof}

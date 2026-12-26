@@ -1,0 +1,214 @@
+\begin{abstract}
+Orient every row and every column of the square lattice by an independent fair coin. A walker chooses the row or the column through its position with equal probability and takes one step in the direction of that line. Redner (1989) predicted that the walker moves a distance of order $t^{\nf23}$ in time~$t$. We show that this holds for a typical orientation, that the walker returns to its starting point at time $t$ with probability $t^{-\nf43}$ up to random constants, and that the rescaled walk converges to a continuous Markov process. Two independent Brownian motions determine the random transition density of the limit. The proof rests on a lower bound for the dimension of the connected sets on which the difference of these Brownian motions is constant.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\fcolorbox{red!55!black}{red!3}{\parbox{0.95\textwidth}{\footnotesize\textbf{AI-generated draft.} AI models wrote the statements, the proofs, and the text of this paper, and only AI models have checked them. No person has verified the proofs, so the results below should be read as claims. The subsection on the use of artificial intelligence at the end of the introduction says how the text was produced. Draft of 22 December 2026.}}
+\end{center}
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\textwidth]{figures/density.png}
+\caption{The transition probability of the walk after $3000$ steps for one orientation of the lines, on a logarithmic scale. Darker sites are more likely.}
+\end{figure}
+
+\section{Introduction}
+
+The \defn{randomly oriented Manhattan lattice} is the square lattice $\Z^2$ in which every row and every column has a direction, chosen by independent fair coins. We study the random walk that chooses at each step the row or the column through its position with equal probability and moves by one unit in the direction of this line. \citet{Red89} introduced the walk as a model of transport in a random velocity field and predicted that its displacement after $t$ steps is of order~$t^{\nf23}$. The walk is faster than simple random walk because it follows a line in the same direction at every visit.
+
+If the walk is spread over a ball of radius $t^{\nf23}$, then one expects it to return to the origin at time $t$ with probability of order~$t^{-\nf43}$. A bound on the displacement does not imply this, because the transition probability could be much smaller near the origin. We show that both statements hold for a typical orientation and that the rescaled walk converges. Informally,
+\begin{equation*}
+|X_t|\approx t^{\frac23}\qquad\text{and}\qquad p_t(0,0)\approx t^{-\frac43}\, .
+\end{equation*}
+
+\subsection{Main results}
+
+Let $\xi=(\xi_j)_{j\in\Z}$ and $\eta=(\eta_i)_{i\in\Z}$ be independent random variables that take the values $\pm1$ with probability~$\nf12$. The sign $\xi_j$ is the direction of the row $\Z\times\{j\}$ and the sign $\eta_i$ is the direction of the column $\{i\}\times\Z$. We call $\omega=(\xi,\eta)$ the \defn{environment} and write $\P$ and $\E$ for its law and expectation. For $x=(x_1,x_2)\in\Z^2$ let
+\begin{equation*}
+b_1(x)\coloneqq\xi_{x_2}\qquad\text{and}\qquad b_2(x)\coloneqq\eta_{x_1}\, .
+\end{equation*}
+The walk steps from $x$ to $x+b_1(x)e_1$ or to $x+b_2(x)e_2$ with probability $\nf12$ each. Let $P$ be its transition matrix. We consider the walk in \defn{discrete time}, with transition probabilities $p_t(x,y)=P^t(x,y)$ for integers $t\geq0$, and in \defn{continuous time}, with two steps per unit of time on average and transition probabilities $p_t=e^{t\LL}$ for real $t\geq0$, where $\LL\coloneqq2(P-I)$. We write $X_t$ for the walk in either clock and $P_0^\omega$ and $E_0^\omega$ for its law and expectation when it starts at the origin. In discrete time the walk can return to the origin only after an even number of steps. A time $t>0$ is \defn{admissible} if the clock is continuous or if $t$ is an even integer.
+
+\begin{theorem}\label{t:returns}
+There exist $\beta<\infty$ and $C<\infty$ and, for every $q\geq1$, there exists $C(q)<\infty$ such that the following holds in both clocks. For every power of two $\Kap\geq4$ and every integer $T\geq C\Kap^\beta$, with probability at least $1-C(q)\Kap^{-q}$ we have
+\begin{equation}\label{e:t-returns}
+e^{-C\Kap^\beta}\leq t^{\frac43}p_t(0,0)\leq C\Kap\qquad\text{for every admissible}\ t\in[T,2T]\, .
+\end{equation}
+Consequently, there exist $c>0$ and $C<\infty$ such that $ct^{-\nf43}\leq\E[p_t(0,0)]\leq Ct^{-\nf43}$ for every sufficiently large admissible~$t$, and, almost surely,
+\begin{equation*}
+\lim_{t\to\infty}\frac{\log p_t(0,0)}{\log t}=-\frac43\, ,
+\end{equation*}
+where the limit is over admissible~$t$.
+\end{theorem}
+
+The theorem implies that for every $\delta>0$ there exists $c(\delta)>0$ such that, for all large~$T$, with probability at least $1-\delta$ the bound $p_t(0,0)\geq c(\delta)t^{-\nf43}$ holds at every admissible time in $[T,2T]$. The upper bound shows that $p_t(0,0)$ is almost surely summable, so the walk is transient for almost every environment. \citet*{BP26} proved the transience by a different argument, which gives no rate.
+
+The next theorem concerns two walks that are independent given the environment. The expectation of the sum in~\eqref{e:t-collision} is the probability that they are at the same site at time~$t$.
+
+\begin{theorem}\label{t:collisions}
+There exist $c>0$ and $C<\infty$ such that, in both clocks and for every $t\geq1$,
+\begin{equation}\label{e:t-collision}
+ct^{-\frac43}\leq\E\left[\sum_{y\in\Z^2}p_t(0,y)^2\right]\leq Ct^{-\frac43}\qquad\text{and}\qquad\sup_{x,y\in\Z^2}\E\left[p_t(x,y)\right]\leq Ct^{-\frac43}\, .
+\end{equation}
+\end{theorem}
+
+The next theorem gives the order of the displacement in a typical environment, including a lower bound at each fixed time.
+
+\begin{theorem}\label{t:displacement}
+There exist $c>0$ and $C<\infty$ such that, for every $\delta\in(0,\nf12)$, there exists $T_0(\delta)<\infty$ such that the following holds in both clocks. For every $T\geq T_0(\delta)$ there is an event of probability at least $1-\delta$ on which, for every $s\in[T,2T]$,
+\begin{align*}
+p_s(0,0)&\leq C\delta^{-1}s^{-\frac43}\, ,\\
+c\delta s^{\frac43}\leq E_0^\omega\left[|X_s|^2\right]&\leq C\delta^{-1}s^{\frac43}\, ,\\
+P_0^\omega\left(c\delta^{\frac32}s^{\frac23}\leq|X_s|\leq C\delta^{-1}s^{\frac23}\right)&\geq1-\delta\, .
+\end{align*}
+\end{theorem}
+
+In Section~\ref{s:displacement} we show more than the upper bound: the largest displacement up to time $t$, divided by~$t^{\nf23}$, has an exponential tail under the joint law of the environment and the walk.
+
+The last theorem describes the limit of the transition probabilities. For $R\geq1$ let $A_R\colon\R\to\R$ be the function that is linear between points of $R^{-1}\Z$ and satisfies
+\begin{equation}\label{e:sums}
+A_R(0)=0\qquad\text{and}\qquad A_R\left(\frac{j+1}R\right)-A_R\left(\frac jR\right)=R^{-\frac12}\xi_j\quad\text{for}\ j\in\Z\, ,
+\end{equation}
+and define $B_R$ in the same way with $\eta$ in place of~$\xi$. Let $\sfp_R$ be the continuous function on $(0,\infty)\times\R^2\times\R^2$ that is linear in each of the four spatial coordinates between points of $R^{-1}\Z$ and satisfies
+\begin{equation}\label{e:rescaled}
+\sfp_R(s,x,y)=R^2p_{R^{\nf32}s}(Rx,Ry)\qquad\text{for}\ x,y\in R^{-1}\Z^2\, ,
+\end{equation}
+where $p$ is the transition probability in continuous time.
+
+\begin{theorem}\label{t:limit}
+Let $A$ and $B$ be independent two-sided Brownian motions with $A(0)=B(0)=0$. There is a random continuous function $\sfp$ on $(0,\infty)\times\R^2\times\R^2$ that is a measurable function of $(A,B)$ and has the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item \underline{\emph{Convergence}}: as $R\to\infty$, the random functions $(A_R,B_R,\sfp_R)$ converge in law to $(A,B,\sfp)$ for locally uniform convergence.
+\item \underline{\emph{Transition density}}: almost surely, $\sfp>0$ and, for all $s,t>0$ and $x,y\in\R^2$,
+\begin{equation}\label{e:semigroup}
+\int\sfp(s,x,z)\,dz=\int\sfp(s,z,y)\,dz=1\qquad\text{and}\qquad\sfp(s+t,x,y)=\int\sfp(s,x,z)\sfp(t,z,y)\,dz\, .
+\end{equation}
+\item \underline{\emph{Discrete time}}: for every $m\geq1$, the maximum of
+\begin{equation*}
+\left|\frac{R^2}2p_n(x,y)-\sfp_R\left(\frac n{2R^{\nf32}},\frac xR,\frac yR\right)\right|
+\end{equation*}
+over $|x|,|y|\leq mR$ and $m^{-1}R^{\nf32}\leq n\leq mR^{\nf32}$ with $n+|x-y|_1$ even tends to zero in probability as $R\to\infty$, for the transition probability $p_n$ in discrete time.
+\end{enumerate}
+\end{theorem}
+
+In particular, $t^{\nf43}p_t(0,0)$ converges in law to $\sfp(1,0,0)$ as $t\to\infty$ in continuous time. By~\eqref{e:semigroup}, $\sfp$ is the transition density of a Markov process in the random environment $(A,B)$. The next theorem asserts that the path of the walk converges to this process.
+
+For $R\geq1$ let $\sfP_R$ be the law under $P_0^\omega$, in continuous time, of the path $Y\colon[0,\infty)\to\R^2$ that is linear between the times in $R^{-\nf32}\Z$ and satisfies $Y_s=R^{-1}X_{R^{\nf32}s}$ at these times. It is a random element of the space of laws on continuous paths, which we equip with the topology of weak convergence.
+
+\begin{theorem}\label{t:path}
+Let the Brownian motions $A$ and $B$ and the function $\sfp$ be as in Theorem~\ref{t:limit}. Almost surely, there is a unique law $\sfP$ on continuous paths $Y\colon[0,\infty)\to\R^2$ under which $Y_0=0$ and $Y$ is a Markov process with transition density~$\sfp$. The law $\sfP$ is a measurable function of $(A,B)$ and has the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item \underline{\emph{Convergence}}: as $R\to\infty$, the triples $(A_R,B_R,\sfP_R)$ converge in law to $(A,B,\sfP)$. The same holds in discrete time if $Y$ is linear between the times in $\frac12R^{-\nf32}\Z$ and $Y_s=R^{-1}X_{2R^{\nf32}s}$ at these times.
+\item \underline{\emph{Regularity}}: almost surely, $\sfP$-almost every path is locally H\"older continuous of every order less than~$\nf23$.
+\end{enumerate}
+\end{theorem}
+
+The symmetric part of $\LL$ disappears in the limit, and the process is formally the solution of $\dot Y=(A'(Y_2),B'(Y_1))$. This equation contains no noise other than the environment. Its solution is nevertheless random when $A$ and $B$ are fixed, since its law at every time $s>0$ has a positive density.
+
+The bounds in Theorems~\ref{t:returns} and~\ref{t:collisions} on expected values become exact asymptotics. We write $\bE$ for the expectation over the environment and the walk, and $f(t)\sim g(t)$ if the ratio $\nf{f(t)}{g(t)}$ tends to one as $t\to\infty$.
+
+\begin{corollary}\label{c:asymptotics}
+In continuous time, as $t\to\infty$,
+\begin{align*}
+\E\left[p_t(0,0)\right]&\sim\E\left[\sfp(1,0,0)\right]t^{-\frac43}\, ,\\
+\E\left[\sum_{y\in\Z^2}p_t(0,y)^2\right]&\sim\E\left[\int\sfp(1,0,y)^2\,dy\right]t^{-\frac43}\, ,\\
+\bE\left[|X_t|^2\right]&\sim\E\left[\int|y|^2\,\sfp(1,0,y)\,dy\right]t^{\frac43}\, ,
+\end{align*}
+and the three constants are positive and finite. In discrete time after $n$ steps, the same holds with $t=\nf n2$ and with an additional factor two in the first two lines, where $n$ is even in the first line.
+\end{corollary}
+
+The normalized second moment $t^{-\nf43}E_0^\omega[|X_t|^2]$ in a fixed environment does not converge in probability to a constant. The next proposition implies that it exceeds every constant with a probability that is bounded below as $t\to\infty$. The upper bounds on the displacement in Theorem~\ref{t:displacement} must therefore depend on~$\delta$.
+
+\begin{proposition}\label{p:escape}
+For every $a>0$ and $\eps\in(0,1)$ there exist $c(a,\eps)>0$ and $T_0(a,\eps)<\infty$ such that, in both clocks and for every $t\geq T_0(a,\eps)$,
+\begin{equation}\label{e:escape}
+\P\left[P_0^\omega\left(X_t\cdot e_1\geq at^{\frac23}\right)\geq1-\eps\right]\geq c(a,\eps)\, .
+\end{equation}
+\end{proposition}
+
+By symmetry, the same holds with $-e_1$ or $\pm e_2$ in place of~$e_1$.
+
+\subsection{Strategy of the proof}
+
+The simplest fact behind the exponents is the size of a sum of signs. In a square of side~$N$, the average direction of $N$ parallel rows is of order $N^{-\nf12}$, so a walk with this drift crosses the square in time of order~$N^{\nf32}$. Inverting this relation gives the displacement~$t^{\nf23}$. To make this rigorous we need to know that the walk mixes in the square on the time scale $N^{\nf32}$ and does not remain where the signs cancel. The proof has the following steps.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item In Section~\ref{s:levels} we prove a theorem about two independent Brownian motions $A$ and~$B$, which are the scaling limits of the sums of the row signs and of the column signs. Every connected set on which $A(x)-B(y)$ is constant has dimension at least $\nf{1+\sqrt{17}}4>1.28$. We track how the local extrema of the two paths appear as the scale decreases, and we show that the number of rectangles that a connected set must cross grows at a fixed rate, for all levels at once.
+\item In Section~\ref{s:local} we show that a function $u$ on a square of side~$N$ satisfies a Poincar\'e inequality with an additional factor $N^{-\nf14}$ if $\LL u$ is small. If this were false, then there would be a function with small gradient, and its contour lines would have dimension at most~$1.268$. The drift of the walk is divergence free, and its stream function would be constant along these contour lines. In the scaling limit this contradicts~(i). This step contains the main new estimate, and all later sections use it.
+\item In Section~\ref{s:frequency} we show that the same inequality holds for the equation $\LL u-zu=g$ with a constant that does not depend on the complex number~$z$.
+\item In Section~\ref{s:displacement} we use~(iii) to show that the walk needs time of order $N^{\nf32}$ to leave a square of side~$N$, whatever its starting point. This gives the upper bound on the displacement.
+\item In Section~\ref{s:collisions} we take the Fourier transform of the transition probabilities in time and apply~(iii) at each frequency. This gives an inequality between the collision probabilities at times $t$ and~$\nf t2$, which we iterate. Together with~(iv), it gives the averaged collision probability in Theorem~\ref{t:collisions} and the displacement at a fixed time in Theorem~\ref{t:displacement}.
+\item In Sections~\ref{s:time} and~\ref{s:logs} we prove two estimates for the transition probability on the scale $t^{\nf23}$: it is regular in time, and time averages of its logarithm are nearly constant in space.
+\item In Section~\ref{s:returns} we combine these two estimates and prove the lower bound for the return probability in Theorem~\ref{t:returns}.
+\item In Sections~\ref{s:good} and~\ref{s:regularity} we show that the inequalities in (ii) and (iii) hold with bounded constants on most scales around every point. It follows that the functions $\sfp_R$ are equicontinuous with high probability, so they have limits in law along subsequences.
+\item In Section~\ref{s:products} we consider two limits that are defined with the same Brownian motions. We express their difference by a signed measure, which is bounded by the energies of a solution for the walk and of a solution for the reversed walk.
+\item In Section~\ref{s:singular} we show that these two energies are carried by disjoint sets, and in Section~\ref{s:limit} we deduce that the two limits are equal. This gives the convergence of the transition densities in Theorem~\ref{t:limit} and of the paths in Theorem~\ref{t:path}, and the asymptotics in Corollary~\ref{c:asymptotics}.
+\item In Section~\ref{s:biased} we prove that environments in which the walk moves far to the right have positive probability, Proposition~\ref{p:escape}. We give the row signs a mean of order $t^{-\nf13}$ and use~(iii) to show that the walk then moves to the right. On the rows that the walk visits, this change of the law of the signs has a bounded cost.
+\end{enumerate}
+
+We explain steps (vi) and~(vii). A return at time $t$ consists of a path from the origin to some site $x$ and a path from $x$ to the origin, and the two transition probabilities are those of the walk and of its time reversal. Both have norms of the correct order by~(v), but they could be large on disjoint sets. Suppose that the density of the walk were smaller than $e^{-a}$ on a fixed part of the box of side $t^{\nf23}$. The logarithm of the density, truncated at~$-a$ and divided by~$a$, would then be close to zero there and close to one where the walk has most of its mass. The logarithm solves an equation with a nonnegative right side whose total mass is bounded, and the inequality in~(ii) shows that its time averages vary by at most $a^{-\nf14}$ in space. This is a contradiction if $a$ is large. Regularity in time is needed only for the density itself, to replace it by its time averages. Hence both densities are bounded below on most of the box, and the sets on which they are bounded below intersect.
+
+We also explain steps (ix) and~(x). Let $U$ solve a limiting equation for the walk, and let $V$ solve one for the reversed walk. The limiting drift is divergence free, and formally the squares $U^2$ and $V^2$ and the product $UV$ should satisfy the equations given by the product rule. They do not, because the energy $\sum|dU|^2$ on the lattice does not vanish in the limit and leaves a positive measure $\mu$ in the equation for~$U^2$. The equation for $V^2$ contains a measure $\nu$ with the opposite sign, and the equation for $UV$ contains a signed measure $\sigma$ with $|\sigma|\leq C\sqrt{\mu\nu}$. Suppose that $\mu$ and $\nu$ both had positive density at a point. Then there would be two real numbers $z$ for which the measure in the equation for $(U+zV)^2$, which is $\mu+z\sigma-z^2\nu$, has density zero there. For such $z$ the contour argument in~(ii), applied near the point, shows that $U+zV$ is nearly constant. Since this holds for two values of~$z$, both $U$ and $V$ are nearly constant, and they have no energy near the point. This is a contradiction. Hence $\mu$ and $\nu$ are carried by disjoint sets, and $\sigma=0$. The total mass of $\sigma$ is the difference between the two limits, tested against two functions, so the two limits are equal.
+
+Figure~\ref{f:logic} shows how the statements depend on each other.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.9cm,y=1cm,font=\footnotesize,
+	box/.style={draw=black!60,rounded corners=2pt,inner sep=4pt,align=center},
+	main/.style={box,draw=RoyalBlue,line width=1pt},
+	to/.style={-{Stealth[length=2.2mm]},draw=black!70}]
+\node[box] (lev) at (0,0) {Theorem~\ref{t:levels}\\level sets};
+\node[box] (loc) at (3.2,0) {Proposition~\ref{p:local}\\local inequality};
+\node[box] (fre) at (6.8,0) {Propositions~\ref{p:frequency}, \ref{p:cover}\\all frequencies};
+\node[box] (dis) at (10.8,1.5) {Proposition~\ref{p:displacement}\\displacement};
+\node[box] (col) at (10.8,0) {Proposition~\ref{p:collisions}\\collisions};
+\node[box] (tim) at (6.8,1.8) {Proposition~\ref{p:time}\\regularity in time};
+\node[box] (log) at (3.2,1.8) {Proposition~\ref{p:logs}\\logarithms};
+\node[main] (two) at (14.2,0) {Theorems~\ref{t:collisions}, \ref{t:displacement}};
+\node[main] (ret) at (6.8,3.4) {Theorem~\ref{t:returns}};
+\node[box] (goo) at (6.8,-1.8) {Proposition~\ref{p:good}\\most scales};
+\node[box] (tig) at (10.8,-1.8) {Proposition~\ref{p:tight}\\continuity};
+\node[box] (mix) at (3.2,-1.8) {Proposition~\ref{p:mixed}\\signed measure};
+\node[box] (sin) at (0,-1.8) {Theorem~\ref{t:singular}\\energies};
+\node[main] (lim) at (6.8,-3.4) {Theorems~\ref{t:limit}, \ref{t:path}, Corollary~\ref{c:asymptotics}};
+\node[main] (esc) at (14.2,-1.8) {Proposition~\ref{p:escape}};
+\draw[to] (lev)--(loc);\draw[to] (loc)--(fre);\draw[to] (fre)--(dis);\draw[to] (fre)--(col);
+\draw[to] (loc)--(log);\draw[to] (fre)--(tim);\draw[to] (dis)--(two);\draw[to] (col)--(two);
+\draw[to] (tim)--(ret);\draw[to] (log)--(ret);\draw[to] (dis)--(ret);
+\draw[to] (fre)--(goo);\draw[to] (goo)--(tig);\draw[to] (goo)--(mix);\draw[to] (mix)--(sin);\draw[to] (lev)--(sin);
+\draw[to] (fre.south east)--(esc.north west);
+\draw[to] (tig)--(lim);\draw[to] (mix)--(lim);\draw[to] (sin)--(lim);
+\end{tikzpicture}
+\caption{How the statements depend on each other.}
+\label{f:logic}
+\end{figure}
+
+\subsection{Previous work}
+
+\citet*{LTV18} proved that the walk is superdiffusive. They showed that the Laplace transform $\int_0^\infty e^{-\lambda t}\,\bE[|X_t|^2]\,dt$ is between constant multiples of $\lambda^{-\nf94}$ and $\lambda^{-\nf52}$ as $\lambda\to0$. This corresponds to a mean-square displacement between $t^{\nf54}$ and~$t^{\nf32}$. Their upper bound also holds at each fixed time, and their lower bound holds for time averages. They discussed the prediction $\bE[|X_t|^2]\approx t^{\nf43}$, which follows from Corollary~\ref{c:asymptotics}. \citet*{BP26} proved that the walk is transient for almost every environment. Both papers use a variational formula for the resolvent of the environment seen from the walk. We do not use this formula or either of the two results.
+
+\subsection{Notation and conventions}
+
+We write $c$ and $C$ for positive constants that may change from line to line. Constants with a dependence are written as~$C(q)$. The letter $c$ denotes a small constant and $C$ a large one. We write $C\Kap^C$ for a bound that is polynomial in~$\Kap$, where the two constants may differ.
+
+A \defn{square} of side~$N$ is a set $Q=x_0+\{0,\ldots,N\}^2$ with $x_0\in\Z^2$. Its interior $Q^\circ$ is the set of vertices of $Q$ with four neighbors in~$Q$, and $\partial Q=Q\setminus Q^\circ$. Its edges are the nearest-neighbor edges between vertices of~$Q$. Norms $\|\cdot\|_p$ are taken with respect to counting measure on vertices or on edges, over the domain of the function unless a set is indicated, as in~$\|u\|_{2,B}$. For a function $u$ on a finite set $B$ of vertices, let $\bar u=\bar u_B$ be its average, and let
+\begin{equation*}
+\osc_2(u,B)\coloneqq\left(\frac1{|B|}\sum_{x\in B}|u(x)-\bar u_B|^2\right)^{\frac12}\, .
+\end{equation*}
+
+For an edge $e=(x,x+e_i)$ let $du(e)\coloneqq u(x+e_i)-u(x)$ and $[u]_e\coloneqq\frac12(u(x)+u(x+e_i))$, and let $b_e\coloneqq b_i(x)$ be the direction of the line that contains~$e$. For a function $v$ on edges, let
+\begin{equation*}
+\Div v(x)\coloneqq\sum_{i=1}^2\left(v(x,x+e_i)-v(x-e_i,x)\right)\, .
+\end{equation*}
+Since the direction is constant along each line, $\Div b=0$. The generator of the continuous-time walk and its transpose are
+\begin{equation}\label{e:generator}
+\LL u=\Div\left(b[u]+\frac12du\right)\qquad\text{and}\qquad\LL^*u=\Div\left(-b[u]+\frac12du\right)\, .
+\end{equation}
+In particular, reversing all signs replaces $P$ by its transpose. Hence $P$ is doubly stochastic, and the transpose of $P$ has the same law as~$P$.
+
+\subsection*{Use of artificial intelligence}
+
+Development is by Ahmed Bou-Rabee, Yuval Peres and Linzhi Yang. Bou-Rabee chose the problem, wrote the prompts, and directed the agents. The agents started from two texts. The first is a manuscript on the mean-square displacement averaged over the environment, written by GPT-6.3 Astra (OpenAI) on 11 December 2026. The second adds results on return probabilities and on the displacement in a fixed environment. It was written by ChatGPT (OpenAI) in response to prompts of Peres, who shared it on 17 December. Agents of GPT-6.3 Astra corrected, extended, and shortened the second text. On 22 December Claude Opus~5.6 (Anthropic) rewrote the parts of this text on which the results stated above depend. It reorganized and shortened the proofs, replaced the estimates for hitting probabilities in the proof of Theorem~\ref{t:returns} by the tail bound for the displacement in Section~\ref{s:displacement}, and added the convergence of the paths in Theorem~\ref{t:path}. It also wrote the code for the figures. All checks of the proofs were made by AI models.

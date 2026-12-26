@@ -1,0 +1,72 @@
+\section{The lower bound for returns}\label{s:returns}
+
+In this section we prove Theorem~\ref{t:returns}, which asserts that the walk returns to the origin at time $t$ with probability $t^{-\nf43}$ up to random constants. The main step is Proposition~\ref{p:overlap}, which asserts that in an environment that satisfies a list of bounds, the transition probability is at least $e^{-C\Kap^C}t^{-\nf43}$, where $\Kap$ is the size of the bounds. At the end of the section we show that these bounds hold with high probability.
+
+A return at time $t$ splits into a walk from the origin and a walk to the origin,
+\begin{equation*}
+p_t(0,0)=\sum_{x\in\Z^2}p_s(0,x)p_{t-s}(x,0)\, .
+\end{equation*}
+The norms of the two factors do not bound the sum from below, since the factors could be large on disjoint sets. We show that, for most times~$s$, each factor is at least $e^{-C\Kap^C}T^{-\nf43}$ on most of a large box, so the two sets on which the factors are large must intersect. We use the notation of Sections~\ref{s:time} and~\ref{s:logs}.
+
+\begin{proposition}\label{p:overlap}
+There exists $C<\infty$ such that the following holds in both clocks. Let $\Kap\geq2$ be a power of two, let $T\geq C\Kap^C$, let $Q=\{-\Kap N,\ldots,\Kap N\}^2$, and let $x_0,y_0\in\Z^2$. Suppose that, in a given environment, \eqref{e:log-hyp} holds with $R=\Kap$ and that both $f_t=p_t(x_0,\cdot)$ and $f_t=p_t(\cdot,y_0)$ satisfy
+\begin{equation}\label{e:keep}
+N^2\|f_{\lfloor\nf T{32}\rfloor}\|_2^2\leq\Kap\qquad\text{and}\qquad\sum_{x\in Q}f_t(x)\geq\frac12\quad\text{for}\ \frac T{16}\leq t\leq3T+1\, .
+\end{equation}
+Then, for every $t\in[T,2T]$, where in discrete time $t$ has the parity of $|x_0-y_0|_1$,
+\begin{equation*}
+p_t(x_0,y_0)\geq\exp\left(-C\Kap^C\right)t^{-\frac43}\, .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} We bound the size of the set on which the rescaled density $u$ of one of the two functions $f_t$ is small. For $a\geq1$ with $2a^{\nf23}\leq N$, let $F$ be the truncated logarithm~\eqref{e:trunc} and let $\zeta\coloneqq(1-F)_+$. We prove that
+\begin{equation}\label{e:deficit}
+\int_{\nf18}^3\int_Q\zeta\,d\mu\,ds\leq C\Kap^C\left(a^{-\frac1{128}}+T^{-\frac1{40}}\right)\, .
+\end{equation}
+Since $F\geq1+a^{-1}\log u$ for $u>0$ and $F\leq1+\nf ua$, we have
+\begin{equation}\label{e:pointwise}
+u\zeta\leq\frac1a\sup_{0<r\leq1}r\log\frac1r\leq\frac1a\qquad\text{and}\qquad(F-1)_+\leq\frac ua\, .
+\end{equation}
+Divide $[\nf18,3]$ into at most $Ca^{\nf1{16}}$ intervals of length at most~$a^{-\nf1{16}}$. For such an interval $I$, let $u_I$ be the average of $u$ over~$I$ and let $\zeta_I\coloneqq\int_I\zeta(s,\cdot)\,ds$. Since $\zeta=1-F+(F-1)_+$, Proposition~\ref{p:logs}, \eqref{e:pointwise}, and the bound $\|u(s,\cdot)\|_{L^2(\mu)}\leq\sqrt\Kap$ show that $\zeta_I$ differs from its average $\bar\zeta_I$ over $Q$ by at most $C\Kap^Ca^{-\nf14}$ in $L^2(Q,\mu)$. By~\eqref{e:keep}, $\int_Qu_I\,d\mu\geq\nf12$, and hence
+\begin{equation*}
+\frac12\bar\zeta_I\leq\int_Qu_I\zeta_I\,d\mu+C\Kap^Ca^{-\frac14}\, .
+\end{equation*}
+Summing over $I$ gives
+\begin{equation*}
+\frac1{2\mu(Q)}\int_{\nf18}^3\int_Q\zeta\,d\mu\,ds\leq\int_{\nf18}^3\int_Q(\Pi u)\zeta\,d\mu\,ds+C\Kap^Ca^{\frac1{16}-\frac14}\, .
+\end{equation*}
+By Proposition~\ref{p:time} with $\eta=a^{-\nf1{16}}$ and $0\leq\zeta\leq1$, we may replace $\Pi u$ by $u$ at the cost $C\Kap^C(a^{-\nf1{128}}+T^{-\nf1{40}})$. By~\eqref{e:pointwise}, the integral of $u\zeta$ is at most $\nf{3\mu(Q)}a$. Since $\mu(Q)\leq C\Kap^2$, this proves~\eqref{e:deficit}.
+
+\smallskip
+\emph{Step 2.} We choose~$a$. Let $a=C_1\Kap^{C_1}\geq4$ with $C_1$ so large that the first term on the right of~\eqref{e:deficit} is at most~$\nf1{32}$, and let $T$ be so large that the second term is at most $\nf1{32}$ and $2a^{\nf23}\leq N$. The set of $(s,x)\in[\nf18,3]\times Q$ with $F(s,x)<\nf12$ has measure at most~$\nf18$. Outside this set,
+\begin{equation}\label{e:density-lower}
+u\geq e^{-a}\left(e^{\frac a2}-1\right)\geq\frac12e^{-\frac a2}\, .
+\end{equation}
+Let $u^+$ and $u^-$ be the rescaled densities of $p_t(x_0,\cdot)$ and $p_t(\cdot,y_0)$, let $t\in[T,2T]$, and let $\tau=\nf tT$. For $s\in[\nf14,\nf12]$ we have $\tau-s\in[\nf12,\nf74]$. The set of $(s,x)\in[\nf14,\nf12]\times Q$ for which~\eqref{e:density-lower} fails for $u^+(s,x)$ or for $u^-(\tau-s,x)$ has measure at most~$\nf14$. The measure of $[\nf14,\nf12]\times Q$ is at least one, so
+\begin{equation}\label{e:product}
+\int_{\nf14}^{\nf12}\int_{\Z^2}u^+(s,x)u^-(\tau-s,x)\,d\mu(x)\,ds\geq\frac3{16}e^{-a}\, .
+\end{equation}
+
+\smallskip
+\emph{Step 3.} We deduce the lower bound on $p_t(x_0,y_0)$ from~\eqref{e:product}. In continuous time the inner integral in~\eqref{e:product} is $N^2p_t(x_0,y_0)$ for every~$s$. In discrete time, let $j=\lfloor Ts\rfloor$. For almost every $s$ we have $\lfloor T(\tau-s)\rfloor=t-1-j$, and the inner integral is
+\begin{equation*}
+\frac{N^2}4\left(p_{t-1}(x_0,y_0)+2p_t(x_0,y_0)+p_{t+1}(x_0,y_0)\right)=\frac{N^2}2p_t(x_0,y_0)\, ,
+\end{equation*}
+since the first and the last term vanish by parity. As $N^2$ is comparable to $t^{\nf43}$, the proposition follows from~\eqref{e:product} and the choice of~$a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:returns}]
+\emph{Step 1.} We prove~\eqref{e:t-returns}. We apply Proposition~\ref{p:overlap} with $x_0=y_0=0$. It suffices to consider $q>200$. By~\eqref{e:MQ-moments} and Markov's inequality, $M(Q)>\Kap$ with probability at most $C(q)\Kap^{-q}$, and
+\begin{equation*}
+\P\left[M(Q_k)>\Kap(1+|k|)^{\frac1{100}}\ \text{for some}\ k\in\Z^2\right]\leq C(q)\Kap^{-q}\sum_{k\in\Z^2}(1+|k|)^{-\frac q{100}}\leq C(q)\Kap^{-q}\, .
+\end{equation*}
+By Proposition~\ref{p:collisions}, the first bound in~\eqref{e:keep} fails with probability at most $C(q)\Kap^{-q}$. By Proposition~\ref{p:displacement}, the joint probability that the walk with transition matrix $P$ leaves $Q$ by time $3T+1$ is at most $Ce^{-c\Kap}$, and the same holds for the transpose of~$P$, so the second bound in~\eqref{e:keep} fails with probability at most~$Ce^{-c\Kap}$. If $T\geq C\Kap^C$, then Proposition~\ref{p:overlap} gives the lower bound in~\eqref{e:t-returns} with probability at least $1-C(q)\Kap^{-q}$. For the upper bound we use~\eqref{e:split}, the monotonicity of $h_t(0)$ and~$h_t^*(0)$, and the bound $h_{\lfloor\nf T2\rfloor}(0)+h_{\lfloor\nf T2\rfloor}^*(0)\leq\Kap T^{-\nf43}$, which fails with probability at most $C(q)\Kap^{-q}$ by Proposition~\ref{p:collisions}.
+
+\smallskip
+\emph{Step 2.} We prove the two consequences. The upper bound on $\E[p_t(0,0)]$ is part of Theorem~\ref{t:collisions}, and the lower bound follows from~\eqref{e:t-returns} for a fixed $\Kap$ for which the probability is at least~$\nf12$. For the almost sure statement, let $\gamma\in(0,1)$ and let $\beta$ be the exponent in~\eqref{e:t-returns}. We apply~\eqref{e:t-returns} with $T=2^n$ and with $\Kap$ comparable to $n^\alpha$, where $\alpha\max(1,\beta)<\gamma$, and with $q>\nf1{\alpha}$. The probabilities of failure are summable. By the Borel--Cantelli lemma, almost surely for all sufficiently large admissible~$t$,
+\begin{equation*}
+\exp\left(-(\log t)^\gamma\right)\leq t^{\frac43}p_t(0,0)\leq(\log t)^\gamma\, .
+\end{equation*}
+Taking logarithms gives the almost sure limit.
+\end{proof}

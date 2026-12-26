@@ -1,0 +1,83 @@
+\section{Row signs with a small mean}\label{s:biased}
+
+In this section we prove Proposition~\ref{p:escape}, which asserts that, in an environment of positive probability, the walk at time $t$ has moved at least $at^{\nf23}$ in the direction~$e_1$ with probability close to one. We give the row signs the mean $b=Jt^{-\nf13}$ for a large constant~$J$. The walk then has the mean displacement $bt=Jt^{\nf23}$ in the direction~$e_1$. Lemma~\ref{l:biased} shows that its fluctuations are much smaller if $J$ is large. The walk visits of order $t^{\nf23}$ rows, and on these rows the law of the signs with mean $b$ has a density with respect to the law of fair signs whose second moment is bounded in terms of~$J$. An event that is likely for the signs with mean $b$ therefore has a positive probability for fair signs.
+
+For $b\in[0,1)$ let $\P_b$ be the law of independent signs such that the row signs have mean~$b$ and the column signs have mean zero, and let $\E_b$ be its expectation. Let $\bP_b$ and $\bE_b$ be the joint law of the environment and the continuous-time walk started at the origin, and its expectation. The law $\P_b$ is invariant under translations and $P$ is doubly stochastic, so the environment seen from the walk is stationary under~$\bP_b$. In particular, $\bE_b[X_t]=bte_1$ and $X_t$ has stationary increments.
+
+\begin{lemma}\label{l:biased}
+For every $B\geq1$ there exists $C(B)<\infty$ such that, for every $b\in[0,1)$, every $t\geq1$, and every power of two $R\geq8$ with $b^2R\leq B$ and $R\leq t^{\nf23}$,
+\begin{equation}\label{e:biased}
+\bE_b\left[|X_t-bte_1|^2\right]\leq C(B)\,t\sqrt R+\frac{6t^2}R\, .
+\end{equation}
+\end{lemma}
+
+The constant in the last term does not depend on~$B$. This allows us to choose first $B$ and then $J$ in the proof of Proposition~\ref{p:escape}.
+
+\begin{proof}
+We consider the coordinate in the direction~$e_1$. The other coordinate is treated in the same way, with columns in place of rows.
+
+\emph{Step 1.} We separate the averages of the signs over blocks of $R$ rows. Let $D=\{0,\ldots,R-1\}^2$. The law of $X_t-X_0$ under $\bP_b$ does not depend on the starting point, so we may choose the starting point uniformly at random in~$D$, independently of the environment. Partition the rows into the blocks $\{kR,\ldots,(k+1)R-1\}$ for $k\in\Z$. Let $\bar\xi(x)$ be the average of the signs in the block that contains the row of~$x$, and let $f(x)\coloneqq\xi_{x_2}-\bar\xi(x)$. For a function $F$ of the environment and of $x$ let $\langle F\rangle$ be the expectation $\E_b$ of the average of $F$ over~$D$. If $F$ is invariant under simultaneous translations of the environment and of $x$ by vectors in $R\Z^2$, then the expectation of $F(X_s)$ is equal to $\langle F\rangle$ for every $s\geq0$. We have
+\begin{equation}\label{e:three-parts}
+(X_t-X_0)\cdot e_1-bt=N_t+\int_0^tf(X_s)\,ds+\int_0^t\left(\bar\xi(X_s)-b\right)ds\, ,
+\end{equation}
+where $N$ is a martingale and the second moment of $N_t$ is~$t$. The variance of $\bar\xi$ is at most~$\nf1R$, so the last integral has second moment at most~$\nf{t^2}R$. It remains to show that the first integral has second moment at most~$C(B)t\sqrt R$.
+
+\smallskip
+\emph{Step 2.} We bound the first integral in~\eqref{e:three-parts} by a solution of an equation. Let $\lambda=\nf1t$ and
+\begin{equation*}
+w(x)\coloneqq E_x^\omega\left[\int_0^\infty e^{-\lambda s}f(X_s)\,ds\right]\, ,\qquad S\coloneqq\lambda\langle w^2\rangle+\frac12\Big\langle\sum_{x\to y}(w(y)-w(x))^2\Big\rangle\, .
+\end{equation*}
+Then $|w|\leq2t$ and $\lambda w-\LL w=f$. We have $\LL(w^2)(x)=2w(x)\LL w(x)+\sum_{x\to y}(w(y)-w(x))^2$ and $\langle\LL(w^2)\rangle=0$, and therefore $S=\langle fw\rangle$. We also have
+\begin{equation*}
+\int_0^tf(X_s)\,ds=\hat N_t-w(X_t)+w(X_0)+\lambda\int_0^tw(X_s)\,ds\, ,
+\end{equation*}
+where $\hat N$ is a martingale, and the second moment of $\hat N_t$ is $t\,\langle\sum_{x\to y}(w(y)-w(x))^2\rangle\leq2tS$. The other three terms have second moment at most $\langle w^2\rangle\leq tS$. Hence the second moment of the left side is at most~$CtS$.
+
+\smallskip
+\emph{Step 3.} We prove that $S\leq C(B)\sqrt R$. Let $Q=\{0,\ldots,R\}^2$ and let $u(x)\coloneqq w(x)+x_1$. Since $\LL x_1=\xi_{x_2}$, we have
+\begin{equation*}
+\LL u-\lambda u=g\quad\text{in}\ Q^\circ\, ,\qquad g(x)\coloneqq\bar\xi(x)-\lambda x_1\, .
+\end{equation*}
+For every fixed $x_1$, the sum of $f$ over the vertices of $D$ with first coordinate $x_1$ is zero. Therefore the averages of $fw$, of $fu$, and of $\xi_{x_2}(u(x)-\bar u)$ over $D$ are equal, where $\bar u$ is the average of $u$ over~$D$. Let $M=M(Q)$ and
+\begin{equation*}
+W\coloneqq R^{-\frac14}\|du\|_2+R^{\frac12}\|g\|_2\, .
+\end{equation*}
+We have $\lambda R^{\nf32}\leq1$ since $R\leq t^{\nf23}$. By~\eqref{e:mean} and~\eqref{e:projection}, the function $u-\bar u$ satisfies the assumptions of Lemma~\ref{l:drift} on $Q$ with $(X,Y,Z)=(CM^7W,CW,CM^7W)$. The lemma shows that the average of $fw$ over $D$ is at most $CR^{-\nf12}M^9W$.
+
+We now take expectations. The density of $\P_b$ with respect to $\P$ on the signs of the lines that meet $Q$ is $\prod_{j=0}^R(1+b\xi_j)$, and its second moment under $\P$ is $(1+b^2)^{R+1}\leq e^{2B}$. By~\eqref{e:MQ-moments}, all moments of $M(Q)$ under $\P_b$ are bounded by constants that depend only on the order and on~$B$. Since $\E_b[\|dw\|_{2,Q}^2]\leq CR^2S$ and $\E_b[\bar\xi^2]\leq\nf{2B}R$ and since $\lambda R\leq R^{-\nf12}$, we have
+\begin{equation*}
+\E_b\left[W^2\right]^{\frac12}\leq C\left(R^{\frac34}\left(1+\sqrt S\right)+\sqrt BR\right)\, .
+\end{equation*}
+The Cauchy--Schwarz inequality gives
+\begin{equation*}
+S=\langle fw\rangle\leq C(B)\left(R^{\frac14}\left(1+\sqrt S\right)+R^{\frac12}\right)\, ,
+\end{equation*}
+and this implies $S\leq C(B)\sqrt R$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:escape}]
+We first consider continuous time. Let $B\geq1$ and $J\geq\max(1,2a,\sqrt B)$ be constants to be chosen, and let $b=Jt^{-\nf13}$ for large~$t$.
+
+\emph{Step 1.} We show that $X_t\cdot e_1$ is likely to be large under~$\bP_b$. Let $R$ be the largest power of two with $R\leq BJ^{-2}t^{\nf23}$. For large $t$ the assumptions of Lemma~\ref{l:biased} hold, and dividing~\eqref{e:biased} by $(bt)^2=J^2t^{\nf43}$ gives
+\begin{equation*}
+\frac{\bE_b\left[|X_t-bte_1|^2\right]}{(bt)^2}\leq\frac{C(B)}{J^3}+\frac{12}B\, .
+\end{equation*}
+We choose $B$ and then $J$ such that the right side is at most~$\nf{\eps}{32}$. Since $at^{\nf23}\leq\nf{bt}2$, Chebyshev's inequality shows that $X_t\cdot e_1<at^{\nf23}$ has probability at most $\nf{\eps}8$ under~$\bP_b$.
+
+\smallskip
+\emph{Step 2.} We show that the walk stays in a strip. For $1\leq s\leq t$ we apply Lemma~\ref{l:biased} at time~$s$, with $R$ the largest power of two such that $R\leq BJ^{-2}s^{\nf23}$. If $R\geq8$, then the assumptions hold since $b^2s^{\nf23}\leq J^2$. If $R<8$, then $s$ is bounded in terms of $B$ and $J$. In both cases $\bE_b[(X_s\cdot e_2)^2]\leq C(B,J)s^{\nf43}$. Since the increments of $X$ are stationary and $\nf43>1$, chaining over dyadic times, where we bound the increments on intervals of unit length by the number of jumps, gives
+\begin{equation*}
+\bE_b\left[\sup_{s\leq t}(X_s\cdot e_2)^2\right]\leq C(B,J)t^{\frac43}\, .
+\end{equation*}
+We can therefore choose $K=K(B,J,\eps)$ such that the walk leaves the strip $\{|x_2|\leq Kt^{\nf23}\}$ before time $t$ with probability at most $\nf{\eps}8$ under~$\bP_b$.
+
+\smallskip
+\emph{Step 3.} We return to fair signs. Let $G$ be the event that, in the given environment, the walk stays in the strip up to time $t$ and satisfies $X_t\cdot e_1\geq at^{\nf23}$ with probability at least~$1-\eps$. By Steps 1 and~2 and Markov's inequality, $\P_b[G]\geq\nf34$. The event $G$ depends only on the column signs and on the signs of the rows in the strip. On these rows, the density of $\P_b$ with respect to $\P$ has second moment
+\begin{equation*}
+(1+b^2)^{2\lfloor Kt^{\nf23}\rfloor+1}\leq e^{3KJ^2}
+\end{equation*}
+for large~$t$. By the Cauchy--Schwarz inequality, $\P_b[G]^2\leq e^{3KJ^2}\,\P[G]$. Hence $\P[G]\geq\frac9{16}e^{-3KJ^2}$, and this proves~\eqref{e:escape}.
+
+\smallskip
+\emph{Step 4.} We treat discrete time. The position of the continuous-time walk at time $\nf n2$ is the position of a discrete-time walk after a number of steps that is independent and has a Poisson law of mean~$n$. This number differs from $n$ by more than $n^{\nf23}$ with probability at most~$n^{-\nf13}$. The two positions, after $n$ steps and at time~$\nf n2$, therefore differ by at most $n^{\nf23}$ with probability at least $1-n^{-\nf13}$. Hence~\eqref{e:escape} in discrete time follows from the result in continuous time with $2(a+1)$ and $\nf{\eps}2$ in place of $a$ and~$\eps$.
+\end{proof}

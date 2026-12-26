@@ -1,0 +1,55 @@
+\section{Every center and most scales}\label{s:good}
+
+In this section we prove Proposition~\ref{p:good}, which asserts that the local constants of Sections~\ref{s:local} and~\ref{s:frequency} are bounded on average over the scales around a point, for every point simultaneously. We use it in Section~\ref{s:regularity} for the continuity of the transition probabilities and in Sections~\ref{s:products} and~\ref{s:singular} at points that depend on the environment.
+
+Let $\mathcal D$ be the family of all squares whose side is a power of two and of all intervals of row indices or of column indices whose number of elements is a power of two. For $D\in\mathcal D$ let $s(D)$ be the side or the number of elements. For a square let $Y(D)\coloneqq(K_D+J_D)^4$, with the constants of Propositions~\ref{p:local} and~\ref{p:frequency}. For an interval let
+\begin{equation*}
+Y(D)\coloneqq\left(1+s(D)^{-\frac12}\Big|\sum_{j\in D}\sigma_j\Big|\right)^2\, ,
+\end{equation*}
+where $\sigma$ is $\xi$ for rows and $\eta$ for columns. In both cases $\E[e^{cY(D)}]\leq C$. Let $h(D)\leq s(D)$ be the largest power of two that divides the coordinates of the lower left corner of the square, or the first index of the interval. For $z\in\R^2$ and $r\geq1$, let $\dist(z,D)$ be the distance in the maximum norm, where for an interval we use the corresponding coordinate of~$z$, and let
+\begin{align}
+w(D;z,r)&\coloneqq2+\left|\log_2\frac{s(D)}r\right|+\log_2\left(1+\frac{\dist(z,D)}r\right)+\log_2\frac{s(D)}{h(D)}\, ,\label{e:weight}\\
+G(z,r)&\coloneqq1+\sup_{D\in\mathcal D}Y(D)\,w(D;z,r)^{-8}\, .\label{e:G}
+\end{align}
+Hence $K_D$ and $J_D$ are at most $G(z,r)^{\nf14}w(D;z,r)^2$ for every square, and the normalized sums of the signs are at most $G(z,r)^{\nf12}w(D;z,r)^4$. If $|z-z_1|\leq64r$ and $\nf r{64}\leq r_1\leq64r$, then $G(z_1,r_1)\leq CG(z,r)$.
+
+\begin{proposition}\label{p:good}
+For every $a<\infty$ there exists $C(a)<\infty$ such that, for every $R\geq1$, every square $Q$ of side~$R$, and every integer $1\leq N\leq1+\log_2R$, with probability at least $1-C(a)e^{-aN}$ we have
+\begin{equation}\label{e:good}
+\sup_{z\in Q}\sum_{n=0}^{N-1}G(z,2^{-n}R)\leq C(a)N\, .
+\end{equation}
+\end{proposition}
+
+The fourth power in the definition of $Y$ is the largest one for which $Y$ has an exponential moment, and it is the power that we need in Section~\ref{s:products}. The difficulty is that a square that contains $z$ depends on signs at all smaller distances from the two lines through~$z$. We show that a large value of $G(z,r)$ is always caused by a set $D$ that does not come close to these lines.
+
+\begin{proof}
+\emph{Step 1.} We bound $Y(D)$ by the values on smaller sets. Let $m$ be a large power of two and let $s(D)\geq m$. The children of a square $D$ of side $s$ are the squares of side $\nf{2s}m$ in~\eqref{e:recursion}, and the children of an interval are the $m$ intervals of length $\nf sm$ that partition it. A child is \defn{central} if one of its projections to the coordinate axes has distance less than $\nf s{4m}$ from the corresponding coordinate of~$z$. A square has at most $Cm$ central children and an interval at most~$C$. By~\eqref{e:recursion}, its version for $J_Q$ in Section~\ref{s:frequency}, and the triangle inequality for the sums of the signs,
+\begin{equation}\label{e:children}
+Y(D)\leq Cm\max_{\text{not central}}Y+Cm^{-1}\max_{\text{central}}Y\, ,
+\end{equation}
+where the maxima are over the children of~$D$. By~\eqref{e:weight}, every child $E$ satisfies $w(E;z,r)\leq C(\log_2m)w(D;z,r)$.
+
+\smallskip
+\emph{Step 2.} We show that, for fixed $z$ and $r$, there exist $v_0<\infty$ and events $\mathcal E_d(v)$ for integers $d\geq1$ and $v\geq v_0$ such that $\mathcal E_d(v)$ depends only on the signs of the lines whose distance from $z$ is between $2^{-d}r$ and~$2^dr$, such that
+\begin{equation}\label{e:events}
+\P[\mathcal E_d(v)]\leq Ce^{-cvd^4}\, ,
+\end{equation}
+and such that $G(z,r)>v+1$ implies that $\mathcal E_d(v)$ occurs for some~$d$. Suppose that $Y(D_0)>v\,w(D_0;z,r)^8$ for some $D_0\in\mathcal D$. Starting from~$D_0$, we divide repeatedly every set $D$ with $s(D)\geq m$ into its children. Let $D$ maximize $Y(D)w(D;z,r)^{-8}$ among all sets that occur. Since $Y(D)$ is bounded by a constant if $s(D)<m$, the maximizer satisfies $s(D)\geq m$ if $v_0$ is large. The central children $E$ of $D$ satisfy $Y(E)\leq(C\log_2m)^8Y(D)$ because $D$ is a maximizer. We fix $m$ so large that the second term in~\eqref{e:children} is at most~$\nf{Y(D)}2$. Some child $E$ that is not central then satisfies
+\begin{equation*}
+Y(E)\geq cY(D)\geq cv\,w(D;z,r)^8\, .
+\end{equation*}
+The lines that meet $E$ have distance between $2^{-d}r$ and $2^dr$ from~$z$, where $d$ is the least integer larger than $Cw(D;z,r)$. Let $\mathcal E_d(v)$ be the event that $Y(E)\geq cvd^8$ for some $E\in\mathcal D$ with this property and with $w(E;z,r)\leq d$. There are at most $C2^{Cd}$ such sets, and~\eqref{e:events} follows if $v_0$ is large.
+
+\smallskip
+\emph{Step 3.} We bound the sum in~\eqref{e:good} for a fixed~$z$. For every $n<N$ with $G(z,2^{-n}R)>v_0+2$ let $v_n\geq v_0$ be an integer with $v_n\geq\nf{G(z,2^{-n}R)}4$, and let $d_n$ be such that $\mathcal E_{d_n}(v_n)$ occurs for $r=2^{-n}R$. We select some of these indices such that the intervals $[n-d_n,n+d_n]$ are disjoint, going through the indices in decreasing order of~$v_nd_n^3$ and selecting an index if its interval is disjoint from those selected before. Every index that is not selected meets a selected interval, say of the index $n_1$, with $v_nd_n^3\leq v_{n_1}d_{n_1}^3$. For each~$\ell$ there are at most $C(d_{n_1}+\ell)$ such indices $n$ with $d_n=\ell$. Therefore
+\begin{equation*}
+\sum_{n<N}G(z,2^{-n}R)\leq CN+C\sum_{n_1}\sum_{\ell\geq1}(d_{n_1}+\ell)\frac{v_{n_1}d_{n_1}^3}{\ell^3}\leq CN+C\sum_{n_1}v_{n_1}d_{n_1}^4\, ,
+\end{equation*}
+where $n_1$ ranges over the selected indices. The events of the selected indices depend on disjoint sets of lines. By~\eqref{e:events} and Markov's inequality, for every $M\geq1$,
+\begin{equation*}
+\P\left[\sum_{n_1}v_{n_1}d_{n_1}^4\geq MN\right]\leq e^{-cMN}\left(1+C\sum_{d\geq1}\sum_{v\geq v_0}e^{-cvd^4}\right)^N\leq C^Ne^{-cMN}\, .
+\end{equation*}
+
+\smallskip
+\emph{Step 4.} We pass to all $z\in Q$ simultaneously. We apply Step~3 to the points of a grid of mesh $2^{-N}R$ in~$Q$, which has at most $C4^N$ points. Every $z\in Q$ is within $2^{-n}R$ of a point of the grid for each $n<N$, and $G$ changes by at most a constant factor. We choose $M$ large depending on~$a$.
+\end{proof}
