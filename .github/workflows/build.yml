@@ -1,0 +1,32 @@
+name: LaTeX CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  typeset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-pictures lmodern
+      - name: Compile the manuscript and check references
+        run: |
+          for pass in 1 2 3; do
+            pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -file-line-error random-manhattan-walk.tex > "pass-$pass.txt" || {
+              tail -60 "pass-$pass.txt"
+              exit 1
+            }
+          done
+          if grep -E 'There were undefined references|There were multiply-defined labels|Citation .* undefined|Reference .* undefined' random-manhattan-walk.log; then
+            exit 1
+          fi

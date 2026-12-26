@@ -1,5 +1,8 @@
 # Return probabilities and the scaling limit of the random Manhattan walk
 
+[![LaTeX CI](https://github.com/nitromannitol/Random-Manhattan-Walk/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/nitromannitol/Random-Manhattan-Walk/actions/workflows/build.yml)
+[![Lean comparator unavailable](https://img.shields.io/badge/Lean%20comparator-not%20available-lightgrey)](#development-and-verification)
+
 > [*Quenched return probabilities and displacement for the random Manhattan walk*](random-manhattan-walk.pdf) · [LaTeX source](random-manhattan-walk.tex)
 >
 > **AI-generated and unverified.** Version of December 17, 2026, with a notice and provenance added December 18. No person has verified the proofs.
@@ -136,7 +139,8 @@ Ahmed Bou-Rabee chose the problem, wrote prompts, ran the AI agents and released
 The starting material included an AI-generated manuscript from December 11 and a ChatGPT text shared by Yuval Peres.
 On December 17, AI agents extended and revised the argument in three rounds of simplification.
 Only AI models have checked the proofs.
-This repository contains the manuscript and its source. There is no Lean formalization here.
+LaTeX CI compiles the manuscript and checks for unresolved references and citations.
+There is no Lean formalization here, so there is no comparator check.
 
 To build the PDF from the repository root, run the following command three times so that the contents and references settle.
 
