@@ -1,45 +1,153 @@
-# Random Manhattan walk: AI-generated, unverified proofs
+# Return probabilities and the scaling limit of the random Manhattan walk
 
-> **AI-generated and unverified.** The text in this repository was written by AI models and has been checked only by other AI models. No person has verified any of the proofs. Ahmed Bou-Rabee ran the AI agents that produced it and released it. The agents started from a ChatGPT text that Yuval Peres shared. They are not the authors of this text and do not take responsibility for its correctness or clarity. Do not cite it as a paper by them: see [How to cite this text](#how-to-cite-this-text).
+> [*Quenched return probabilities and displacement for the random Manhattan walk*](random-manhattan-walk.pdf) · [LaTeX source](random-manhattan-walk.tex)
+>
+> **AI-generated and unverified.** Version of December 17, 2026, with a notice and provenance added December 18. No person has verified the proofs.
 
-This repository contains an AI-generated proposed proof that the quenched return exponent of the random Manhattan walk is $4/3$. AI agents run by Ahmed Bou-Rabee produced it on 17 December 2026, from 12:37 PM to 10:50 PM Eastern Time.
+Give each street of the square lattice a random one-way direction.
+At each intersection a walker tosses a fair coin to decide whether to follow the horizontal street or the vertical one.
+For a typical street map, how likely is the walker to be back at the starting point after a long time?
 
-## The text
+The manuscript proposes that the return probability decays with exponent $4/3$ and the displacement from the origin grows with exponent $2/3$.
+It also proposes a scaling limit in which two Brownian paths determine the law of the walk.
+The distinction between a fixed map and an average over maps is essential to both questions.
 
-| Text (AI-generated, unverified) | Pages | Source | Checked by a person |
-|---|---|---|---|
-| [Quenched return probabilities and displacement for the random Manhattan walk](random-manhattan-walk.pdf) | 222 | [LaTeX](random-manhattan-walk.tex) | No |
+## The walk
 
-The PDF lists no authors. Its first page carries the notice above and says how to cite the text. Every page carries the line "AI-generated text, not verified by any person". The section *Provenance of this text* says how and when the text was produced and what has been checked. The *Prompt transcript* after it reproduces the prompts. Phrases such as "we prove" in the text are the models' wording and are claims, not verified results. The LaTeX source compiles on its own with three runs of `pdflatex`.
+Independently assign to each row $j$ and column $i$ of $\mathbb Z^2$ fair signs $\xi_j$ and $\eta_i$.
+Write $\omega$ for the collection of signs.
+From $(i,j)$ the two possible steps lead to $(i+\xi_j,j)$ and $(i,j+\eta_i)$, each with probability $1/2$.
+The signs are chosen once. Every visit to a row or column sees the same direction.
 
-## Claimed results (AI-generated, unverified)
+Write $X_t$ for the position at time $t$.
+For a fixed environment $\omega$ and starting point $x$, let $P_x^\omega$ and $E_x^\omega$ denote probability and expectation for the walk.
+The **quenched** transition probability is
 
-Orient each row and each column of $\mathbb Z^2$ independently by a fair sign. From each site the walk steps one unit along its row or along its column, with equal probability, in the direction of that line. The text claims the following. No person has verified these claims.
+$$p_t^\omega(x,y)=P_x^\omega(X_t=y).$$
 
-- The quenched return exponent is $4/3$ almost surely: $p_t(0,0)$ is of order $t^{-4/3}$, with matching upper and lower bounds at any prescribed confidence.
-- The annealed return probability is also of order $t^{-4/3}$.
-- The quenched displacement is of order $t^{2/3}$.
-- The rescaled kernels and walks converge jointly to a unique limit, constructed as a measurable function of two Brownian paths. The annealed limit path is self-similar of index $2/3$ with stationary increments.
-- An annealed local limit theorem holds, locally uniformly, with leading constants given by explicit formulas in the two Brownian paths. These constants have not been evaluated numerically.
+Write $\mathbb P$ and $\mathbb E$ for probability and expectation over the signs.
+The **annealed** probability $\mathbb E p_t^\omega(x,y)$ averages over both sources of randomness.
 
-Ledger, Tóth and Valkó ([arXiv:1802.01558](https://arxiv.org/abs/1802.01558)) proved bounds on the Laplace transform of the mean-square displacement and discussed the prediction that it is of order $t^{4/3}$. Bou-Rabee and Peres ([arXiv:2609.07621](https://arxiv.org/abs/2609.07621)) proved that the walk is transient for almost every orientation.
+The manuscript uses two clocks. In discrete time the walk takes one step per turn.
+In continuous time each possible jump has rate one, so by time $t$ the expected number of jumps is $2t$.
+Every step changes the parity of the coordinate sum.
+A return time is *admissible* if it is positive in continuous time or a positive even integer in discrete time.
 
-## How the text was produced
+## What was known
 
-All times are Eastern Time.
+[Ledger, Tóth and Valkó](https://arxiv.org/abs/1802.01558) proved superdiffusivity in dimensions two and three.
+[Bou-Rabee and Peres](https://arxiv.org/abs/2609.07621) proved that the planar walk is transient for almost every orientation.
+Thus for a typical map the walk visits the origin only finitely often.
+The proposed estimates below quantify how quickly the probability of a visit falls and address the predicted displacement exponent.
 
-- **11 December 2026, 6:49 to 8:21 PM.** An agent run by Bou-Rabee (OpenAI GPT-6.3 Astra in persistent mode, through Codex) wrote a manuscript with a proposed proof that the annealed mean-square displacement is of order $t^{4/3}$. Its proofs are the basis of Parts I–III of the text.
-- **17 December, 9:54 and 10:45 AM.** Yuval Peres shared a ChatGPT page, *Return probabilities and quenched displacement for the random Manhattan walk*, and sent its LaTeX source. It adds twelve sections on return probabilities and displacement to the 11 December manuscript.
-- **17 December, from 12:19 PM.** Bou-Rabee asked a Codex session (GPT-6.3 Astra, reasoning effort xhigh) to describe these results and to set a goal for a persistent agent. The session wrote a research brief.
-- **17 December, from 12:37 PM.** One GPT-6.3 Astra agent in persistent mode, with helpers turned off, audited and repaired the 17 December text and extended it to a 243-page version.
-- **17 December, 7:12 to 10:50 PM.** Three GPT-6.3 Astra agents ran three rounds of simplification. In each round each agent proposed simplifications on its own, the three exchanged critiques, one of them assembled a new version and the other two checked it. The version accepted at 10:50 PM is the text here.
-- **18 December.** An AI agent (Anthropic Claude Opus 5.5) added the notice, the label on every page, the provenance section and the prompt transcript, and rewrote the abstract as a list of claims. It changed nothing else.
+## Main claims of the manuscript
 
-The prompts are in the section *Prompt transcript* at the end of the PDF. The prompts that Peres gave ChatGPT are not reproduced there.
+### Theorem 1. Returns
+
+For almost every environment, along admissible times,
+
+$$\lim_{t\to\infty}\frac{\log p_t^\omega(0,0)}{\log t}=-\frac43.$$
+
+The claim for the average over street maps is $\mathbb E p_t^\omega(0,0)\asymp t^{-4/3}$, where $\asymp$ means bounds above and below by positive constant multiples.
+
+There is also a bound over a whole time interval.
+For every $0<\delta<1$ there are deterministic constants $0<c_\delta<C_\delta$ such that for every sufficiently large integer $T$, with environment probability at least $1-\delta$,
+
+$$c_\delta\le t^{4/3}p_t^\omega(0,0)\le C_\delta$$
+
+at every admissible time $t$ in $[T,2T]$.
+The set of good maps can depend on $T$.
+The almost sure exponent alone would allow the normalized probabilities to fluctuate.
+
+### Theorem 2. Collisions and transition probabilities
+
+Start two walks at the origin on the same map, using independent coins.
+Their probability of occupying the same site at time $t$, averaged over the map, is claimed to satisfy
+
+$$\mathbb E\sum_{y\in\mathbb Z^2}p_t^\omega(0,y)^2\asymp t^{-4/3}.$$
+
+For either clock and all $t\ge1$ the manuscript also gives $\sup_{x,y}\mathbb E p_t^\omega(x,y)\le C t^{-4/3}$ for an absolute constant $C$.
+Here and below discrete times are integers.
+
+### Theorem 3. Displacement
+
+Fix $0<\delta<1/2$.
+For either clock and all sufficiently large $T$, the claim is that a set of environments of probability at least $1-\delta$ has the following properties.
+For every $s$ in $[T,2T]$ and absolute constants $c,C>0$,
+
+$$c\delta s^{4/3}\le E_0^\omega |X_s|^2\le C\delta^{-1}s^{4/3}.$$
+
+At each such time, with probability at least $1-\delta$ for the walk on that map,
+
+$$c\delta^{3/2}s^{2/3}\le |X_s|\le C\delta^{-1}s^{2/3}.$$
+
+The same set of maps works for all these times. The probability for the walk is evaluated at each time separately.
+
+## Why the return lower bound is harder
+
+Suppose we split a continuous-time walk halfway through its journey.
+Write $u(y)$ for the probability of reaching $y$ from the origin in the first half and $v(y)$ for the corresponding probability with every street reversed.
+Reversing the streets transposes the transition matrix.
+The return probability is therefore
+
+$$p_t^\omega(0,0)=\sum_y u(y)v(y).$$
+
+A collision estimate controls the sum of squares of each density.
+Two densities can have the same sum of squares and still concentrate on disjoint sets.
+The proposed proof bounds the regions where each density is very small by estimating its logarithm.
+Varying the splitting time then gives overlap at the required return time.
+
+## The proposed scaling limit
+
+Let $R$ be the spatial scale and put $T=R^{3/2}$.
+At macroscopic time $s>0$ the rescaled position in continuous time is $X_{Ts}/R$.
+In discrete time use step $\lfloor2Ts\rfloor$.
+The partial sums of the row signs and of the column signs, divided by $\sqrt R$ on this spatial scale, give two independent two-sided Brownian motions in the limit.
+
+**Theorem 61 and Sections 37–38.** The manuscript claims joint convergence of the rescaled environment, transition kernels and walks.
+The Brownian pair determines a continuous, strictly positive transition density $\mathcal K(s,x,y)$.
+Conditional on the pair, the limiting walk is a continuous Markov process with this density.
+The pair determines the conditional law. Sampling a path still requires randomness.
+
+**Section 42.** After averaging over the Brownian pair, the limiting path has stationary increments and is self-similar with index $2/3$.
+Write $k_s(z)=\mathbb E\mathcal K(s,0,z)$ for its density at time $s$.
+The proposed local limit theorem gives, in continuous time,
+
+$$R^2\mathbb E p_{Ts}^\omega(0,y)=k_s(y/R)+o(1)$$
+
+uniformly when $s$ stays in a compact subinterval of $(0,\infty)$ and $y/R$ stays in a bounded set.
+For discrete time $n$, take $s=n/(2T)$ and replace the multiplier $R^2$ by $R^2/2$ on the compatible parity class.
+On the other class the probability is zero.
+
+## Reading the manuscript
+
+| Where | What to look for |
+| --- | --- |
+| Pages 6–7 | Theorems 1–3, including the dependence on confidence |
+| Sections 3–5 | Exit probabilities, collisions and displacement |
+| Sections 6–10 | Time regularity, overlap and the return lower bound |
+| Sections 29–38 | Comparison at two resolutions and construction of the limiting law |
+| Sections 39–43 | Exceptional scales, local limits and leading constants |
+| Provenance and prompt transcript | How the text was produced and what was checked |
+
+## Development and verification
+
+Ahmed Bou-Rabee chose the problem, wrote prompts, ran the AI agents and released the text.
+The starting material included an AI-generated manuscript from December 11 and a ChatGPT text shared by Yuval Peres.
+On December 17, AI agents extended and revised the argument in three rounds of simplification.
+Only AI models have checked the proofs.
+This repository contains the manuscript and its source. There is no Lean formalization here.
+
+To build the PDF from the repository root, run the following command three times so that the contents and references settle.
+
+~~~sh
+pdflatex random-manhattan-walk.tex
+~~~
 
 ## How to cite this text
 
-Do not cite this text as a paper by Bou-Rabee or Peres. They are not its authors. Cite it as AI-generated, with the repository and the version date:
+Bou-Rabee and Peres are not the authors of this manuscript. Neither takes responsibility for its correctness or clarity.
+Please use the citation on the first page.
 
 > AI-generated text, unverified. *Quenched return probabilities and displacement for the random Manhattan walk.* Produced with AI agents run by A. Bou-Rabee. Version of 17 December 2026. https://github.com/nitromannitol/Random-Manhattan-Walk
 
@@ -58,7 +166,3 @@ This text will not be posted to arXiv. If we come to understand the arguments, w
 ## License
 
 The text is licensed under CC BY 4.0, as [LICENSE.md](LICENSE.md) says.
-
-## Directed by
-
-Ahmed Bou-Rabee chose the problem, wrote the prompts, ran the AI agents and released the text. Yuval Peres shared the ChatGPT text that the agents started from. They have not verified the proofs.
